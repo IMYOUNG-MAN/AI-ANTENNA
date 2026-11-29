@@ -1,0 +1,380 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code Local — 와이파이 끊어도, 클로드 코드가 계속 짜요 | AI ANTENNA</title><meta property="og:title" content="Claude Code Local — 와이파이 끊어도, 클로드 코드가 계속 짜요"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>Claude Code Local — 와이파이 끊어도, 클로드 코드가 계속 짜요</h1><p class="outcome">Claude Code 화면과 도구(파일 읽기·고치기·명령 실행)는 그대로 두고, 답하는 AI만 내 컴퓨터에 받은 무료 모델(큐원·젬마)로 바꿔 줘요. API 키가 없고, 코드와 파일은 내 컴퓨터 밖으로 나가지 않아요. 클로드 한도가 끝났을 때 하던 대화를 이어 가는 데도 써요. MIT 오픈소스예요.</p><figure class="media"><img src="media/hero.jpg" loading="lazy" alt=""><figcaption>왼쪽 — 인터넷을 막은 채 로컬 모델(Qwen 3.5 4B)이 Claude Code 안에서 짠 파이썬 / 오른쪽 — 그 결과 식비표.md(총 181,300원)</figcaption></figure></div>
+<section><h2>준비물</h2><ul class="needs"><li>Claude Code가 깔린 컴퓨터(윈도·맥·리눅스) — 클로드 구독·API 키는 없어도 돼요</li><li>git, Python 3(윈도), 디스크 여유 몇 GB(작은 모델이 약 4GB)</li><li>메모리 16GB 컴퓨터면 Qwen 3.5 4B가 골라져요. 메모리·그래픽카드가 클수록 큰 모델이 들어가요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 설치 — 명령 한 줄</h3><p>윈도는 PowerShell에 아래 '복사해서 쓰기'의 첫 줄, 맥·리눅스는 터미널에 둘째 줄을 넣어요. 설치기가 내 컴퓨터(메모리·그래픽카드)를 보고 맞는 모델과 llama.cpp를 골라 받고, 파일마다 검사값(sha256)까지 맞춰 봐요. 아래는 이 PC(메모리 16GB)에서 설치기가 실제로 고른 화면이에요.</p><figure class="media"><img src="media/1-install.jpg" loading="lazy" alt=""><figcaption>설치기 출력 — 하드웨어를 보고 Qwen 3.5 4B를 골라 받음(실제 화면)</figcaption></figure></div><div class="step"><div class="no">2</div><h3>② 열기</h3><p>윈도는 바탕화면 'Claude Local'을 두 번 눌러요(맥은 Claude Local.command, 리눅스는 claude-local). 모델 서버가 뜬 뒤 Claude Code가 열리고, 위쪽 모델 이름이 local:… 로 보이면 내 컴퓨터 AI가 답하는 거예요.</p></div><div class="step"><div class="no">3</div><h3>③ 평소처럼 시키기</h3><p>Claude Code에 하던 대로 말로 시켜요(1). 작은 모델은 한 번에 한 단계씩 분명하게 시킬수록 잘해요 — '이 파일 읽고 ○○만 골라 더해서 △△.md로 저장해 줘'처럼.</p><figure class="media"><img src="media/2-ask.jpg" loading="lazy" alt=""><figcaption>1 — 내 컴퓨터 AI(local:Qwen-3.5-4B)에 요청을 넣는 화면(실제)</figcaption></figure></div><div class="step"><div class="no">4</div><h3>④ 파일 읽고, 코드 짜서 돌리고, 결과 저장</h3><p>모델이 파일을 읽고(Read) 파이썬을 짜서 실행(Bash)한 뒤 결과 파일을 만들어요. 이 시연은 인터넷을 막아 둔 채로 시연용 통장 내역에서 이번 달 식비만 골라 더해 식비표.md를 만들었어요.</p><figure class="media"><img src="media/3-run.jpg" loading="lazy" alt=""><figcaption>로컬 모델이 직접 짠 식비 계산 코드(실제)</figcaption></figure><figure class="media"><img src="media/4-result.jpg" loading="lazy" alt=""><figcaption>결과 식비표.md — 총 181,300원</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 밖으로 안 나가는지 직접 확인</h3><p>Claude Code가 켜져 있을 때 다른 PowerShell 창에서 아래 '연결 확인' 명령을 넣어요. 주소가 127.0.0.1:4000(내 컴퓨터의 모델 서버)뿐이면 밖으로 나가는 연결이 없는 거예요. 이 시연은 실행 내내 217번 쟀고 바깥 주소는 0개였어요.</p><figure class="media"><img src="media/5-net.jpg" loading="lazy" alt=""><figcaption>연결 목록 — 127.0.0.1:4000 하나(실측)</figcaption></figure></div><div class="step"><div class="no">6</div><h3>⑥ 클로드 코드의 뒤쪽 통신까지 끄기(윈도는 직접)</h3><p>맥 실행기와 keep going은 Claude Code의 뒤쪽 통신을 끄는 공식 설정 네 개를 자동으로 넣어요. 윈도 바탕화면 'Claude Local'은 이 네 줄을 넣지 않으니, 열기 전에 아래 '뒤쪽 통신 끄기'를 PowerShell에 먼저 넣어요(그 창에서만 적용).</p></div><div class="step"><div class="no">7</div><h3>⑦ 한도가 끝났을 때 — 같은 대화 이어 가기</h3><p>클로드 구독 한도가 걸리면 Claude Code에서 exit 를 치고, 같은 폴더에서 keep going 을 쳐요. 짧은 메뉴에서 내 컴퓨터 모델을 고르면 방금 대화가 그대로 이어져요. 한도가 풀리면 그냥 claude 로 열면 원래 클로드예요(설치가 claude 자체는 안 바꿔요).</p></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>설치(윈도 PowerShell)</h3><p>git·Python 3·Claude Code가 깔린 뒤</p><pre class="copy">irm https://raw.githubusercontent.com/nicedreamzapp/claude-code-local/main/install.ps1 | iex</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>설치(맥·리눅스)</h3><p>터미널에서</p><pre class="copy">curl -fsSL https://raw.githubusercontent.com/nicedreamzapp/claude-code-local/main/install.sh | bash</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>연결 확인(윈도 PowerShell)</h3><p>Claude Code가 켜져 있을 때 다른 창에서</p><pre class="copy">Get-Process claude | ForEach-Object { Get-NetTCPConnection -OwningProcess $_.Id -ErrorAction SilentlyContinue } | Select-Object RemoteAddress, RemotePort, State</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>뒤쪽 통신 끄기(윈도 PowerShell)</h3><p>Claude Local을 열기 전, 같은 창에서</p><pre class="copy">$env:CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+$env:DISABLE_AUTOUPDATER=1
+$env:CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1
+$env:CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>이렇게 시키면 잘해요</h3><p>작은 모델일수록 한 단계씩</p><pre class="copy">통장내역.csv를 읽고, 이번 달 식비만 파이썬으로 골라 더해서 식비표.md로 정리해 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>받는 곳</h3><p>설치 문서·지우는 법</p><pre class="copy">https://github.com/nicedreamzapp/claude-code-local</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>답이 너무 느려요(한 번에 몇 분)</strong><br>그래픽 가속 없이 CPU로만 돌면 느려요. 이 시연 PC(내장 그래픽)도 처음엔 초당 약 3토큰이었어요. 엔비디아·AMD 그래픽카드가 있으면 설치기가 알아서 그쪽 빌드를 받아요. 요청은 짧고 한 단계씩.</li><li><strong>'Prompt is too long'이 바로 떠요</strong><br>작은 모델은 한 번에 읽는 양(16K)이 작아서, Claude Code 기본 안내문이 넘칠 수 있어요. 이 시연은 claude --bare 로 열어(안내문을 줄인 모드) 해결했어요.</li><li><strong>python3를 못 찾는다고 나와요(윈도)</strong><br>윈도의 python3는 스토어 바로가기일 때가 많아요. 요청에 '파이썬은 python으로 실행해'를 붙이거나 Python을 설치할 때 PATH에 넣어요.</li><li><strong>설치가 잘 됐는지 모르겠어요</strong><br>윈도: powershell -ExecutionPolicy Bypass -File scripts\doctor.ps1 (설치 폴더에서), 맥·리눅스: bash scripts/doctor.sh. -Fix / --fix를 붙이면 꺼진 서버를 다시 켜요.</li><li><strong>지우고 싶어요</strong><br>윈도: irm https://raw.githubusercontent.com/nicedreamzapp/claude-code-local/main/uninstall.ps1 | iex — 모델까지 지우려면 먼저 $env:CCL_PURGE = &quot;1&quot;.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>내 컴퓨터 모델은 클로드만큼 똑똑하지 않아요. 큰 설계·어려운 버그는 클로드로, 회사 코드·개인 파일처럼 밖에 내보내기 싫은 일과 간단한 수정·정리는 로컬로 나눠 쓰는 게 좋아요.</li><li>keep going 메뉴에서 '무료 클라우드'를 고르면 그 대화는 오픈라우터로 나가요. 밖으로 안 내보내려면 내 컴퓨터 모델을 고르세요.</li><li>인터넷이 아예 없어도 모델은 돌지만, 처음 설치(모델 내려받기)는 인터넷이 필요해요.</li><li>이 정리의 화면은 저장소를 격리된 폴더에 받아 설치기(portable/ccl.py)로 직접 설치·실행한 거예요. 한 줄 설치(install.ps1)는 같은 설치기를 불러요(공식 README 기준). 시연 PC는 내장 그래픽이라 Vulkan 빌드와 '생각 끄기' 설정을 따로 맞췄어요.</li><li>통장 내역은 시연용으로 만든 가상 자료예요.</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
