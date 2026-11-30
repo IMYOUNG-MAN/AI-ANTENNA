@@ -1,0 +1,377 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hairline — 클로드가 같은 그림체로 그려 주는 움직이는 선 그림 | AI ANTENNA</title><meta property="og:title" content="Hairline — 클로드가 같은 그림체로 그려 주는 움직이는 선 그림"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>Hairline — 클로드가 같은 그림체로 그려 주는 움직이는 선 그림</h1><p class="outcome">홈페이지 그림 자리를 이모지 대신 마우스에 반응하는 선 그림으로 채워요. 이미 있는 그림 33개를 가져다 쓰고, 없는 그림은 클로드 코드에 한 줄만 쓰면 같은 그림체로 새로 그려 줘요. 갖고 있는 아이콘·로고 SVG도 같은 선 그림으로 바꿔요. 전부 무료(MIT)예요.</p><figure class="media"><img src="media/g-ba.png" loading="lazy" alt=""><figcaption>같은 쇼핑몰 첫 화면 — 왼쪽 이모지 그림, 오른쪽 선 그림(클로드가 바꾼 실제 페이지, 쇼핑몰은 시연용 가상 화면)</figcaption></figure></div>
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(또는 커서·코덱스처럼 스킬을 읽는 AI 코딩 도구)</li><li>Node.js — 그림을 조립하고 검사하는 스크립트가 써요</li><li>크롬 — 클로드가 그린 그림을 8장 찍어 스스로 검사할 때 써요(없으면 검사만 글로 대신해요)</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 스킬 설치</h3><p>작업할 폴더에서 터미널을 열고 'npx skills add lucasmarkes/hairline'을 쳐요. 그 폴더의 .claude/skills 안에 hairline-create(새로 그리기)·hairline-adopt(아이콘 바꾸기) 두 개가 들어가요. 다른 폴더에서도 쓰고 싶으면 그 폴더에서 한 번 더 설치해요.</p></div><div class="step"><div class="no">2</div><h3>② 한 줄로 시키기</h3><p>클로드 코드에서 '/hairline-create 택배 상자. 마우스를 대면 뚜껑 날개가 열려요'처럼 [물건] + [마우스를 대면 어떻게 되는지]를 써요. 물건만 쓰면 클로드가 두세 가지 안을 먼저 보여 주고 고르게 해요.</p><figure class="media"><img src="media/g-request.png" loading="lazy" alt=""><figcaption>실제로 친 한 줄(격리 폴더에서 직접 실행)</figcaption></figure></div><div class="step"><div class="no">3</div><h3>③ 클로드가 규칙을 읽고 그린 뒤 스스로 검사</h3><p>그림체 규칙 10개(칠·빛 없이 선만, 밝은 선은 하나, 쉴 때도 모양 있게, 그림 안에 글자 없이 등)를 먼저 읽고 같은 방식으로 그려요. 그다음 크롬으로 8장을 찍어 보고 어색한 곳을 고쳐요. 직접 돌려 보니 상자가 작다 → 키우고, 날개가 접히며 겹친다 → 고치고 통과했어요(약 6분).</p><figure class="media"><img src="media/g-look.png" loading="lazy" alt=""><figcaption>클로드가 찍어 본 검사 시트 8장(실제 결과)</figcaption></figure></div><div class="step"><div class="no">4</div><h3>④ 결과 열기</h3><p>hairline-&lt;이름&gt;.html 파일 하나가 생겨요. 설치할 것 없이 더블클릭하면 열리고, 마우스를 대 보면 움직여요. 아래 조절 막대로 얼마나 크게 움직일지 바꿔 볼 수 있어요.</p><figure class="media"><video src="media/g-open.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>만들어진 택배 상자 — 마우스 쪽 날개가 열림</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 내 홈페이지에 넣기</h3><p>클로드 코드에 '이 그림을 내 홈페이지 첫 화면 ○○ 자리에 넣어 줘. 조절 막대·글자는 빼고 그림만'이라고 하면 돼요. 직접 시켜 보니 가운데 이모지 자리와 아래 세 칸이 선 그림으로 바뀌었어요(아래 두 칸은 이미 있는 33개 중 자물쇠·사물함).</p><figure class="media"><video src="media/g-shop.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>클로드가 바꾼 쇼핑몰 첫 화면(시연용 가상 화면)</figcaption></figure></div><div class="step"><div class="no">6</div><h3>⑥ 갖고 있는 아이콘·로고를 선 그림으로</h3><p>'/hairline-adopt 파일이름.svg 마우스를 가까이 대면 ○○가 돼요'처럼 써요. 그 모양·비율 그대로 같은 선 그림으로 다시 지어요. 직접 돌려 본 예: 무료 집 아이콘(Lucide house, ISC) → 문이 열리는 집.</p><figure class="media"><img src="media/g-house.png" loading="lazy" alt=""><figcaption>왼쪽 원래 아이콘 → 오른쪽 선 그림(마우스를 대면 문이 열림)</figcaption></figure></div><div class="step"><div class="no">7</div><h3>⑦ 이미 있는 그림 33개 쓰기</h3><p>그리지 않고 가져다 쓰려면 'npm i @lucasmarkes/hairline'. 리액트면 import { Laptop } from '@lucasmarkes/hairline/react' 뒤 &lt;Laptop /&gt;, 리액트가 아니면 laptop(요소) 함수 하나예요. 클로드 코드에 '헤어라인 laptop 그림을 첫 화면에 넣어 줘'라고 해도 돼요. 전체 목록과 움직임은 hairline.lucasmarkes.com에서 마우스로 직접 볼 수 있어요.</p><figure class="media"><img src="media/g-grid.png" loading="lazy" alt=""><figcaption>패키지에 든 33개(쉬는 모양)</figcaption></figure></div></section>
+<section><h2>복사해서 쓰기 — 이렇게 시켜 보세요</h2><div class="item"><h3>택배 상자</h3><p>쇼핑몰·배송 화면</p><pre class="copy">/hairline-create 택배 상자. 마우스를 대면 그쪽 뚜껑 날개가 열려요</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>돼지 저금통</h3><p>가계부·용돈 앱</p><pre class="copy">/hairline-create 돼지 저금통. 마우스를 가까이 대면 동전이 위에서 쏙 들어가요</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>냉장고</h3><p>레시피·식단 앱</p><pre class="copy">/hairline-create 냉장고. 마우스 높이에 따라 위 칸·아래 칸 문이 열려요</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>우산</h3><p>날씨 화면</p><pre class="copy">/hairline-create 접힌 우산. 마우스를 대면 펼쳐져요</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>내 로고</h3><p>갖고 있는 SVG 아이콘</p><pre class="copy">/hairline-adopt logo.svg 마우스를 대면 조각이 살짝 벌어졌다 모여요</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>홈페이지에 넣기</h3><p>만든 그림 붙이기</p><pre class="copy">hairline-택배상자.html의 그림을 index.html 첫 화면 가운데에 넣어 줘. 조절 막대·글자는 빼고 그림만, 마우스 반응은 그대로, 밝은 선만 주황(#D4602F)으로</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>/hairline-create가 안 떠요</strong><br>설치한 그 폴더에서 클로드 코드를 열었는지 확인해요. 스킬은 설치한 폴더의 .claude/skills에만 들어가요.</li><li><strong>검사 단계에서 멈춰요</strong><br>처음 한 번 검사 도구(playwright-core)를 내려받느라 시간이 걸려요. 크롬이 없으면 그 단계를 글로 대신하니, 크롬을 깔면 더 정확해요.</li><li><strong>그림이 어색해요</strong><br>'날개가 더 크게 열리게', '상자로 안 보이고 벽돌 같아, 한눈에 상자로 보이게'처럼 말하면 그 그림 파일만 고치고 다시 검사해요.</li><li><strong>색을 바꾸고 싶어요</strong><br>그림 안엔 색을 칠하지 않는 화풍이에요. 선 색만 --hairline-hi(밝은 선)·--hairline-edge(윤곽) 같은 변수로 바꿔요. 바탕색이 흰색이 아니면 --hairline-plate를 바탕색과 같게 맞춰요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>MIT 라이선스라 무료로 쓰고 고쳐도 돼요.</li><li>그림 안에 글자·숫자·칠은 넣지 않는 화풍이에요 — 이름은 그림 밖에 써요.</li><li>한 그림에 생각 하나. 여러 동작을 넣고 싶으면 그림을 나눠요.</li><li>그리는 데 몇 분 걸려요(직접 돌린 택배 상자 약 6분, 집 아이콘 약 4분).</li><li>쇼핑몰 화면은 시연용으로 만든 가상 화면이에요.</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
