@@ -1,0 +1,377 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 '앱으로 설치' — 클로드로 만든 앱을 내 PC 프로그램으로 | AI ANTENNA</title><meta property="og:title" content="클로드 '앱으로 설치' — 클로드로 만든 앱을 내 PC 프로그램으로"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드 '앱으로 설치' — 클로드로 만든 앱을 내 PC 프로그램으로</h1><p class="outcome">클로드 대화에서 만든 앱(아티팩트)을 내 컴퓨터에 설치하면, 자기 아이콘이 생기고 클로드 밖에서 자기 창으로 열려요. 허락하면 알림·작업 표시줄 아이콘·내 파일 다루기까지 하고, 대화에서 고치면 깔린 앱도 저절로 바뀌어요. ※ 이 정리는 공식 설치 문서(claude.com 'Install as app', 11/24) 기준이에요. 그림은 공식 출시 영상과, 메뉴·권한을 다시 그린 카드예요.</p><figure class="media"><img src="media/g-desktop.png" loading="lazy" alt=""><figcaption>설치하면 이렇게 — 클로드 밖에서 따로 뜨는 창과 작업 표시줄 아이콘(다시 그린 그림, 가계부 숫자는 예시)</figcaption></figure></div>
+<section><h2>준비물</h2><ul class="needs"><li>윈도우 또는 맥용 클로드 앱(최신으로 업데이트) — 웹 브라우저 claude.ai에서는 설치 메뉴가 없어요</li><li>클로드 계정 로그인 — 모든 요금제에 베타로 차례차례 열리는 중이에요</li><li>설치한 앱을 열 때 인터넷 연결</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 대화로 앱 만들기</h3><p>클로드 앱에서 원하는 걸 말로 시켜요. 예: '우리집 가계부 만들어 줘. 날짜·항목·금액을 적으면 이번 달 항목별 합계를 막대로 보여 줘.' 대화창 옆에 앱(아티팩트)이 떠요. 몇 번 써 보면서 '항목에 배달 추가해 줘'처럼 고쳐 두면 좋아요.</p></div><div class="step"><div class="no">2</div><h3>② 앱 위쪽 이름을 눌러 '앱으로 설치'</h3><p>앱 위쪽에 있는 이름(예: '우리집 가계부 ⌄')을 누르면 메뉴가 열려요. 공유·내보내기·팝아웃… 아래에 있는 '앱으로 설치(베타)'를 골라요(공식 글에선 '공유 메뉴'라고 불러요).</p><figure class="media"><img src="media/g-menu.png" loading="lazy" alt=""><figcaption>① 이름 누르기 → ② 앱으로 설치(메뉴 이름은 한국어 화면 기준, 다시 그린 그림)</figcaption></figure><figure class="media"><video src="media/g-off-menu.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>공식 출시 영상 — 같은 메뉴(영어 화면: Install as app)</figcaption></figure></div><div class="step"><div class="no">3</div><h3>③ 확인 창에서 '설치'</h3><p>'○○을(를) 앱으로 설치할까요?' 창이 떠요. 설치하면 따로 된 프로그램으로 깔리고 자기 창·아이콘이 생겨요. 허락하기 전엔 내 파일에 손대거나 프로그램을 실행하지 못한다고 같이 적혀 있어요. 설치 파일을 만들거나 따로 로그인할 필요는 없어요 — 내 클로드 계정을 그대로 써요.</p><figure class="media"><video src="media/g-off-dialog.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>공식 출시 영상 — 설치 확인 창</figcaption></figure></div><div class="step"><div class="no">4</div><h3>④ 다른 프로그램처럼 열기</h3><p>설치하면 아이콘이 생기고 클로드 밖에서 자기 창으로 열려요(맥은 독, 윈도우는 다른 프로그램처럼). 클로드 대화를 다시 찾을 필요가 없어요.</p><figure class="media"><video src="media/g-off-dock.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>공식 출시 영상 — 아이콘이 생기고 따로 창으로 열림(맥 화면)</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 권한 고르기 — 세 단계</h3><p>앱마다 권한을 따로 정해요. 알림이나 작업 표시줄 아이콘이 필요하면 '앱 권한', 폴더 속 파일을 다루려면 '전체 권한'이에요. 전체 권한은 내가 만든 앱(팀·엔터프라이즈는 우리 조직이 만든 앱)에만 줄 수 있어요.</p><figure class="media"><img src="media/g-perm.png" loading="lazy" alt=""><figcaption>권한 세 단계(공식 글 내용을 옮겨 그림)</figcaption></figure></div><div class="step"><div class="no">6</div><h3>⑥ 고치기 — 대화에 말만</h3><p>같은 대화에서 '카페 항목 빼고 배달 넣어 줘'처럼 말하면, 깔려 있는 앱도 저절로 바뀌어요. 다만 권한은 지금 버전에만 걸려 있어서, 바뀔 때마다(내가 고친 것도) 클로드가 권한을 다시 물어요.</p></div><div class="step"><div class="no">7</div><h3>⑦ 앱 안에서 클로드·연결 앱 쓰기</h3><p>설치한 앱은 클로드를 불러 쓸 수 있고, 클로드에 연결해 둔 앱(커넥터 — 메일·캘린더 등)도 써요. 예: '이번 주 캘린더 일정이랑 메일을 읽어서 회의 준비 목록을 보여 주는 앱 만들어 줘'. 앱이 부른 클로드는 내 요금제 사용량에서 빠져요.</p></div></section>
+<section><h2>복사해서 쓰기 — 이렇게 시켜 보세요</h2><div class="item"><h3>우리집 가계부</h3><p>매일 여는 도구</p><pre class="copy">우리집 가계부 앱 만들어 줘. 날짜·항목(식비·카페·교통·구독·배달)·금액을 적으면 이번 달 합계랑 항목별 막대를 보여 주고, 적은 내용은 앱을 껐다 켜도 남아 있게 해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>집중 타이머</h3><p>알림·작업 표시줄이 필요할 때</p><pre class="copy">25분 집중·5분 휴식 타이머 앱 만들어 줘. 남은 시간을 작업 표시줄 구석(맥은 메뉴 막대)에 보여 주고, 시간이 끝나면 알림을 띄워 줘. 앱으로 설치해서 쓸 거야.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>사진 이름 정리</h3><p>폴더 파일을 다룰 때(전체 권한)</p><pre class="copy">폴더를 고르면 안에 있는 사진 파일 이름을 찍은 날짜 순서로 '2026-08-15_01.jpg'처럼 한 번에 바꿔 주는 앱 만들어 줘. 바꾸기 전에 바뀔 이름 목록을 먼저 보여 주고, 내가 확인하면 바꿔 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>월급날·카드값 D-day</h3><p>늘 띄워 두는 작은 창</p><pre class="copy">월급날이랑 카드 결제일까지 남은 날을 보여 주는 작은 앱 만들어 줘. 항상 위에 떠 있게 하고, 결제일 하루 전에 알림을 띄워 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>영어 단어 퀴즈</h3><p>매일 조금씩</p><pre class="copy">영어 단어장 앱 만들어 줘. 단어와 뜻을 적어 두면 하루 10개씩 퀴즈를 내고, 틀린 단어는 다음 날 다시 내 줘. 매일 저녁 9시에 알림도 띄워 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>'앱으로 설치'가 안 보여요</strong><br>윈도우·맥 클로드 앱을 최신으로 업데이트해요. 베타라 차례차례 열리는 중이라 아직 안 보일 수 있어요. 웹 브라우저(claude.ai)에선 안 보여요. 팀은 기본으로 켜져 있고, 엔터프라이즈는 관리자가 켜야 해요.</li><li><strong>설치가 안 되는 것도 있어요</strong><br>클로드 Docs·Slides·Sheets로 만든 건 설치할 수 없어요(공식 글). HIPAA 조직·하이브리드 배포에서도 안 돼요.</li><li><strong>앱이 안 열려요</strong><br>열 때 인터넷 연결과 클로드 로그인이 필요해요. 로그아웃돼 있으면 클로드 앱에서 다시 로그인해요.</li><li><strong>알림·파일 기능이 안 돼요</strong><br>기본 권한은 브라우저에서 되는 것만 해요. 알림·작업 표시줄은 '앱 권한', 파일은 '전체 권한'을 허락해야 해요. 앱을 고친 뒤엔 권한을 다시 물어요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>앤트로픽은 앱을 설치 전에 검토하지 않아요. 남이 만든 앱엔 전체 권한을 주지 말고, 믿는 앱에만 줘요.</li><li>앱 안에서 클로드를 부르면 내 요금제 사용량에서 빠져요.</li><li>앱 일부를 다른 웹사이트에서 불러오면, 그 부분은 권한을 다시 묻지 않고 바뀔 수 있어요(공식 글).</li><li>설치한 앱은 다른 사람에게 공유할 수 있어요. 대화에서 고치면 그 앱을 쓰는 사람 모두에게 바뀌어요.</li><li>이 정리는 공식 설치 문서(11/24) 기준이에요. 메뉴 이름은 한국어 화면, 시연 그림은 공식 출시 영상이에요. 요청 문장은 예시예요 — 만든 뒤 대화로 다듬어 쓰세요.</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
