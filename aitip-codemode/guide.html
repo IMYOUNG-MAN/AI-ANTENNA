@@ -1,0 +1,382 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 코드 Code Mode — 켜는 법이랑 쓰는 법 | AI ANTENNA</title><meta property="og:title" content="클로드 코드 Code Mode — 켜는 법이랑 쓰는 법"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드 코드 Code Mode — 켜는 법이랑 쓰는 법</h1><p class="outcome">Code Mode는 클로드 코드에 들어 있는 공식 실험 기능이에요. 켜 두면 클로드가 도구를 하나씩 불러 결과를 전부 읽는 대신, 짧은 자바스크립트 코드를 짜서 여러 도구를 한 번에 부르고, 코드가 걸러 낸 결과만 읽어요. 저장해 둔 채용 공고 40개를 훑어 표로 만드는 같은 일을 시켰더니, 대화에 쌓인 양이 9.5만 토큰에서 3.2만 토큰으로 줄었어요(답은 똑같이 13개).</p><figure class="media"><img src="media/g-hero.png" loading="lazy" alt=""><figcaption>같은 요청을 끄고·켜고 돌려 잰 값(격리 환경, Sonnet 5.5, 채용 공고는 시연용으로 만든 것)</figcaption></figure></div>
+<section><h2>준비물</h2><ul class="needs"><li>Claude Code 2.1.323 이상 — 터미널에서 claude --version 으로 확인, 낮으면 claude update</li><li>터미널에서 여는 claude 대화 — VS Code 패널·데스크톱 앱·클라우드에선 안 돼요</li><li>Claude 구독(Pro·Max) 또는 콘솔 계정, 모델은 Opus 5.5·Sonnet 5.5·Haiku 5.5·Fable 5.2</li><li>윈도라면 Git for Windows, 그리고 공식 설치(네이티브) 버전</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 한 줄로 켜기</h3><p>기본은 꺼져 있어요. 윈도 PowerShell이면 $env:CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = &quot;1&quot; 을 치고 이어서 claude 를 쳐요(맥·리눅스는 CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude). 매번 켜 두려면 내 설정 파일(~/.claude/settings.json)의 env에 &quot;CLAUDE_CODE_EXPERIMENTAL_CODE_MODE&quot;: &quot;1&quot; 을 넣어요. 프로젝트 설정 파일에 넣은 건 무시돼요.</p></div><div class="step"><div class="no">2</div><h3>② 처음 한 번 'Yes, turn on Code Mode'</h3><p>처음 켤 때 설명 창이 떠요. 기본 선택이 'No, start without it'이라 그냥 엔터를 치면 꺼진 채로 시작해요. 아래 화살표로 'Yes, turn on Code Mode'로 옮긴 뒤 엔터.</p><figure class="media"><img src="media/g-confirm.png" loading="lazy" alt=""><figcaption>처음 켤 때 뜨는 확인 창(실제 화면)</figcaption></figure></div><div class="step"><div class="no">3</div><h3>③ 켜졌는지 확인</h3><p>대화 맨 위에 'Code Mode (experimental) is on' 줄이 보이면 켜진 거예요. 'will be on after you quit…'이 보이면 한 번 껐다 다시 켜요. 'isn't available'이 보이면 같은 줄에 이유가 적혀 있어요(버전·모델·VS Code 패널 등).</p><figure class="media"><img src="media/g-on.png" loading="lazy" alt=""><figcaption>켜진 화면(실제 화면)</figcaption></figure></div><div class="step"><div class="no">4</div><h3>④ 평소처럼 시키기</h3><p>요청은 똑같이 말로 해요. 클로드가 알아서 코드를 짜서 여러 도구를 한 번에 불러요. 화면엔 'calling … 41 times' 같은 한 줄로 보이고, 결과는 평소처럼 답으로 나와요.</p><figure class="media"><img src="media/g-run.png" loading="lazy" alt=""><figcaption>공고 40개를 코드 한 번으로 부르는 중(실제 화면)</figcaption></figure><figure class="media"><img src="media/g-result.png" loading="lazy" alt=""><figcaption>답 — 신입 가능·마감 전 공고 13개 표(실제 화면, 회사는 가상)</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 클로드가 짠 코드 보기</h3><p>Ctrl+O 를 누르면 대화 기록 화면이 열려요. 'Code' 줄을 펼치면 클로드가 짠 자바스크립트가 보여요. 다시 Ctrl+O 로 돌아와요.</p></div><div class="step"><div class="no">6</div><h3>⑥ 이럴 때 켜 두세요 / 차이가 없는 때</h3><p>차이가 큰 건 노션·드라이브·메일처럼 붙여 둔 도구(MCP)에서 자료 수십 개를 하나하나 열어 봐야 하는 작업이에요. 반대로 검색 한 번으로 금방 좁혀지는 일, 클로드가 원래 스크립트 한 번으로 끝내는 일은 비슷하거나 오히려 조금 더 썼어요. 아래 표는 같은 요청을 끄고·켜고 2~3번씩 잰 값이에요.</p><figure class="media"><img src="media/g-compare.png" loading="lazy" alt=""><figcaption>일마다 다른 차이(격리 환경 실측, 12/2)</figcaption></figure></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>이번만 켜기 (윈도 PowerShell)</h3><p>터미널에서</p><pre class="copy">$env:CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = &quot;1&quot;
+claude</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>이번만 켜기 (맥·리눅스)</h3><p>터미널에서</p><pre class="copy">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>늘 켜 두기</h3><p>~/.claude/settings.json 에</p><pre class="copy">{
+  &quot;env&quot;: {
+    &quot;CLAUDE_CODE_EXPERIMENTAL_CODE_MODE&quot;: &quot;1&quot;
+  }
+}</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>끄기</h3><p>위에서 넣은 값을 지우거나 0으로</p><pre class="copy">$env:CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = &quot;0&quot;</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>효과 보기 좋은 요청 예</h3><p>자료 수십 개를 붙여 둔 도구로 볼 때</p><pre class="copy">노션에 모아 둔 채용 공고 전부 확인해서, 신입도 지원할 수 있고 마감이 안 지난 것만 마감 빠른 순으로 회사·직무·마감일 표로 정리해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>'isn't available'이라고 떠요</strong><br>같은 줄에 이유가 나와요. 버전이 2.1.323보다 낮으면 claude update, 모델이 맞지 않으면 /model 로 Opus 5.5·Sonnet 5.5 등으로, VS Code 패널이면 일반 터미널에서 claude 로 열어요.</li><li><strong>엔터를 쳤는데 꺼진 채로 시작해요</strong><br>확인 창의 기본 선택이 'No'예요. 클로드 코드를 닫고 다시 켜서 아래 화살표로 'Yes, turn on Code Mode'를 고른 뒤 엔터를 쳐요.</li><li><strong>예전 대화를 이어 가려니 안 열려요</strong><br>Code Mode로 시작한 대화는 Code Mode를 켠 채로만 이어 갈 수 있어요. claude --continue / --resume 할 때도 같은 값을 넣어 두세요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>실험 기능이에요. 버전마다 바뀌거나 빠질 수 있다고 공식 문서에 적혀 있어요.</li><li>켜 둔 동안엔 원격 조종(Remote Control)·Claude in Chrome·computer use를 같이 못 써요. 기다리는 코드는 10분이 지나면 멈춰요.</li><li>숫자는 '대화에 쌓인 양'(마지막에 클로드가 읽은 입력 토큰)이에요. 대화 전체에서 쓴 양은 이 시연에서 8~28%만 줄었어요 — 한도가 3배 늘어난다는 뜻은 아니에요.</li><li>이 정리의 화면과 숫자는 격리 환경에서 직접 돌린 기록이에요(Claude Code 2.1.333, Sonnet 5.5, 12/2). 채용 공고·회사는 시연용으로 만든 가상 자료예요.</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
