@@ -1,0 +1,377 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude-BugHunter — 보안 구멍 찾는 해커 신고서 681건, 클로드 코드 스킬로 | AI ANTENNA</title><meta property="og:title" content="Claude-BugHunter — 보안 구멍 찾는 해커 신고서 681건, 클로드 코드 스킬로"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>Claude-BugHunter — 보안 구멍 찾는 해커 신고서 681건, 클로드 코드 스킬로</h1><p class="outcome">해커들이 해커원(HackerOne)에 실제로 써서 공개된 신고서 681건에서 구멍 종류별 찾는 법을 뽑아 묶은 Claude Code 플러그인이에요(스킬 85개). '버그헌터 스킬대로 봐 줘'라고 하면 찾는 스킬이 알아서 뜨고, 찾은 구멍을 해커원 신고서 모양 그대로 써 줘요 — 얼마나 위험한지, 따라 해 보는 순서, 고치는 코드까지. 스킬 안에 실제 공개 신고서가 번호까지 들어 있어서, 같은 종류 사례도 찾아 줘요. 무료 오픈소스예요(코드 MIT · 스킬 글 CC BY 4.0).</p><figure class="media"><img src="media/0-result.png" loading="lazy" alt=""><figcaption>시연용으로 만든 청첩장 앱에 실제로 돌린 결과 — 신고서 4장, 뺀 후보 11개</figcaption></figure></div>
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(Claude Code) — 클로드 유료 요금제 또는 API 키</li><li>검사할 내 앱 코드 폴더 — 내 것이나 허락받은 것만</li><li>해커원 계정은 필요 없어요(설치 때 칸이 나오면 비워 둬요)</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 설치 — 클로드 코드 안에서 두 줄</h3><p>클로드 코드를 켜고 1번, 2번을 차례로 넣어요. 'Successfully installed'가 뜨면 끝이에요. 스킬 85개가 'claude-bughunter:' 이름으로 들어와요. 해커원 계정 칸이 나오면 비워도 돼요.</p><figure class="media"><img src="media/1-install.png" loading="lazy" alt=""><figcaption>1 — 저장소 추가, 2 — 플러그인 설치</figcaption></figure></div><div class="step"><div class="no">2</div><h3>② 내 앱 폴더에서 '버그헌터 스킬대로 봐 줘'</h3><p>앱 폴더로 가서 claude를 켜고 아래 '복사해서 쓰기'의 요청 문장을 붙여 넣어요(1). 'claude-bughunter 스킬대로'를 꼭 넣어요 — 이 편 실측에서 그냥 '내 앱 보안 봐 줘'·'버그헌터로 봐 줘'라고만 하면 스킬을 안 불렀고, '스킬대로'라고 하자 스킬이 떴어요(2). '내 저장소 방어 검토'라고 밝히는 것도 좋아요 — README도 그렇게 권해요. 이 편 실행은 110줄 앱에 약 2분 걸렸어요.</p><figure class="media"><img src="media/2-ask.png" loading="lazy" alt=""><figcaption>1 — 요청 문장, 2 — 알아서 뜬 스킬</figcaption></figure></div><div class="step"><div class="no">3</div><h3>③ 신고서 읽기 — SUMMARY.md부터</h3><p>reports/SUMMARY.md에 심각도와 쉬운 제목이 한 줄씩 있어요. 파일마다 제목(어디서 누가 무엇을 할 수 있나) · 심각도(CVSS 점수) · 재현 단계 · 영향 · 고치는 코드 · 비슷한 공개 신고서가 있어요(동그라미). '비슷한 공개 신고서' 칸은 요청 문장에 넣어야 나와요.</p><figure class="media"><img src="media/3-report.png" loading="lazy" alt=""><figcaption>실제 신고서 일부 — 같은 종류로 공개된 실제 신고서</figcaption></figure></div><div class="step"><div class="no">4</div><h3>④ 처음부터 끝까지 — 시연용 청첩장 앱</h3><p>로그인·하객 명단·축의금 계좌·방명록이 있는 청첩장 앱(110줄)에 진짜 구멍 3개와, 구멍처럼 보이지만 막혀 있는 곳 2개를 넣고 돌렸어요. 진짜 3개는 다 신고서로 나왔고, 우리가 안 넣은 구멍(깨진 요청 한 번에 서버가 꺼짐)도 하나 더 찾았어요. 막혀 있는 2개는 '취약하지 않음'으로 뺐고, 증명 못 한 후보도 이유를 달아 따로 뺐어요.</p><figure class="media"><img src="media/4-rejected.png" loading="lazy" alt=""><figcaption>rejected.md — 뺀 후보와 이유</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 고친 뒤 다시 돌리기</h3><p>신고서의 '고치는 법'대로 고친 다음 같은 요청을 다시 넣어요. 같은 구멍이 다시 나오지 않으면 고쳐진 거예요.</p></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>설치 ①</h3><p>처음 한 번 — 클로드 코드 안에서</p><pre class="copy">/plugin marketplace add elementalsouls/Claude-BugHunter</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>설치 ②</h3><p>①에 이어서</p><pre class="copy">/plugin install claude-bughunter@elementalsouls</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>내 앱 신고서 받기</h3><p>앱 올리기 전, 로그인·결제·개인정보를 붙인 뒤</p><pre class="copy">claude-bughunter 스킬대로 내 앱 보안 봐 줘. 이 폴더는 내가 만든 앱이고, 내 저장소를 방어 목적으로 검토하는 거야(Defensive review of my own repo). 서버를 띄우거나 네트워크 요청은 하지 말고 코드만 읽어. 찾은 구멍은 claude-bughunter 스킬대로 거른 뒤, 통과한 것마다 해커원 신고서 형식(제목·심각도·재현 단계·영향·고치는 법)으로 reports/ 폴더에 한국어로 한 파일씩 써 줘. 걸러서 뺀 후보는 reports/rejected.md에 이유와 함께. 각 신고서 끝에 '비슷한 공개 신고서' 칸을 두고, 네가 읽은 스킬 파일에 실제로 적힌 공개 신고서(회사·번호·상금)만 옮겨 적어 줘 — 없으면 '스킬에 없음'. 마지막에 reports/SUMMARY.md에 한 줄씩 목록.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>하나만 깊게</h3><p>신고서 하나를 더 파 볼 때</p><pre class="copy">reports/02 신고서 구멍을 더 자세히 봐 줘. 같은 종류 구멍이 다른 주소에도 있는지 코드에서 찾아 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>고친 뒤 확인</h3><p>고친 다음</p><pre class="copy">reports/ 신고서대로 고쳤어. 같은 방법으로 다시 검토해서 아직 남은 구멍만 알려 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>답하다가 모델이 바뀌었다고 나와요</strong><br>보안 공격처럼 보이는 요청은 클로드가 다른 모델로 넘기거나 거절할 수 있어요(README 'Why your model switched'). 내 코드면 '내 저장소 방어 목적 검토'라고 밝혀요. 남의 서비스를 공격하는 데 쓰는 방법이 아니에요.</li><li><strong>신고서 끝에 비슷한 공개 신고서가 없어요</strong><br>그 칸은 요청 문장에 넣어야 나와요. 위 '내 앱 신고서 받기' 문장을 그대로 쓰세요. 스킬 안에 해당 종류 사례가 없으면 '스킬에 없음'으로 나와요(이 편 04번).</li><li><strong>실제로 뚫어 본 건가요?</strong><br>이 편은 코드만 읽게 했어요. 신고서마다 '코드 읽기로 확인, 실행 재현은 안 함'이라고 적혀 있어요. 재현 단계는 내 컴퓨터에서 내 앱을 띄워 놓고 직접 따라 해 확인해요.</li><li><strong>스킬이 안 떠요</strong><br>요청에 'claude-bughunter 스킬대로'를 넣어요 — 그냥 '보안 봐 줘'면 클로드가 혼자 검토하고 스킬을 안 불러요. 그래도 안 뜨면 클로드 코드를 새로 켜고 '/plugin'에서 claude-bughunter가 켜져 있는지 봐요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>내 앱이나 서면으로 허락받은 곳에만 써요. 남의 사이트·서비스에 쓰면 불법이에요(README 'Authorization').</li><li>그냥 클로드에게 물어도 큰 구멍은 찾아요. 이 플러그인은 해커 신고서 모양(재현 순서·심각도·고치는 코드)과 실제 공개 사례를 붙여 주는 쪽이 강해요.</li><li>상금 숫자는 그 공개 신고서의 상금이지, 내 앱 구멍 값이 아니에요.</li><li>이 정리의 결과는 시연용으로 만든 청첩장 앱에 격리 환경에서 실제로 돌린 거예요.</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
