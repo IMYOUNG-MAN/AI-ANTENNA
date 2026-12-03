@@ -1,0 +1,381 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>마케팅 스킬 53개(marketingskills) — 광고 문구부터 SEO까지 클로드에 맡기기 | AI ANTENNA</title><meta property="og:title" content="마케팅 스킬 53개(marketingskills) — 광고 문구부터 SEO까지 클로드에 맡기기"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>마케팅 스킬 53개(marketingskills) — 광고 문구부터 SEO까지 클로드에 맡기기</h1><p class="outcome">마케터가 하는 일 53가지를 클로드 스킬로 하나씩 만들어 묶은 무료 오픈소스예요(MIT). 광고 문구 고치기(copy-editing), 블로그 검색 점검(seo-audit), 광고 소재(ad-creative), 이메일 순서(emails), 가격 정하기(pricing)처럼 일마다 스킬이 따로 있고, '/스킬이름'으로 불러 써요. 클로드 코드에는 두 줄로 깔고, 클로드 앱에는 스킬 파일을 올려서 써요. 아래 결과는 시연용으로 만든 가상 제품 '안테나 텀블러'에 격리 환경에서 실제로 돌린 거예요.</p><figure class="media"><img src="media/0-result.png" loading="lazy" alt=""><figcaption>/copy-editing — 광고 첫 줄 전후(시연용 가상 제품, 실제 실행 결과)</figcaption></figure></div>
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(Claude Code) — 클로드 유료 요금제 또는 API 키. 또는 클로드 앱(claude.ai) 유료 요금제 + 설정에서 코드 실행 켜기</li><li>고칠 광고 문구·블로그 글, 그리고 제품 정보(수치·가격·고객 후기) — 정보가 있어야 숫자를 지어내지 않고 채워 줘요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 설치 — 클로드 코드 안에서 두 줄</h3><p>클로드 코드를 켜고 1번, 2번을 차례로 넣어요. 스킬 53개가 한꺼번에 들어와요. '/plugin isn't available'이 뜨는 곳이면 터미널에서 아래 두 줄(claude plugin …)을 써요. 원하는 것만 깔려면 터미널에서 npx skills add coreyhaines31/marketingskills -a claude-code 도 돼요.</p><figure class="media"><img src="media/1-install.png" loading="lazy" alt=""><figcaption>1 — 저장소 추가, 2 — 전부 설치</figcaption></figure></div><div class="step"><div class="no">2</div><h3>② 클로드 앱(claude.ai)에서 쓰려면 — 스킬 파일 올리기</h3><p>깃허브 저장소의 Releases(최신)에서 쓰고 싶은 스킬의 '&lt;이름&gt;-claude-web.zip'을 받아요(예: copy-editing-claude-web.zip). 클로드 앱 '맞춤 설정(Customize) → 스킬(Skills) → + 스킬 만들기 → 스킬 업로드'에 올려요. 파일 하나에 스킬 하나예요. 설정에서 코드 실행이 켜져 있어야 해요.</p></div><div class="step"><div class="no">3</div><h3>③ 먼저 한 번 — 제품 소개 파일 만들기(/product-marketing)</h3><p>모든 스킬이 일을 시작하기 전에 제품·고객·말투를 적은 소개 파일(.agents/product-marketing.md)을 먼저 읽어요. '/product-marketing 우리 제품 소개 파일 만들어 줘'라고 하면 질문하면서 만들어 줘요. 한 번 만들어 두면 다른 스킬이 매번 같은 걸 묻지 않아요.</p></div><div class="step"><div class="no">4</div><h3>④ 광고 문구 고치기 — /copy-editing + 제품 정보</h3><p>아래 '복사해서 쓰기'의 문장에 지금 문구와 제품 정보를 같이 붙여 넣어요. 일곱 가지 기준(명확성·말투·그래서 뭐?·증명·구체성·감정·망설임 줄이기)으로 다시 읽고, 고친 문구와 '고친 이유' 표, 일부러 하지 않은 것까지 적어 줘요.</p><figure class="media"><img src="media/2-why.png" loading="lazy" alt=""><figcaption>고친 이유 표 — 근거 없는 '최고'는 규정 위험까지 짚음</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 정보가 없으면 빈칸으로 물어봐요</h3><p>제품 정보 없이 '잘 팔리게 고쳐 줘'만 하면, 그냥 클로드는 알려 준 적 없는 보온 시간 같은 말을 넣었어요(2번 중 2번). /copy-editing은 모르는 숫자를 [NEED: …] 빈칸으로 두고 '확인이 필요한 정보'를 물어봐요(2번 중 2번). 빈칸을 채워 다시 넣으면 완성본이 나와요.</p><figure class="media"><img src="media/3-need.png" loading="lazy" alt=""><figcaption>같은 요청 — 스킬 없이(왼쪽) / /copy-editing(오른쪽)</figcaption></figure></div><div class="step"><div class="no">6</div><h3>⑥ 블로그 글 검색 점검 — /seo-audit</h3><p>블로그 글 파일(또는 주소)과 사람들이 검색할 낱말을 같이 줘요. 제목·큰 제목(H1)·설명문·이미지 설명·링크 글자까지 영향 큰 순서로 짚고, 고친 제목 예시와 고칠 순서를 줘요. 시연 글에서는 '텀블러'라는 말이 본문에 한 번도 없다는 것부터 짚었어요.</p><figure class="media"><img src="media/4-seo.png" loading="lazy" alt=""><figcaption>/seo-audit 결과 일부(시연용 블로그 글)</figcaption></figure></div><div class="step"><div class="no">7</div><h3>⑦ 광고계 전설 회의 — /marketing-council</h3><p>내 문구를 놓고 오길비·슈워츠 같은 광고계 인물들의 책과 강연 속 원칙으로 클로드가 흉내 낸 회의를 열어요. 실제 인물이 검토한 게 아니라 시뮬레이션이라고 결과 맨 위에 적혀 나와요. 결론보다 '무엇을 시험해 볼지' 고를 때 써요.</p><figure class="media"><img src="media/5-council.png" loading="lazy" alt=""><figcaption>시뮬레이션 회의 — 의장 종합</figcaption></figure></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>설치 ①</h3><p>처음 한 번 — 클로드 코드 안에서</p><pre class="copy">/plugin marketplace add coreyhaines31/marketingskills</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>설치 ②</h3><p>①에 이어서</p><pre class="copy">/plugin install marketing-skills</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>제품 소개 파일</h3><p>설치하고 처음 한 번</p><pre class="copy">/product-marketing 우리 제품 소개 파일 만들어 줘. 모르는 건 나한테 물어봐.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>광고 문구 고치기</h3><p>인스타·검색 광고 첫 줄을 고칠 때</p><pre class="copy">/copy-editing 이 광고 문구를 고쳐 줘. 고친 문구와 고친 이유를 표로 같이 줘. 정보에 없는 숫자는 지어내지 말고 빈칸으로 둬.
+지금 문구: (붙여 넣기)
+아래는 우리 제품 정보야. 이름: (제품명) / 용량·크기: / 성능 수치와 시험 조건: / 무게: / 가격: / 고객 후기(그대로): / 주 고객:</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>블로그 검색 점검</h3><p>회사 블로그·상세 페이지 글을 올리기 전</p><pre class="copy">/seo-audit 이 글이 검색에 잘 걸리게 고칠 곳을 영향 큰 순서로 점검해 줘. 사람들이 검색할 낱말: (예: 출근용 텀블러, 보온 텀블러)
+글: (붙여 넣기 또는 파일·주소)</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>광고계 전설 회의</h3><p>어느 방향으로 고칠지 정할 때</p><pre class="copy">/marketing-council 이 광고 문구를 놓고 회의해 줘. 마지막에 무엇을 시험해 볼지 정리해 줘.
+문구: (붙여 넣기)</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>이메일 순서</h3><p>신제품 알림·가입 환영 메일을 짤 때</p><pre class="copy">/emails 신제품 출시 알림 메일 순서를 짜 줘. 몇 통을 며칠 간격으로 보낼지, 메일마다 제목과 첫 줄까지.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>스킬이 안 떠요</strong><br>말로만 부탁하면 스킬을 안 부를 때가 있어요(이 편 실측 2번 중 1번). 문장 맨 앞에 '/copy-editing'처럼 스킬 이름을 붙여요. 그래도 안 되면 클로드 코드를 새로 켜고 '/plugin'에서 marketing-skills가 켜져 있는지 봐요.</li><li><strong>'/plugin isn't available in this environment'가 떠요</strong><br>웹·원격 환경에서는 /plugin이 안 돼요. 터미널에서 'claude plugin marketplace add coreyhaines31/marketingskills' 다음 'claude plugin install marketing-skills@marketingskills'를 넣거나, npx skills add coreyhaines31/marketingskills -a claude-code 를 써요.</li><li><strong>결과에 [NEED: …]가 잔뜩 나와요</strong><br>제품 정보가 없어서 숫자를 비워 둔 거예요. 수치·가격·후기를 채워서 다시 넣으면 완성본이 나와요. ③의 제품 소개 파일을 만들어 두면 덜 물어봐요.</li><li><strong>클로드 앱에 올렸는데 안 돼요</strong><br>설정에서 코드 실행이 켜져 있어야 스킬을 쓸 수 있어요. 그리고 '-claude-web.zip' 파일을 올려야 해요(다른 이름의 zip은 폴더 구조가 달라요).</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>정보를 다 주면 그냥 클로드도 무난한 문구를 써요(3번 중 3번). 이 스킬은 고친 이유·규정 위험·일부러 안 한 것까지 적고, 모르는 건 빈칸으로 묻는 쪽이 강해요.</li><li>광고에 넣는 수치(보온 시간 등)는 시험 조건을 같이 적고, 사내 기준이나 표시광고 규정으로 한 번 확인해요.</li><li>전설 회의는 시뮬레이션이에요. 실제 인물의 의견이 아니에요.</li><li>이 정리의 결과는 시연용으로 만든 가상 제품 '안테나 텀블러'에 격리 환경에서 실제로 돌린 거예요.</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
