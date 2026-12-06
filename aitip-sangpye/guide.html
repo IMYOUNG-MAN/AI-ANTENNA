@@ -1,0 +1,391 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>상세페이지 플러그인 sangse — 제품 설명 몇 줄로 상세페이지 끝까지 | AI ANTENNA</title><meta property="og:title" content="상세페이지 플러그인 sangse — 제품 설명 몇 줄로 상세페이지 끝까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>상세페이지 플러그인 sangse — 제품 설명 몇 줄로 상세페이지 끝까지</h1><p class="outcome">sangse는 클로드 코드에 붙여 쓰는 상세페이지 플러그인이에요(MIT). 제품 정보 몇 줄과 질문 몇 개에 대한 답을 받아, 손님이 사기 전에 묻는 순서(나를 위한 건가 → 뭘 얻나 → 왜 이 방식 → 나도 될까 → 얼마나 힘든가 → 뭘 받나 → 실패하면 → 왜 지금)대로 컷 10~20장을 짜요. 리뷰어 넷(깐깐한 손님·규제 심사관 등)이 문구를 검토하고, 내가 승인하면 컷마다 문구가 들어간 그림과 스마트스토어 폭(860px) HTML까지 만들어요. 없는 후기·수치는 지어내지 않고 [자료 필요]로 비워 둬요. 위 그림은 sangse 공식 예시(가상 상품)이고, 아래 과정 화면은 꿀고구마 메모로 직접 돌린 거예요.</p><figure class="media"><img src="media/0-example.jpg" loading="lazy" alt=""><figcaption>완성 예시 — sangse 공식 예시(가상 상품 '광양골 매실 데일리젤리') 첫 화면</figcaption></figure></div>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>그림 생성은 ChatGPT 유료 요금제의 코덱스(Codex CLI)가 필요해요. 무료 계정은 그림 단계에서 403으로 막히고 글·HTML 시안까지만 나와요(12/6 직접 확인).</li><li>제품 그림은 AI가 그린 시안이에요. 실제 제품 사진으로 바꿔서 올려요. sangse도 실사진 없이 AI 그림을 실물처럼 올리면 소비자 기만 위험이 있다고 직접 경고해요.</li><li>남의 상세페이지를 긁어 오는 단계가 있어요. 매번 같은 제품군 판매 페이지를 모으는데(insane-research·insane-search), 차단을 우회하고 크롬 창이 뜨고 처음엔 자동 설치도 해요. 원치 않으면 아래 '레퍼런스 수집 끄기' 설정을 넣고, 시작할 때 '레퍼런스 수집은 건너뛰고, 참고할 주소는 내가 줄게'라고 말한 뒤 참고 주소를 직접 줘요. 두 플러그인을 /plugin에서 끄면 sangse가 같이 안 켜져요(의존성).</li><li>처음 실행 때 '깃허브 별 누를까요', '자동 업데이트 켤까요'를 물으면 '괜찮아요'로 넘어가도 기능은 똑같아요(별은 내 gh 계정으로 누르고, 자동 업데이트는 마켓 설정 파일을 고쳐요).</li><li>후기·환불·배송처럼 내가 주지 않은 정보는 [자료 필요] 빈칸으로 남아요. 빈칸이 남아 있으면 게시용 조립(--final)이 막혀요. 채워서 다시 넣으면 바뀐 부분만 다시 검토해요.</li></ul></section>
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(Claude Code) — 클로드 유료 요금제 또는 API 키</li><li>코덱스 CLI + ChatGPT 유료 요금제 — 컷 그림을 그려요(무료는 글·HTML 시안까지)</li><li>제품 정보 몇 줄 — 이름·가격·누가 사는지·보관이나 쓰는 법. 실제 사진이 있으면 증거 컷에 들어가요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 설치 — 클로드 코드 안에서 두 줄</h3><p>아래 '설치 ①·②'를 차례로 넣고 클로드 코드를 다시 켜요. 그림 담당(pumasi), 레퍼런스 수집(insane-research·insane-search), 공용(gptaku-core) 플러그인이 같이 깔려요.</p></div><div class="step"><div class="no">2</div><h3>② 코덱스 준비 — 그림 그리는 쪽</h3><p>터미널에서 'codex login'으로 ChatGPT 유료 계정에 로그인하고, 'codex features enable image_generation'으로 그림 기능을 켜요. 첫 실행 때 sangse가 이걸 점검해 줘요.</p></div><div class="step"><div class="no">3</div><h3>③ 제품 메모로 시작</h3><p>'/sangse' 뒤에 제품 메모를 몇 줄 붙여요. 직접 돌릴 때는 '개미농장 꿀고구마 5kg, 해남 황토밭 11월 수확, 한 상자 29,900원, 선물용·자취생 간식, 서늘한 곳 보관, 스마트스토어에 올릴 거예요'만 넣었어요(가상 예시).</p></div><div class="step"><div class="no">4</div><h3>④ 질문 몇 개에 답하기</h3><p>문구를 쓰기 전에 빠진 것만 물어봐요. 한 번에 최대 4문항, 두 번까지예요. 직접 돌렸을 때는 1라운드 '첫 화면에서 붙잡을 사람·실물 증거·상자 구성·풀어 갈 방식', 2라운드 '교환·환불·품종·출고와 배송'을 물었어요. 모르면 '아직 없음'을 골라도 돼요 — 그 칸은 [자료 필요]로 남아요.</p><figure class="media"><img src="media/2-interview.png" loading="lazy" alt=""><figcaption>직접 돌린 화면 — 1라운드 질문(꿀고구마 메모)</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 컷 시트 → 리뷰어 넷 → 문구 승인</h3><p>손님 질문 순서대로 컷 시트(cuts.md)를 짜고, 코덱스(GPT)가 문구를 사람 말처럼 다시 다듬어요. 그다음 깐깐한 손님·규제 심사관·전환 담당·경쟁사 눈으로 리뷰어 넷이 검토하고, 고친 문장만 한 번 더 봐요. 마지막에 '이대로 그림·HTML 진행'을 골라야 그림을 그려요.</p><figure class="media"><img src="media/3-review.png" loading="lazy" alt=""><figcaption>직접 돌린 화면 — 리뷰어가 따로 돌며 검토</figcaption></figure></div><div class="step"><div class="no">6</div><h3>⑥ 컷 그림 + HTML</h3><p>승인한 문구로 컷마다 그림을 그리고(문구가 그림 안에 들어가요), 스마트스토어 폭 HTML(index.html)로 조립한 뒤 860px·390px로 렌더해 잘림을 검사해요. 상품정보 고시·교환·환불 칸은 그림이 아니라 글로 들어가고, 모르는 값은 노란 [자료 필요]로 남아요.</p><figure class="media"><img src="media/4-need.png" loading="lazy" alt=""><figcaption>직접 돌린 결과 — 교환·환불 컷은 지어내지 않고 빈칸</figcaption></figure></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>설치 ①</h3><p>처음 한 번 — 클로드 코드 안에서</p><pre class="copy">/plugin marketplace add https://github.com/fivetaku/gptaku_plugins.git</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>설치 ②</h3><p>①에 이어서(끝나면 클로드 코드 다시 켜기)</p><pre class="copy">/plugin install sangse</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>코덱스 준비</h3><p>터미널에서 한 번</p><pre class="copy">codex login
+codex features enable image_generation</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>상세페이지 시작</h3><p>제품 메모 몇 줄로</p><pre class="copy">/sangse (제품 이름) 상세페이지 만들어 줘. 레퍼런스 수집은 건너뛰고, 참고할 상세페이지 주소는 내가 줄게.
+- 무엇: 
+- 가격: 
+- 누가 사나: 
+- 보관·쓰는 법: 
+- 올릴 곳: 스마트스토어</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>레퍼런스 수집 끄기 설정</h3><p>남의 판매 페이지를 긁어 오지 않게 — 작업 폴더의 .claude/settings.json</p><pre class="copy">{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [&quot;Skill(insane-research:*)&quot;, &quot;Skill(insane-search:*)&quot;]
+  }
+}</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>빈칸 채우기</h3><p>[자료 필요]를 채울 자료가 생겼을 때</p><pre class="copy">/sangse 아까 상세페이지에 이 자료를 넣어 줘. 바뀐 부분만 다시 검토해 줘.
+- 교환·환불: 
+- 출고·배송: 
+- 실제 사진 경로: </pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>'Unknown command: /sangse'가 떠요</strong><br>설치 뒤 클로드 코드를 다시 켜야 해요. 그래도 안 뜨면 '/plugin'에서 sangse가 켜져 있는지 보고, '/sangse:sangse'로 불러요.</li><li><strong>sangse가 'failed to load'예요</strong><br>insane-research나 insane-search를 끈 경우예요(sangse의 의존성). 두 플러그인은 켜 두고, 레퍼런스 수집은 위 '레퍼런스 수집 끄기 설정'으로 막아요.</li><li><strong>그림 단계에서 403으로 멈춰요</strong><br>코덱스 계정이 무료 요금제예요. ChatGPT 유료 계정으로 'codex login'을 다시 하면 그림 단계부터 이어서 할 수 있어요. 그 전까지는 글과 HTML 시안만 나와요.</li><li><strong>윈도우에서 python3가 없다고 나와요</strong><br>sangse 스크립트는 'python3'를 불러요. 파이썬을 깔고 python3 이름으로도 불리게 해 두세요(윈도우 스토어 바로가기는 끄기).</li></ul></section>
+
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
