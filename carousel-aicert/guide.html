@@ -1,0 +1,378 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>이력서 AI 칸을 채우는 무료 수료 배지 6곳 — 과정 주소와 받는 순서 | AI ANTENNA</title><meta property="og:title" content="이력서 AI 칸을 채우는 무료 수료 배지 6곳 — 과정 주소와 받는 순서"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">AI 안테나 정리본 · 12월 7일</div><h1>이력서 AI 칸을 채우는 무료 수료 배지 6곳 — 과정 주소와 받는 순서</h1><p class="outcome">구글·오픈AI·데이터브릭스·앤트로픽·AWS·IBM이 직접 운영하는 무료 AI 입문 과정 6개예요. 전부 공식 페이지에서 무료 여부, 배지·수료증, 걸리는 시간, 한국어 지원을 하나씩 확인했어요(2026년 12월 6일 기준). 다 듣고 퀴즈나 시험을 통과하면 인증 링크가 붙은 배지가 나오고, 그 링크를 이력서 교육 이수 칸과 링크드인에 붙이면 돼요.</p><figure class="media"><video src="media/08.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>받은 배지를 이력서 교육 이수 칸에 넣은 모습 (가상 예시)</figcaption></figure></div>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>여기 배지는 공인 자격증이 아니라 '이 과정을 끝냈다'는 수료 기록이에요. 오픈AI도 도움말에 공인 자격증이 아니라고 적어 두었어요. 이력서에는 자격증 칸이 아니라 교육 이수 칸에 넣어요.</li><li>무료·시간·언어는 2026년 12월 6일 공식 페이지 기준이에요. 회사가 과정을 바꾸면 달라질 수 있어요.</li><li>구글 과정 영상과 오픈AI 과정 영상이 한국어인지는 확인하지 못했어요. 구글은 사이트 화면이 한국어예요.</li><li>데이터브릭스는 강의는 한국어로 들을 수 있지만, 배지를 주는 시험은 영어·일본어·포르투갈어만 있어요.</li><li>IBM 과정은 한국어가 없어요(영어·일본어·중국어 번체 등 12개 언어). 브라우저 번역을 켜고 들어도 돼요.</li></ul></section>
+<section><h2>준비물</h2><ul class="needs"><li>구글 계정(구글), 챗GPT 계정(오픈AI), 무료 클로드 계정(앤트로픽) — 이미 있으면 새로 만들 필요 없어요</li><li>데이터브릭스·AWS Skill Builder·IBM SkillsBuild는 사이트에서 메일로 무료 가입</li><li>강의를 볼 컴퓨터나 폰. AWS 게임은 컴퓨터 브라우저가 편해요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>구글 — 생성형 AI 소개 (Introduction to Generative AI) · 45분</h3><p>skills.google 에서 '생성형 AI 소개'를 열고 구글 계정으로 가입해요. 생성형 AI가 뭔지, 기존 머신러닝과 뭐가 다른지 짚어 주는 입문 과정이에요. 과정을 다 들으면 완료 배지가 나와요. 가입은 무료이고, 이 과정에는 크레딧이 드는 실습이 없어요. 주소: https://www.skills.google/course_templates/536</p><figure class="media"><img src="media/cover-google.png" loading="lazy" alt=""><figcaption>Google Skills 공식 과정 페이지 — 45분 · 입문 (ⓒGoogle)</figcaption></figure></div><div class="step"><div class="no">2</div><h3>오픈AI — AI Foundations (AI 기초) · 60~75분</h3><p>OpenAI Academy(academy.openai.com)에서 챗GPT 계정으로 들어가요. 과정은 무료이고, 마지막 평가(10~20문항)에서 80% 이상 맞히면 배지가 나와요. 기초 경로 3과정(AI 기초 · 응용 AI 기초 · 에이전트와 워크플로)을 다 통과하면 경로 수료증도 따로 받아요. 배지·수료증 받는 법은 공식 도움말에 그림과 함께 있어요: https://help.openai.com/ko-kr/articles/20001270</p><figure class="media"><img src="media/openai-pair.png" loading="lazy" alt=""><figcaption>AI Foundations 배지와 기초 경로 수료증 공식 견본 — 학습자 정보는 빈칸 (ⓒOpenAI)</figcaption></figure></div><div class="step"><div class="no">3</div><h3>데이터브릭스 — Generative AI Fundamentals · 2시간 20분</h3><p>데이터브릭스 아카데미에서 무료로 가입하고, 강의 'Generative AI Fundamentals'(2시간, 한국어 있음)를 들은 뒤 시험 'Generative AI Fundamentals Accreditation'(20분 시험, 페이지 표기 25분)을 봐요. 80% 이상이면 데이터브릭스 배지가 나와요. 둘 다 카탈로그에 FREE로 표시돼요. 강의: https://www.databricks.com/training/catalog?search=generative%20ai%20fundamentals · 시험: https://www.databricks.com/training/catalog/generative-ai-fundamentals-accreditation-1811</p><figure class="media"><img src="media/db-cards.png" loading="lazy" alt=""><figcaption>공식 카탈로그 — 강의(FREE · 2H)와 시험(FREE · 25M) (ⓒDatabricks)</figcaption></figure></div><div class="step"><div class="no">4</div><h3>앤트로픽 — AI Fluency: Framework &amp; Foundations (AI 역량: 프레임워크 및 기초) · 4시간</h3><p>Claude Academy에서 무료 클로드 계정으로 들어요. 14레슨과 퀴즈 1개이고, 영상 대부분을 한국어 더빙으로 들을 수 있어요. 마지막 퀴즈를 통과하면 바로 수료 배지가 나오고, PDF로 받거나 'LinkedIn에 추가' 버튼으로 올리거나 공개 인증 링크를 붙일 수 있어요. 배지는 만료되지 않아요. 주소: https://academy.claude.com/ko/courses/ai-fluency-framework-foundations</p><figure class="media"><video src="media/claude-roadmap.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>공식 강의 영상 한국어판 — 과정 로드맵 (ⓒAnthropic)</figcaption></figure></div><div class="step"><div class="no">5</div><h3>AWS — Cloud Quest: Generative AI Practitioner · 게임 과제 10개</h3><p>AWS Skill Builder(skillbuilder.aws)에 무료로 가입하고 Cloud Quest에서 'Generative AI Practitioner'를 골라요. 3D 가상 도시에서 손님이 낸 문제를 AI로 풀어 주는 게임이에요. 입문 과제 2개와 생성형 AI 과제 8개를 다 깨면 Credly 배지가 나와요. 2025년 11월부터 게임 전체가 한국어로 나와요. 소개: https://aws.amazon.com/blogs/training-and-certification/learn-generative-ai-with-aws-cloud-quest-generative-ai-practitioner/ · 배지: https://www.credly.com/org/amazon-web-services/badge/aws-cloud-quest-generative-ai-practitioner-training</p><figure class="media"><video src="media/aws-cut.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>공식 소개 영상 — 손님 대화 → 도시 짓기 → 배지 획득 (ⓒAmazon Web Services)</figcaption></figure></div><div class="step"><div class="no">6</div><h3>IBM — Artificial Intelligence Fundamentals · 10시간+</h3><p>IBM SkillsBuild에 무료로 가입하고 'Artificial Intelligence Fundamentals'를 들어요. 머신러닝, 자연어 처리, 컴퓨터 비전, 챗봇, AI 윤리, AI 일자리 전망까지 여섯 개 중 가장 넓게 다뤄요. 끝나면 누구나 진짜인지 확인할 수 있는 Credly 배지가 나와요. 한국어는 없어요. 목록: https://skillsbuild.org/digital-credentials · 배지: https://www.credly.com/org/ibm-skillsbuild/badge/artificial-intelligence-fundamentals</p><figure class="media"><img src="media/ibm-badge.png" loading="lazy" alt=""><figcaption>Credly 배지 공식 견본 (ⓒIBM SkillsBuild)</figcaption></figure></div><div class="step"><div class="no">7</div><h3>이력서·링크드인에 넣기</h3><p>이력서 교육 이수 칸에 '받은 날짜 · 과정 원래 이름 · 운영 회사'를 한 줄씩 적고, 줄 끝에 배지 인증 링크를 붙여요(예: 2026.12  AI Fluency: Framework &amp; Foundations · Anthropic · 인증 링크). 면접관이 링크를 누르면 진짜 받은 배지인지 바로 확인해요. 링크드인은 '프로필 섹션 추가 → 라이선스 및 자격증'에 과정 이름·발급 기관·인증 링크를 넣어요. Claude Academy·Credly(AWS·IBM)처럼 배지 페이지에 링크드인 버튼이 있으면 버튼 하나로 올라가요.</p></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>구글 생성형 AI 소개</h3><p>구글 계정으로</p><pre class="copy">https://www.skills.google/course_templates/536</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>오픈AI 배지·수료증 안내(도움말)</h3><p>챗GPT 계정으로</p><pre class="copy">https://help.openai.com/ko-kr/articles/20001270</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>데이터브릭스 강의 찾기</h3><p>강의 2시간</p><pre class="copy">https://www.databricks.com/training/catalog?search=generative%20ai%20fundamentals</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>데이터브릭스 시험</h3><p>배지 받는 시험</p><pre class="copy">https://www.databricks.com/training/catalog/generative-ai-fundamentals-accreditation-1811</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>앤트로픽 AI Fluency</h3><p>무료 클로드 계정으로</p><pre class="copy">https://academy.claude.com/ko/courses/ai-fluency-framework-foundations</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>AWS Cloud Quest 소개</h3><p>Skill Builder 가입 뒤</p><pre class="copy">https://aws.amazon.com/blogs/training-and-certification/learn-generative-ai-with-aws-cloud-quest-generative-ai-practitioner/</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>IBM SkillsBuild 자격 목록</h3><p>AI Fundamentals 찾기</p><pre class="copy">https://skillsbuild.org/digital-credentials</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>어느 것부터 들어야 해요?</strong><br>짧은 순서대로 구글(45분) → 오픈AI(60~75분) → 데이터브릭스(2시간 20분) → 앤트로픽(4시간)이 부담이 적어요. AWS는 게임이라 틈틈이, IBM은 가장 길어서 마지막에 두면 돼요.</li><li><strong>이력서 자격증 칸에 넣어도 되나요?</strong><br>공인 자격증이 아니라 수료 기록이라 '교육 이수' 칸이 맞아요. 링크를 붙여 두면 면접관이 직접 확인해요.</li><li><strong>데이터브릭스 시험이 영어라 걱정돼요</strong><br>강의는 한국어로 들을 수 있어요. 시험은 영어·일본어·포르투갈어만 있으니 강의 용어를 영어로 같이 봐 두면 편해요.</li></ul></section>
+
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
