@@ -1,0 +1,380 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>깃허브 지난주 TOP 5 — 설치부터 쓰는 법까지 | AI ANTENNA</title><meta property="og:title" content="깃허브 지난주 TOP 5 — 설치부터 쓰는 법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>깃허브 지난주 TOP 5 — 설치부터 쓰는 법까지</h1><p class="outcome">11/30(월)~12/6(일) 일주일 동안 깃허브 별(찜)이 많이 늘어난 AI 도구 다섯 개예요. 우리가 잴 수 있는 저장소 3,900여 개에서 센 어림값이라 숫자는 백 자리로 반올림했고, 3~5위는 차이가 작아요. 설치와 쓰는 법은 각 저장소의 공식 설치 문서 기준이에요.</p><figure class="media"><img src="media/gh-rank.png" loading="lazy" alt=""><figcaption>일주일 동안 늘어난 별(약) · 11/30~12/6</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>1·2·3·5위: 클로드 코드(Claude Code)가 깔려 있으면 바로 붙여요. Orca와 REA는 코덱스(Codex) 같은 다른 AI로도 돼요</li><li>2·3위: Node.js (터미널에 node -v를 쳐서 숫자가 나오면 있는 거예요)</li><li>4위: 도커(Docker)와 클로드·GPT API 키 (API 요금은 따로 나가요)</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>1위 Orca: 큰 작업을 여러 AI에 나눠 시키기 (약 +15,000)</h3><p>AI 하나에 큰 작업을 맡기면 잘게 나눠 다른 AI들에 시키고, 끝난 결과를 모아 오는 데스크톱 앱이에요.<br>설치: orca.dev/download에서 내 컴퓨터용(맥·윈도·리눅스)을 받아 열어요.<br>쓰는 법: ① 왼쪽 Add Repo로 작업할 폴더를 넣고 ② + 를 눌러 작업을 만들고 ③ AI로 Claude Code를 골라요. ④ 아래 'Orca 요청'처럼 나눠 달라고 적어요. 나눠 시키기는 시험 기능이라 안 되면 Settings → Experimental을 보고, 거기 없으면 orca.dev/docs/cli/orchestration 안내를 따라 해요.<br>원본 github.com/stablyai/orca · MIT</p><figure class="media"><img src="media/gh-orca.jpg" loading="lazy" alt=""><figcaption>공식 화면: 일꾼 AI 둘에 일을 맡기고, 끝난 결과가 돌아온 모습</figcaption></figure></div><div class="step"><div class="no">2</div><h3>2위 Sculta: 말로 3D 모델 만들기 (약 +10,700)</h3><p>클로드에 붙이면 말로 시킨 물건을 3D 모델로 만들어요. 예전 이름은 forma예요.<br>설치: 작업할 폴더의 터미널에 아래 'Sculta 붙이기' 한 줄을 넣고 클로드 코드를 다시 켜요.<br>쓰는 법: 물건, 크기, 받을 파일을 한 번에 말하고 '단위는 mm'를 꼭 붙여요. 3D 프린터용은 STL이나 3MF, 웹·게임용은 GLB로 받아요.<br>원본 github.com/wrong-nebula/sculta · GPL-3.0</p><figure class="media"><img src="media/gh-sculta.png" loading="lazy" alt=""><figcaption>공식 예시: Sculta로 만든 3D 모델들</figcaption></figure></div><div class="step"><div class="no">3</div><h3>3위 REA: 다른 앱 기능이 어떻게 돌아가는지 알아내기 (약 +8,200)</h3><p>앱·게임·웹사이트의 기능이 어떻게 돌아가는지 AI가 살펴서 근거와 함께 설명하고, 내 프로젝트에 맞게 새로 만들어요.<br>설치: 새 폴더에서 npx rea-agents setup → 쓰는 AI를 고르고 → 설치 계획을 허락하고 → AI를 다시 켜요.<br>쓰는 법: 살펴볼 앱 폴더를 알려 주고 '이 기능이 어떻게 돌아가는지 찾아 줘'라고 해요. 처음이면 공식 연습용 앱으로 해 보세요(아래 'REA 연습').<br>원본 github.com/morluto/rea · MIT</p><figure class="media"><img src="media/gh-rea.jpg" loading="lazy" alt=""><figcaption>공식 예시: 공룡 게임이 왜 빨라지는지 묻고, 속도 막대를 달아 새로 만든 것</figcaption></figure></div><div class="step"><div class="no">4</div><h3>4위 ARTEX: 내 사이트 보안 점검 (약 +7,900)</h3><p>AI 여럿이 나눠서 보안 점검을 하고, 찾은 구멍에 실제 주고받은 기록을 증거로 붙여요.<br>설치: 도커를 켜고 아래 'ARTEX 설치'를 넣어 1번(all-Docker)을 골라요. 윈도·맥의 도커 데스크톱은 INSTALL.md의 'Docker Desktop' 칸을 따라 해요.<br>쓰는 법: ① localhost:8787을 열어 설치 때 나온 토큰을 넣고 ② System → LLM에 API 키를 넣고 ③ 점검할 내 사이트를 적어 작업을 만들어요. 내가 만들었거나 허락받은 곳에만 써요.<br>원본 github.com/BaaRai/ARTEX · AGPL-3.0</p><figure class="media"><img src="media/gh-artex.png" loading="lazy" alt=""><figcaption>공식 화면: 찾은 구멍을 위험한 정도로 나눠 보여 줘요</figcaption></figure></div><div class="step"><div class="no">5</div><h3>5위 BugHunter: 내 앱 보안 점검 스킬 (약 +7,700)</h3><p>공개된 해커 신고서 681건에서 뽑은 '구멍 찾는 법'을 클로드 코드 스킬 85개로 묶은 거예요.<br>설치: 클로드 코드 안에 아래 두 줄을 차례로 넣어요. 해커원 계정 칸이 나오면 비워도 돼요.<br>쓰는 법: 내 앱 폴더에서 클로드 코드를 켜고 아래 'BugHunter 요청'을 넣어요. 'claude-bughunter 스킬대로'라고 적어야 스킬이 잘 떠요. 내가 만들었거나 서면으로 허락받은 앱에만 써요.<br>원본 github.com/elementalsouls/Claude-BugHunter · MIT</p><figure class="media"><img src="media/gh-bughunter.png" loading="lazy" alt=""><figcaption>클로드 코드에 붙여서 내 앱을 점검해요(설명 그림)</figcaption></figure></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>Orca 요청</h3><p>Orca에서 Claude Code를 켠 뒤, 만들 것만 바꿔서</p><pre class="copy">예약 앱을 만들 거야. 로그인, 예약 달력, 알림으로 일을 나눠서 Orca 오케스트레이션으로 일꾼 AI한테 하나씩 동시에 맡겨 줘. 다 끝나면 결과를 모아서 무엇이 됐고 무엇이 남았는지 알려 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>Sculta 붙이기</h3><p>터미널, 작업할 폴더에서 한 번</p><pre class="copy">claude mcp add sculta -- npx -y -p sculta-3d sculta-mcp</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>Sculta 요청</h3><p>클로드 코드 입력창에</p><pre class="copy">손잡이 달린 머그컵을 만들어 줘. 높이 95mm, 지름 80mm, 벽 두께 4mm. 3D 프린터용 mug.stl이랑 4면 미리보기 mug.png를 지금 폴더에 저장해 줘. 단위는 mm.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>REA 설치</h3><p>터미널, 새로 만든 폴더에서</p><pre class="copy">npx rea-agents setup</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>REA 연습</h3><p>공식 연습용 메모 앱으로 먼저 해 보기</p><pre class="copy">https://rea.tools/examples/notes-example.zip 을 새 폴더에 받아서 풀어 줘. REA로 'Export notes' 버튼을 누르면 무슨 일이 일어나는지 찾아서, 파일이 어디에 저장되고 어떤 칸이 들어가는지 근거가 되는 파일과 줄까지 보여 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>ARTEX 설치</h3><p>터미널, 도커를 켠 뒤</p><pre class="copy">git clone https://github.com/BaaRai/ARTEX.git
+cd ARTEX
+./install.sh</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>BugHunter 설치 ①</h3><p>클로드 코드 안에서</p><pre class="copy">/plugin marketplace add elementalsouls/Claude-BugHunter</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>BugHunter 설치 ②</h3><p>①에 이어서</p><pre class="copy">/plugin install claude-bughunter@elementalsouls</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>BugHunter 요청</h3><p>내 앱 폴더에서</p><pre class="copy">claude-bughunter 스킬대로 내 앱 보안 봐 줘. 이 폴더는 내가 만든 앱이고, 내 저장소를 방어 목적으로 검토하는 거야. 서버를 띄우거나 네트워크 요청은 하지 말고 코드만 읽어. 찾은 구멍마다 얼마나 위험한지, 왜 그런지, 고치는 법을 한국어로 써 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>뭐부터 써 볼까요?</strong><br>처음이면 2위 Sculta가 쉬워요. 한 줄 붙이고 말로 시키면 끝이에요. 앱을 만들고 있으면 5위 BugHunter로 점검하고, 한꺼번에 시킬 일이 많으면 1위 Orca를 써요. 4위 ARTEX는 도커와 API 키가 있어야 해서 제일 나중에 해도 돼요.</li><li><strong>붙였는데 클로드 코드에서 안 보여요</strong><br>클로드 코드를 껐다 다시 켜요. Sculta는 /mcp, BugHunter는 /plugin을 치면 붙었는지 보여요.</li><li><strong>윈도에서 npx가 막혀요</strong><br>'running scripts is disabled'라고 나오면 npx 대신 npx.cmd로 넣어요(REA 공식 설치 문서).</li><li><strong>BugHunter를 쓰다가 클로드가 거절해요</strong><br>보안 공격처럼 보이는 요청은 클로드가 막을 수 있어요. 내가 만든 앱을 방어 목적으로 검토한다고 적어요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>ARTEX와 BugHunter는 내가 만들었거나 허락받은 사이트·앱에만 써요. 허락 없이 남의 사이트를 점검하면 불법이에요.</li><li>REA로 살펴보기 전에 그 앱의 이용 약관을 확인해요. 분석을 막아 둔 서비스가 많아요.</li><li>순위 기준: 11/30 0시~12/6 24시(한국 시각)에 늘어난 별. 두 시각을 다 잴 수 있는 저장소 3,900여 개에서 셌고, 자정 값은 앞뒤 기록으로 어림했어요. 깃허브 전체 순위는 아니에요.</li><li>다섯 개 모두 오픈소스라 받는 건 무료예요. 안에서 쓰는 AI(클로드·GPT) 요금은 각자 쓰는 요금제대로 나가요.</li><li>원본: <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">github.com/stablyai/orca</a> (MIT)</li><li>원본: <a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">github.com/wrong-nebula/sculta</a> (GPL-3.0)</li><li>원본: <a href="https://github.com/morluto/rea" target="_blank" rel="noopener">github.com/morluto/rea</a> (MIT)</li><li>원본: <a href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">github.com/BaaRai/ARTEX</a> (AGPL-3.0)</li><li>원본: <a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">github.com/elementalsouls/Claude-BugHunter</a> (MIT)</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
