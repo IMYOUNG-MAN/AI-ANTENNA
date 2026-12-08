@@ -1,0 +1,382 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 코드 한도 아끼는 세팅 방법 4가지 | AI ANTENNA</title><meta property="og:title" content="클로드 코드 한도 아끼는 세팅 방법 4가지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드 코드 한도 아끼는 세팅 방법 4가지</h1><p class="outcome">클로드 코드는 한 줄만 물어봐도 앞 대화를 다시 읽어요. 그래서 네 가지를 해 두면 좋아요. /usage로 한도를 어디에 썼는지 보고, /clear와 /compact로 지난 대화를 줄이고, RTK로 긴 명령 결과를 짧게 넘기고, Graphify로 볼 파일부터 찾게 해요. 앞의 둘은 설치 없이 바로 되고, 뒤의 둘만 깔면 돼요.</p><figure class="media"><img src="media/hero-four.png" loading="lazy" alt=""><figcaption>1·2번은 치기만, 3·4번은 설치</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>Claude Code 2.1.305 이상 — f 키가 이 버전부터 돼요. 터미널에서 claude --version으로 보고, 낮으면 claude update</li><li>/usage의 사용량 나눠 보기는 Pro·Max·Ultra·Team·Enterprise 요금제에서 나와요</li><li>Graphify는 파이썬 3.11.5~3.14와 uv가 필요해요(uv 설치 명령은 아래 '복사해서 쓰기')</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>/usage — 한도를 어디에 썼는지 보기</h3><p>클로드 코드 안에서 /usage를 치면 남은 한도 아래에 '무엇이 사용량을 차지했는지'가 퍼센트로 나와요. d를 누르면 최근 24시간, w를 누르면 최근 7일이에요. 퍼센트는 그 줄에 해당하는 사용량의 비중이에요. 고치면 그만큼 줄어든다는 뜻이 아니고, 줄끼리 겹쳐서 합이 100%를 넘기도 해요. 이 컴퓨터 기록만으로 낸 어림값이에요.</p><figure class="media"><img src="media/usage-row.png" loading="lazy" alt=""><figcaption>실제로 나온 줄만 옮긴 화면 — 생각 단계를 일부러 max로 두고 돌렸어요</figcaption></figure></div><div class="step"><div class="no">2</div><h3>f 키 — 클로드가 바꿀 수 있는 것만 맡기기</h3><p>아래쪽에 'f to fix'가 보이면 f를 눌러요. 줄 끝이 /effort로 끝나면 바로 바뀌어요. run /clear, run /compact처럼 run이 붙은 줄은 직접 쳐야 해요. 나머지는 일부만 클로드가 맡고, 바꾸기 전에 무엇을 바꿀지 보여 줘요.</p><figure class="media"><img src="media/usage-fixed.png" loading="lazy" alt=""><figcaption>f를 누른 뒤 — 생각 단계가 auto로 바뀜</figcaption></figure><figure class="media"><img src="media/usage-clear.png" loading="lazy" alt=""><figcaption>run /clear가 붙은 줄은 직접 쳐요</figcaption></figure></div><div class="step"><div class="no">3</div><h3>다른 일을 시작할 땐 /clear</h3><p>로그인 화면을 고치다가 결제 화면으로 넘어간다면 앞 대화는 필요 없어요. 먼저 /rename 로그인 화면처럼 이름을 붙여 두고 /clear를 쳐요. 나중에 /resume을 치면 그 대화로 돌아갈 수 있어요. /clear 자체는 한도를 쓰지 않아요.</p><figure class="media"><img src="media/clear-compact.png" loading="lazy" alt=""><figcaption>다른 일이면 /clear, 하던 일이면 /compact</figcaption></figure></div><div class="step"><div class="no">4</div><h3>하던 일을 이어 갈 땐 /compact</h3><p>긴 대화를 요약으로 바꾸고 이어서 해요. 뒤에 남길 것을 적으면 그 내용을 챙겨요. 예: /compact 바꾼 파일과 남은 할 일 위주로. 요약하려면 대화를 한 번 다 읽어야 해서 /compact도 한도를 써요. 앞 내용이 필요 없으면 /clear가 나아요.</p></div><div class="step"><div class="no">5</div><h3>RTK — 긴 명령 결과를 짧게 넘기기</h3><p>설치하고 rtk init -g를 한 번 친 다음 클로드 코드를 다시 켜요. 그 뒤로 클로드가 git log나 테스트 같은 명령을 돌리면, RTK가 결과를 줄여서 넘겨요. 따로 부를 필요는 없어요. 터미널에서 rtk gain을 쳐서 기록 화면이 나오면 제대로 깔린 거예요. 결과 전체가 필요하면 rtk bypass 뒤에 명령을 붙여요.</p><figure class="media"><img src="media/rtk-flow.png" loading="lazy" alt=""><figcaption>RTK가 하는 일</figcaption></figure></div><div class="step"><div class="no">6</div><h3>Graphify — 볼 파일부터 찾게 하기</h3><p>순서는 넷이에요. ① uv tool install graphifyy(y가 두 개) ② graphify install ③ 프로젝트 폴더에서 클로드 코드를 켜고 /graphify . ④ 같은 폴더의 터미널에서 graphify claude install. 네 번째까지 해 두면 클로드가 파일을 찾거나 읽기 전에 지도부터 보라고 알려 줘요. 지도는 graphify-out 폴더의 graph.html을 브라우저로 열면 보여요.</p><figure class="media"><img src="media/graphify-map.png" loading="lazy" alt=""><figcaption>공식 README의 지도 예시(FastAPI 프로젝트)</figcaption></figure></div><div class="step"><div class="no">7</div><h3>처음부터 끝까지 따라 하기</h3><p>가계부 앱을 만든다고 해 볼게요. 1) 아침에 /usage를 치고 w를 눌러 지난 7일을 봐요. f가 보이면 눌러요. 2) '지출 추가 화면 고쳐 줘'로 일을 시작해요. 3) 대화가 길어졌는데 같은 화면을 계속 고칠 거면 /compact 바꾼 파일과 남은 할 일 위주로. 4) 화면이 끝나고 통계로 넘어갈 땐 /rename 지출 추가 화면, 그다음 /clear. 5) '지출 저장하는 함수를 고치면 어디가 영향받는지 지도에서 찾아 줘'라고 물어요. RTK는 그동안 알아서 돌아요.</p></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>버전 확인·업데이트</h3><p>f 키가 안 보일 때, 터미널에서</p><pre class="copy">claude --version
+claude update</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>대화 이름 붙이기</h3><p>비우기 전에, 클로드 코드 안에서</p><pre class="copy">/rename 로그인 화면</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>대화 비우기</h3><p>다른 일로 넘어갈 때(돌아올 땐 /resume)</p><pre class="copy">/clear</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>요약하고 이어 가기</h3><p>하던 일을 계속할 때</p><pre class="copy">/compact 바꾼 파일과 남은 할 일 위주로</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>RTK 설치 — 윈도</h3><p>터미널에서 한 줄씩, 끝나면 클로드 코드 다시 켜기</p><pre class="copy">winget install rtk-ai.rtk
+rtk init -g</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>RTK 설치 — 맥</h3><p>터미널에서 한 줄씩, 끝나면 클로드 코드 다시 켜기</p><pre class="copy">brew install rtk
+rtk init -g</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>uv 설치 — 윈도</h3><p>uv가 없을 때만</p><pre class="copy">winget install astral-sh.uv</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>uv 설치 — 맥·리눅스</h3><p>uv가 없을 때만</p><pre class="copy">curl -LsSf https://astral.sh/uv/install.sh | sh</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>Graphify 설치</h3><p>터미널에서 한 번</p><pre class="copy">uv tool install graphifyy
+graphify install</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>지도 만들기</h3><p>프로젝트 폴더의 클로드 코드 안에서</p><pre class="copy">/graphify .</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>지도부터 보게 하기</h3><p>지도를 만든 뒤, 같은 폴더의 터미널에서</p><pre class="copy">graphify claude install</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>/usage에 f가 안 보여요</strong><br>버전이 2.1.305보다 낮거나, 클로드가 대신 바꿀 수 있는 줄이 없거나, Remote Control이 켜져 있을 때예요. 먼저 claude update를 해 보세요.</li><li><strong>rtk gain이 안 돼요</strong><br>이름이 같은 다른 프로그램이 깔렸을 수 있어요. 지우고 위 설치 명령으로 다시 깔아요. 설치 직후라면 터미널을 닫았다 다시 열어 보세요.</li><li><strong>graphify 명령을 못 찾아요</strong><br>uv tool update-shell을 치고 터미널을 다시 열어요.</li><li><strong>코드를 많이 바꿨는데 지도가 옛날 거예요</strong><br>프로젝트 폴더의 터미널에서 graphify update .을 쳐요.</li><li><strong>지우고 싶어요</strong><br>RTK는 rtk init -g --uninstall 다음에 프로그램을 지워요(윈도 winget uninstall rtk-ai.rtk, 맥 brew uninstall rtk). Graphify는 graphify uninstall 다음에 uv tool uninstall graphifyy.</li></ul></section>
+<section><h2>알고 쓰기</h2><ul class="plain"><li>한도가 얼마나 줄어드는지는 작업마다 달라요. RTK는 명령 결과만, Graphify는 파일을 찾는 과정만 줄여서 세션 전체로 보면 차이가 작을 때도 있어요.</li><li>이럴 때 잘 맞아요: 한 창을 종일 켜 둘 때, 테스트나 git 명령을 자주 돌릴 때, 파일이 많은 프로젝트. 파일 몇 개짜리 작은 프로젝트라면 1·2번만 해도 충분해요.</li><li>Graphify는 코드 파일을 내 컴퓨터에서 처리해요. 폴더에 문서·PDF·그림이 있으면 그 부분은 클로드가 읽어서 한도를 써요. 코드만 하려면 터미널에서 graphify extract . --code-only.</li><li>클로드가 코드를 짧게 쓰게 하고 싶다면 Ponytail도 있어요. 읽는 양이 아니라 쓰는 코드를 줄이는 쪽이에요. <a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">github.com/DietrichGebert/ponytail</a></li><li>/usage 화면은 Claude Code 2.1.337에서 직접 돌린 기록이고, RTK와 Graphify 설치는 12월 9일 공식 README 기준이에요. 출처: <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">code.claude.com/docs/en/costs</a> · <a href="https://github.com/rtk-ai/rtk" target="_blank" rel="noopener">github.com/rtk-ai/rtk</a> · <a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">github.com/Graphify-Labs/graphify</a></li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
