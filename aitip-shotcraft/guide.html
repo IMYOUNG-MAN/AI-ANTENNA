@@ -1,0 +1,381 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>video-shotcraft 설치부터 사용 방법까지 | AI ANTENNA</title><meta property="og:title" content="video-shotcraft 설치부터 사용 방법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>video-shotcraft 설치부터 사용 방법까지</h1><p class="outcome">클로드 코드에 video-shotcraft 스킬을 깔고 사이트 주소를 주면, 클로드 코드가 사이트를 열어 화면을 찍고, 미리 만들어 둔 화면 움직임 150가지 중에서 골라 입혀 홍보 영상 MP4를 만들어 줘요. 배경음악까지 넣고, 세로 화면으로 달라고 하면 세로로 나와요.</p><figure class="media"><video src="media/promo.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>시연용으로 만든 회의실 예약 사이트로 실제로 나온 영상(15초)</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>Claude Code(유료 요금제나 API 키). Codex에서도 쓸 수 있다고 적혀 있어요</li><li>Node.js와 npm, ffmpeg — 영상 렌더와 프레임 확인에 써요. 렌더용 크롬은 처음 렌더할 때 알아서 받아요</li><li>영상으로 만들 사이트 주소나 프로젝트 폴더. 로그인해야 보이는 화면이면 캡처나 화면 녹화를 넘겨요</li><li>공식 시험 환경은 macOS예요. 저희는 윈도우 11에서 끝까지 MP4가 나오는 걸 확인했어요(12월 10일)</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>스킬 설치</h3><p>클로드 코드 창에 아래 '설치' 문장을 그대로 붙여 넣으면 알아서 받아 깔아요. 터미널에 익숙하면 npx skills add 명령도 돼요. 깔고 나면 클로드 코드를 한 번 껐다 켜세요.</p></div><div class="step"><div class="no">2</div><h3>주소 주고 요청하기</h3><p>사이트 주소와 함께 '홍보 영상 만들어 줘'라고 적어요. 세로(1080×1920), 길이, 영상 속 글자 언어를 같이 적으면 좋아요. 만드는 방식을 안 적으면 클로드가 사이트를 살펴본 뒤 세 방식 중 무엇으로 할지 묻고 기다려요.</p><figure class="media"><img src="media/prompt.png" loading="lazy" alt=""><figcaption>시연에 넣은 요청 문장(줄여서 옮김)</figcaption></figure></div><div class="step"><div class="no">3</div><h3>만드는 방식 셋 중 고르기</h3><p>① 템플릿 그대로(Ink Press라는 완성 템플릿에 내 화면·글·로고만 바꿔 끼움, 가장 빠름) ② 알아서 만들기(自主自由创作 — 방향, 장면, 음악까지 클로드가 정하고 끝까지 감) ③ 같이 만들기(共同创作 — 소개 글, 방향, 장면 순서를 단계마다 나한테 확인받음). 처음이면 ②로 한 편 뽑아 보고, 마음에 안 드는 곳만 고쳐 달라고 하는 게 편해요.</p></div><div class="step"><div class="no">4</div><h3>클로드가 화면을 찍어 와요</h3><p>사이트를 헤드리스 브라우저로 열어 3배 해상도로 찍어요. 그림을 새로 그리지 않고 진짜 화면을 쓰니까 글자와 색이 내 사이트 그대로예요.</p><figure class="media"><img src="media/capture.jpg" loading="lazy" alt=""><figcaption>스킬이 찍어 온 사이트 화면</figcaption></figure></div><div class="step"><div class="no">5</div><h3>화면 움직임을 골라 입혀요</h3><p>견본 카드 124장(화면 움직임 150가지)에서 사이트에 맞는 걸 골라요. 견본은 저장소 Gallery 페이지에서 볼 수 있고, 마음에 드는 견본 이름을 요청에 적으면 그걸로 만들어요.</p><figure class="media"><img src="media/posters.jpg" loading="lazy" alt=""><figcaption>견본 일부(저장소 Gallery 그림)</figcaption></figure></div><div class="step"><div class="no">6</div><h3>MP4 받고 확인하기</h3><p>렌더가 끝나면 클로드가 프레임을 몇 장 뽑아 직접 보고, 이상하면 고쳐요. 시연은 요청부터 MP4까지 13분쯤 걸렸어요. 결과 폴더에는 영상, 확인용 프레임, Remotion 프로젝트(장면마다 코드)가 같이 남아요.</p><figure class="media"><img src="media/frames.jpg" loading="lazy" alt=""><figcaption>나온 영상에서 뽑은 장면</figcaption></figure></div><div class="step"><div class="no">7</div><h3>처음부터 끝까지 따라 하기</h3><p>시연용으로 만든 회의실 예약 사이트 '개미 회의실'로 했어요. 1) 설치 문장으로 스킬을 깔았어요. 2) 사이트 폴더에서 '이 사이트로 홍보 영상 만들어 줘, 알아서 만들기 방식, 세로 15초, 글자는 한국어'라고 적었어요. 3) 클로드가 사이트를 띄워 3배로 찍고, 예약표를 당겨 보여 주고 빈자리에 예약 칸이 들어가는 장면을 짰어요. 4) 렌더 중 글꼴 대기 시간이 넘어 한 번 멈췄는데 클로드가 대기 방식을 바꿔 다시 돌렸어요. 5) 세로 MP4(배경음악 포함)가 나왔어요.</p></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>설치</h3><p>클로드 코드 창에</p><pre class="copy">Install this skill for me: https://github.com/Vincentwei1021/video-shotcraft</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>설치(터미널)</h3><p>명령으로 깔 때</p><pre class="copy">npx skills add Vincentwei1021/video-shotcraft</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>알아서 만들기</h3><p>주소만 바꿔서</p><pre class="copy">video-shotcraft로 https://내-사이트-주소 홍보 영상 만들어 줘.
+- 방식: 알아서 만들기(自主自由创作). 나한테 묻지 말고 끝까지 만들어.
+- 화면: 세로 1080×1920, 15초 안팎, 영상 속 글자는 한국어.
+- 다 만들면 프레임 몇 장 뽑아서 직접 확인하고, 문제 있으면 고쳐 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>같이 만들기</h3><p>단계마다 보고 싶을 때</p><pre class="copy">video-shotcraft로 https://내-사이트-주소 홍보 영상 만들어 줘. 같이 만들기(共同创作) 방식으로, 소개 글·방향·장면 순서를 하나씩 보여 주고 내가 정하면 다음으로 넘어가 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>템플릿으로 빨리</h3><p>완성 틀에 끼워 넣기</p><pre class="copy">Ink Press 템플릿으로 https://내-사이트-주소 홍보 영상 만들어 줘. 로고는 logo.png, 문구는 한국어로.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>견본 이름으로 장면 하나</h3><p>Gallery에서 고른 이름</p><pre class="copy">spotlight-hero-card 견본으로 우리 예약하기 버튼을 소개하는 장면 하나만 만들어 줘. 세로 5초.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>장면 고치기</h3><p>다 만든 뒤</p><pre class="copy">두 번째 장면 글자를 '빈 회의실, 바로 잡으세요'로 바꾸고, 그 장면만 1초 길게 해서 다시 렌더해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>만들다가 방식을 묻고 멈춰요</strong><br>정상이에요. 요청에 '알아서 만들기(自主自由创作)', '같이 만들기(共同创作)', 'Ink Press 템플릿' 중 하나를 적으면 묻지 않고 바로 가요.</li><li><strong>렌더가 Maximum for --concurrency is 2로 멈춰요</strong><br>코어가 적은 컴퓨터에서 나는 오류예요. '동시 렌더를 2로 줄여서 다시 해 줘'라고 하세요.</li><li><strong>렌더가 글꼴 기다리다 시간 초과가 나요</strong><br>시연에서도 한 번 났어요. '글꼴 대기 방식을 단순하게 바꾸고 대기 시간을 늘려서 다시 렌더해 줘'라고 하면 돼요.</li><li><strong>로그인해야 보이는 화면이에요</strong><br>클로드에게 비밀번호를 주지 말고, 내가 화면을 캡처하거나 녹화해서 그 파일을 넘기세요. 고객 이름·연락처는 가린 뒤 찍으세요.</li><li><strong>중국에서 쓰는 편집 앱 이야기가 나와요</strong><br>JianYing(중국판 캡컷) 내보내기는 선택 기능이에요. 안 써도 MP4는 나와요. '剪映 내보내기는 하지 마'라고 적어 두면 돼요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>스킬은 Apache-2.0 무료 오픈소스지만, 영상을 그리는 Remotion은 따로 라이선스가 있어요. 개인과 직원 3명 이하 회사는 무료, 4명 이상인 영리 회사는 유료 회사 라이선스가 필요해요(Remotion 공식 안내).</li><li>스킬에 든 배경음악·효과음 중 일부는 출처를 확인하기 어려워요. 회사 계정에 올릴 영상이면 권리가 확실한 음악으로 바꿔 달라고 하세요. 시연은 cat-walk 곡을 썼어요.</li><li>토큰을 꽤 써요. 시연 한 편(15초)이 57턴, API로 치면 약 3달러어치였어요(Opus 5.5).</li><li>다 만든 영상을 브라우저 편집 화면(Motion Workbench)에서 고치는 기능도 있는데, 저희 시연에서는 열어 보지 않았어요.</li><li>화면 속 '개미 회의실'은 시연용으로 만든 가상 사이트예요. 12월 10일 저장소와 윈도우 시연 기준으로 정리했어요. 출처: <a href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noopener">github.com/Vincentwei1021/video-shotcraft</a></li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
