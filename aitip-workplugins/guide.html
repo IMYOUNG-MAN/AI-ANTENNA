@@ -1,0 +1,386 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 직무별 플러그인, 켜는 법부터 요청 문장까지 | AI ANTENNA</title><meta property="og:title" content="클로드 직무별 플러그인, 켜는 법부터 요청 문장까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드 직무별 플러그인, 켜는 법부터 요청 문장까지</h1><p class="outcome">공식 문서와 저장소 기준(12월 10일). 앤트로픽이 만든 클로드 플러그인 모음(knowledge-work-plugins)에는 영업, 마케팅, 인사처럼 직무마다 일하는 순서가 담겨 있어요. 켜는 곳, 직무별로 바로 붙여 넣을 문장, 우리 회사에 맞추는 법을 차례로 적었어요. 그림은 이해하기 쉽게 다시 그린 것이라 실제 화면과 조금 달라요. 영업·운영 예시는 시연용으로 만든 메모(회사·사람 이름 모두 지어낸 것)로 직접 돌려 본 결과를 줄인 거예요.</p><figure class="media"><img src="media/jobs.png" loading="lazy" alt=""><figcaption>직무 12개 중 내 직무를 켜요</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>클로드 계정. 영어 공식 문서는 채팅에서 모든 요금제가 쓸 수 있다고 적었지만, 한국어 도움말은 아직 '모든 유료 요금제'라고 적혀 있어요. 내 계정 메뉴에 Plugins가 보이는지 먼저 확인하세요</li><li>회사 계정(Team·Enterprise)은 관리자가 고른 플러그인만 보여요</li><li>코워크(Cowork)에서 쓰려면 유료 요금제가 필요해요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>내 직무 고르기</h3><p>직무 플러그인은 12개예요(저장소 폴더를 우리가 센 수). 영업(sales): 미팅 준비, 통화 정리와 후속 메일, 거래 점검. 마케팅(marketing): 콘텐츠 초안, 캠페인 계획, 성과 보고. 인사(human-resources): 면접 질문과 채점표, 온보딩. 재무(finance): 분개, 대사, 월 마감. 법무(legal): 계약서 검토. 고객 지원(customer-support): 문의 분류, 답변 초안. 기획(product-management): 기능 명세, 로드맵. 개발(engineering): 코드 리뷰, 장애 대응. 디자인(design): 디자인 피드백, 화면 문구. 운영(operations): 업무 보고, 절차 문서. 데이터(data): 엑셀·CSV 분석, 차트. 연구(bio-research): 생명과학 논문·실험 자료.</p><figure class="media"><img src="media/jobs.png" loading="lazy" alt=""><figcaption>직무 12개</figcaption></figure></div><div class="step"><div class="no">2</div><h3>켜기</h3><p>클로드 웹이나 데스크톱 앱 왼쪽 메뉴에서 Customize &gt; Plugins &gt; Discover로 가서 내 직무를 고르고 Add를 눌러요(주소 claude.ai/customize/plugins). 쓸 때는 대화창에 /를 치거나 +를 눌러 플러그인의 기능을 골라요. 클로드 코드는 같은 계정이면 따라오고, 직접 깔려면 claude plugin marketplace add anthropics/knowledge-work-plugins 다음에 claude plugin install sales@knowledge-work-plugins 처럼 직무 이름을 넣어요.</p><figure class="media"><img src="media/add.png" loading="lazy" alt=""><figcaption>Discover에서 직무를 고르고 Add</figcaption></figure></div><div class="step"><div class="no">3</div><h3>메모 붙여 넣기: 영업</h3><p>미팅이 끝나면 메모를 그대로 붙여 넣고 아래 '영업: 미팅 정리' 문장을 보내요. 시연에서는 미팅 요약, 우리 쪽 할 일(날짜별), 거래처에 보낼 후속 메일 초안, 고객 관리 앱에 적을 항목이 나왔어요. 메일 초안은 가격을 약속하지 않고 다음 일정만 정리했어요.</p><figure class="media"><img src="media/sales.png" loading="lazy" alt=""><figcaption>같은 메모 → 후속 메일 초안과 할 일</figcaption></figure></div><div class="step"><div class="no">4</div><h3>같은 메모를 운영으로</h3><p>운영 플러그인에 같은 메모를 넣고 '운영: 주간 보고' 문장을 보내면 팀장님께 올릴 주간 현황 보고가 나와요. 시연에서는 핵심 숫자 표, 이번 주 성과, 진행 중인 일, 걱정되는 일, 결정이 필요한 것(마감과 추천안까지), 다음 주 우선순위로 나뉘었어요.</p><figure class="media"><img src="media/ops.png" loading="lazy" alt=""><figcaption>같은 메모 → 주간 현황 보고</figcaption></figure></div><div class="step"><div class="no">5</div><h3>앱 연결하기(선택)</h3><p>연결을 안 해도 플러그인의 기능은 그대로 켜져요. 붙여 넣기나 파일로 시작하면 돼요. 지메일, 구글 캘린더, 슬랙, 노션을 연결하면 클로드가 거기서 메일·일정·대화·문서를 직접 찾아 읽어요. Microsoft 365는 회사 관리자가 먼저 켜야 해요. 카카오톡, 네이버웍스, 잔디 같은 국내 앱은 목록에 없으니 내용을 복사해 붙여 넣으세요.</p><figure class="media"><img src="media/apps.png" loading="lazy" alt=""><figcaption>붙여 넣기로 시작, 연결하면 직접 읽기</figcaption></figure></div><div class="step"><div class="no">6</div><h3>우리 회사 기준 알려 두기</h3><p>플러그인은 일반적인 출발점이에요. 우리 회사 보고서 양식과 자주 쓰는 말을 먼저 알려 두면 그 틀에 맞춰 써 줘요. 아래 '우리 회사 양식' 문장에 내 양식을 채워 한 번 보내고, 같은 대화에서 일을 시키세요. 프로젝트를 쓰면 프로젝트 지침에 넣어 두면 매번 안 적어도 돼요.</p><figure class="media"><img src="media/form.png" loading="lazy" alt=""><figcaption>양식과 용어를 알려 두면 그 틀대로</figcaption></figure></div><div class="step"><div class="no">7</div><h3>처음부터 끝까지 따라 하기</h3><p>1) Customize &gt; Plugins &gt; Discover에서 내 직무를 Add. 2) 새 대화에서 '우리 회사 양식' 문장으로 양식과 용어를 알려 줘요. 3) 오늘 미팅 메모를 붙여 넣고 내 직무 문장을 보내요. 4) 나온 결과에서 빠진 것과 틀린 숫자를 한 줄로 말해 고쳐요. 5) 메일이나 보고서는 내가 읽고 고친 뒤에 보내요. 6) 매주 쓰게 되면 그때 앱을 연결해요.</p></div></section>
+<section><h2>직무별로 붙여 넣는 문장</h2><div class="item"><h3>영업: 미팅 정리</h3><p>영업 플러그인을 켜고 메모를 붙인 뒤</p><pre class="copy">아래 미팅 메모로 미팅 요약, 우리 쪽 할 일(날짜별), 거래처에 보낼 후속 메일 초안을 써 줘. 메일에서 가격이나 조건은 약속하지 말고 다음 일정만 정리해 줘.
+
+[미팅 메모 붙여 넣기]</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>운영: 주간 보고</h3><p>운영 플러그인을 켜고 메모를 붙인 뒤</p><pre class="copy">아래 메모로 팀장님께 올릴 주간 현황 보고를 써 줘. 잘된 일, 걱정되는 일, 정해야 할 일로 나누고, 정해야 할 일에는 마감과 추천안을 붙여 줘.
+
+[메모 붙여 넣기]</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>우리 회사 양식</h3><p>어느 직무든 처음 한 번</p><pre class="copy">앞으로 보고서는 이 양식대로 써 줘: [예: 1. 한 줄 요약 2. 숫자 표 3. 결정할 것]. 우리 회사에서 자주 쓰는 말은 [예: 고객사, 시범 매장, 결재]야. 모르는 말이 나오면 지어내지 말고 물어봐.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>마케팅: 콘텐츠 초안</h3><p>마케팅 플러그인을 켜고</p><pre class="copy">[제품 이름]을 [누구]에게 알리는 인스타그램 글 3개와 뉴스레터 첫 문단을 써 줘. 말투는 [예: 친근하게], 꼭 넣을 내용은 [내용]이야.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>인사: 면접 준비</h3><p>인사 플러그인을 켜고 채용 공고를 붙인 뒤</p><pre class="copy">아래 채용 공고로 면접 질문 10개와 질문마다 채점 기준을 표로 만들어 줘. 법이나 규정 관련 내용은 한국 기준인지 따로 표시해 줘.
+
+[채용 공고 붙여 넣기]</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>고객 지원: 답변 초안</h3><p>고객 지원 플러그인을 켜고 문의를 붙인 뒤</p><pre class="copy">아래 고객 문의들을 급한 순서로 나누고, 가장 급한 것부터 답변 초안을 써 줘. 환불이나 보상은 약속하지 말고 확인 후 연락드린다고 써 줘.
+
+[문의 붙여 넣기]</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>데이터: 엑셀 분석</h3><p>데이터 플러그인을 켜고 엑셀·CSV를 올린 뒤</p><pre class="copy">이 파일에서 월별 합계와 지난달 대비 변화를 표로 만들고, 눈에 띄는 점 세 가지를 차트와 함께 정리해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>Customize에 Plugins가 안 보여요</strong><br>앱을 최신으로 업데이트하고 웹(claude.ai/customize/plugins)에서 열어 보세요. 회사 계정이면 관리자가 플러그인을 막아 두었을 수 있어요. 요금제에 따라 보이는 것이 다를 수 있어요.</li><li><strong>플러그인을 켰는데 그냥 보통 답처럼 나와요</strong><br>대화창에서 /를 치고 그 직무의 기능 이름을 골라서 시작해 보세요. 요청 문장에 '영업 플러그인으로'처럼 직무를 적어도 돼요.</li><li><strong>결과가 영어로 나와요</strong><br>문장 끝에 '한국어로 써 줘'를 붙이세요. 시연에서는 한국어로 시키니 한국어로 나왔어요.</li><li><strong>법무·재무·인사 결과가 우리 규정과 달라요</strong><br>이 세 직무의 기본값은 미국 기준이에요(계약은 미국 주법, 회계는 GAAP). 한국 규정과 우리 회사 양식을 먼저 알려 주고, 결과는 꼭 담당자나 전문가가 확인하세요.</li><li><strong>메일이 바로 보내질까 걱정돼요</strong><br>연결하지 않으면 초안만 나와요. 연결해도 보내기 전에 꼭 물어보라고 처음에 적어 두세요.</li></ul></section>
+<section><h2>알고 쓰기</h2><ul class="plain"><li>저장소에는 직무 12개 말고도 생산성, 사내 검색, 소상공인, PDF 보기, 플러그인 만들기 같은 공통 플러그인 5개가 더 있어요.</li><li>플러그인은 출발점이에요. 같은 일을 몇 번 시켜 보고 자주 고치는 부분을 '우리 회사 양식' 문장에 더해 가면 점점 맞아져요.</li><li>출처: <a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener">github.com/anthropics/knowledge-work-plugins</a> (Apache-2.0) · <a href="https://support.claude.com/en/articles/13837440" target="_blank" rel="noopener">support.claude.com/en/articles/13837440</a> · <a href="https://claude.com/docs/plugins" target="_blank" rel="noopener">claude.com/docs/plugins</a></li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
