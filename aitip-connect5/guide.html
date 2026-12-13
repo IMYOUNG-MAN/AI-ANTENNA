@@ -1,0 +1,382 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 커넥터 5개, 연결하는 법부터 요청 문장까지 | AI ANTENNA</title><meta property="og:title" content="클로드 커넥터 5개, 연결하는 법부터 요청 문장까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드 커넥터 5개, 연결하는 법부터 요청 문장까지</h1><p class="outcome">공식 설치 문서 기준(12월 13일). 클로드에 커넥터를 붙이면 클로드가 사이트를 읽고, 출처를 달아 조사하고, 내 시트·메일·캔바에 직접 결과를 넣어요. 커넥터마다 붙이는 곳, 요금과 무료 한도, 처음 보낼 요청 문장을 차례로 적었어요. 그림은 이해하기 쉽게 다시 그린 것이라 실제 화면과 달라요. 그림 속 사이트·상품·가격은 시연용으로 만든 거예요.</p><figure class="media"><img src="media/flow.png" loading="lazy" alt=""><figcaption>복붙 대신 커넥터 5개</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>클로드 계정. 목록(디렉터리)에 있는 커넥터는 무료 요금제도 쓸 수 있어요</li><li>클로드 무료 요금제는 주소로 붙이는 '사용자 지정 커넥터'가 1개까지예요. 이 정리에서는 Composio가 그 자리예요</li><li>각 서비스 계정: Firecrawl, Composio, TinyFish, Canva는 연결할 때 로그인해요. Perplexity는 API 키가 필요해요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>커넥터 붙이는 곳</h3><p>클로드 웹이나 앱에서 설정 &gt; 커넥터(Customize &gt; Connectors)로 가요. 대화창 '+' → 커넥터 → 관리로 가도 같아요. 목록에서 이름을 검색해 연결을 누르고, 뜨는 창에서 그 서비스에 로그인하면 끝이에요. 연결한 뒤에는 대화창 '+' → 커넥터에서 이번 대화에 쓸 것을 켜요.</p><figure class="media"><img src="media/connect.png" loading="lazy" alt=""><figcaption>클로드에서 내 앱·사이트로 직접 연결</figcaption></figure></div><div class="step"><div class="no">2</div><h3>Firecrawl: 사이트를 표로</h3><p>목록에서 Firecrawl을 찾아 연결해요(앤트로픽 확인 표시). 사이트 주소를 주면 페이지를 통째로 읽어서 상품 이름·가격 같은 내용을 뽑아 줘요. 무료로 한 달 1,000크레딧(기본 긁기 1쪽에 1크레딧), 카드 없이 가입돼요. 더 쓰려면 유료 Hobby 월 19달러부터예요.</p><figure class="media"><img src="media/firecrawl.png" loading="lazy" alt=""><figcaption>주소 → 페이지 통째로 → 표</figcaption></figure></div><div class="step"><div class="no">3</div><h3>Perplexity: 출처 달린 조사</h3><p>클로드 웹 목록에는 조사용 Perplexity 커넥터가 없어요('Perplexity Computer'는 다른 기능이에요). perplexity.ai의 API 설정에서 키를 받고, 클로드 데스크톱 앱 설정 파일(claude_desktop_config.json)이나 클로드 코드에 붙여요. 클로드 코드 명령: claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header &quot;Authorization: Bearer 내_API_키&quot;. 데스크톱 설정 파일에는 command &quot;npx&quot;, args [&quot;-y&quot;, &quot;@perplexity-ai/mcp-server&quot;], env PERPLEXITY_API_KEY에 내 키를 넣어요. 무료 등급 표기가 없고 쓴 만큼 결제해요(검색 1,000번에 5달러).</p><figure class="media"><img src="media/perplexity.png" loading="lazy" alt=""><figcaption>보고서 문장마다 출처 주소</figcaption></figure></div><div class="step"><div class="no">4</div><h3>Composio: 앱 1,500개 한 번에</h3><p>설정 &gt; 커넥터에서 '사용자 지정 커넥터 추가'를 누르고 주소 https://connect.composio.dev/mcp 를 붙여 넣은 뒤 브라우저에서 로그인해요. Gmail, Google Sheets, Slack, Notion처럼 1,500개 넘는 앱을 이 연결 하나로 써요. 앱마다 처음 쓸 때 클로드가 로그인 링크를 주니 눌러서 승인하세요. 무료로 한 달 도구 호출 10,000번, 카드 없이 가입돼요.</p><figure class="media"><img src="media/composio.png" loading="lazy" alt=""><figcaption>연결 한 번에 1,500개 넘는 앱</figcaption></figure></div><div class="step"><div class="no">5</div><h3>표를 팀 시트에, 팀 메일까지</h3><p>Composio로 Google Sheets와 Gmail을 연결해 두면 클로드가 만든 표를 내가 고른 시트에 직접 넣고, 정리 메일을 보내요. 메일 보내기처럼 밖으로 나가는 일은 클로드가 확인을 물어요. 받는 사람과 내용을 읽고 승인하세요.</p><figure class="media"><img src="media/sheet.png" loading="lazy" alt=""><figcaption>표 → 팀 시트 → 팀 메일</figcaption></figure></div><div class="step"><div class="no">6</div><h3>TinyFish: 브라우저로 직접 확인</h3><p>목록에서 TinyFish를 찾아 연결해요(앤트로픽 확인 표시). 클라우드 브라우저가 사이트를 직접 눌러 보며 여러 단계 웹 작업을 하고, 사이트가 바뀌는지 지켜봐요. 동시에 띄우는 브라우저는 기본 5개예요. 검색·페이지 읽기는 한도 안에서 무료이고, 가입하면 지갑에 8달러가 들어와요. 브라우저 작업은 여기서 단계당 0.016달러씩 써요. 카드 없이 가입돼요.</p><figure class="media"><img src="media/tinyfish.png" loading="lazy" alt=""><figcaption>브라우저 5개로 가격 확인</figcaption></figure></div><div class="step"><div class="no">7</div><h3>Canva: 발표 장표로</h3><p>목록에서 Canva를 찾아 연결하고 캔바 계정으로 로그인해요(앤트로픽 확인 표시). 모은 내용을 주면 발표 장표를 만들어 내 캔바에 저장하고, 캔바에서 바로 고칠 수 있어요. 캔바 도움말은 무료 계정도 된다고 적었지만 다른 문서 하나는 유료 요금제만이라고 해 엇갈려요. 무료 계정이면 AI 기능 한도에 걸릴 수 있어요.</p><figure class="media"><img src="media/canva.png" loading="lazy" alt=""><figcaption>모은 내용 → 장표 → 내 디자인</figcaption></figure></div><div class="step"><div class="no">8</div><h3>처음부터 끝까지 따라 하기: 경쟁 제품 가격 보고</h3><p>1) Firecrawl, TinyFish, Canva는 목록에서, Composio는 주소로 연결해요. Perplexity는 데스크톱 앱이나 클로드 코드에 키로 붙여요. 2) 새 대화 '+' → 커넥터에서 다섯을 켜요. 3) 아래 '가격 표 뽑기' 문장에 경쟁사 주소를 넣어 보내요. 4) '출처 달린 조사' 문장으로 근거를 붙여요. 5) '시트에 넣고 메일 보내기' 문장을 보내고, 클로드가 묻는 확인을 읽고 승인해요. 6) 다음 날부터는 '가격 지켜보기' 문장으로 바뀐 것만 받아요. 7) 마지막에 '발표 장표' 문장으로 캔바에 정리해요.</p></div></section>
+<section><h2>처음 보낼 요청 문장</h2><div class="item"><h3>가격 표 뽑기(Firecrawl)</h3><p>Firecrawl을 켜고</p><pre class="copy">Firecrawl로 아래 주소의 상품 목록을 읽어서 상품 이름, 가격, 상품 주소를 표로 만들어 줘. 가격이 없는 상품은 빈칸으로 둬.
+
+[경쟁사 상품 목록 주소]</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>출처 달린 조사(Perplexity)</h3><p>Perplexity를 붙인 데스크톱 앱이나 클로드 코드에서</p><pre class="copy">Perplexity로 [제품 분야] 경쟁사들의 최근 가격 변동과 할인 소식을 깊게 조사해 줘. 문장마다 출처 주소를 달고, 날짜가 오래된 소식은 따로 표시해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>시트에 넣고 메일 보내기(Composio)</h3><p>Composio에 Google Sheets·Gmail을 연결한 뒤</p><pre class="copy">방금 만든 표를 Google Sheets의 [시트 이름] 맨 아래에 넣어 줘. 그다음 Gmail로 [받는 사람]에게 '경쟁 제품 가격 정리' 제목으로 세 줄 요약과 시트 링크를 보내 줘. 보내기 전에 받는 사람과 내용을 나한테 먼저 보여 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>가격 지켜보기(TinyFish)</h3><p>TinyFish를 켜고</p><pre class="copy">TinyFish로 아래 사이트들의 [상품 이름] 가격을 직접 확인해 줘. 지난번 표와 비교해서 바뀐 것만 알려 줘.
+
+[사이트 주소들]</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>발표 장표(Canva)</h3><p>Canva를 켜고</p><pre class="copy">이 대화에서 모은 가격 표와 조사 내용으로 Canva에 발표 장표를 만들어 줘. 첫 장은 한 줄 결론, 다음 장은 가격 비교 차트, 마지막 장은 출처 목록으로.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>커넥터를 연결했는데 클로드가 안 써요</strong><br>대화창 '+' → 커넥터에서 이번 대화에 켜져 있는지 보세요. 요청 문장에 'Firecrawl로'처럼 커넥터 이름을 넣어도 돼요.</li><li><strong>Composio 로그인 링크가 안 열려요</strong><br>앱 로그인 링크는 금방 만료돼요. 클로드에게 다시 연결해 달라고 해서 새 링크로 승인하세요.</li><li><strong>사용자 지정 커넥터가 더 안 붙어요</strong><br>클로드 무료 요금제는 사용자 지정 커넥터가 1개까지예요. 목록에 있는 커넥터(Firecrawl, TinyFish, Canva)는 그대로 붙일 수 있어요.</li><li><strong>Perplexity가 연결 오류를 내요</strong><br>API 키가 맞는지, 결제 수단이 등록됐는지 보세요. npx 방식에서 시작 오류가 나면 공식 안내대로 npx -yq로 바꿔 보세요.</li><li><strong>Canva 장표가 안 만들어져요</strong><br>캔바 무료 계정은 AI 기능 한도에 걸릴 수 있어요. 캔바 계정 상태를 먼저 확인하세요.</li></ul></section>
+<section><h2>알고 쓰기</h2><ul class="plain"><li>커넥터는 내 계정 권한으로 움직여요. 메일 보내기, 양식 제출처럼 밖으로 나가는 일은 클로드가 묻는 확인을 꼭 읽고 눌러요.</li><li>클로드에도 웹 검색이 있어요. 커넥터는 여기에 페이지 통째로 읽기, 출처 달린 깊은 조사, 내 앱 직접 조작, 브라우저 여러 개를 더해 줘요.</li><li>출처: <a href="https://support.claude.com/en/articles/11724452" target="_blank" rel="noopener">support.claude.com/en/articles/11724452</a> · <a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">github.com/firecrawl/firecrawl</a> (AGPL-3.0) · <a href="https://github.com/perplexityai/modelcontextprotocol" target="_blank" rel="noopener">github.com/perplexityai/modelcontextprotocol</a> (MIT) · <a href="https://github.com/ComposioHQ/composio" target="_blank" rel="noopener">github.com/ComposioHQ/composio</a> (MIT) · <a href="https://docs.composio.dev" target="_blank" rel="noopener">docs.composio.dev</a></li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
