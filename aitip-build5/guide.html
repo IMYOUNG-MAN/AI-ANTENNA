@@ -1,0 +1,380 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 코드 5단계 세팅, 설치부터 사용 방법까지 | AI ANTENNA</title><meta property="og:title" content="클로드 코드 5단계 세팅, 설치부터 사용 방법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드 코드 5단계 세팅, 설치부터 사용 방법까지</h1><p class="outcome">공식 설치 문서 기준(12월 14일). 클로드한테 바로 '만들어 줘' 하지 않고 요청문 → 묻기 → 그리기 → 나누기 → 점검 순서로 맡기는 무료 도구 5개예요. 쓰는 순서대로 설치하고, 단계마다 처음 보낼 문장을 적었어요. 그림은 이해하기 쉽게 다시 그린 것이라 실제 화면과 달라요. 그림 속 '안테나상사 휴가 신청 페이지'는 시연용으로 만든 예시예요.</p><figure class="media"><img src="media/hero.png" loading="lazy" alt=""><figcaption>바로 만들면 빠지는 것, 5단계면 다 들어가요</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(Claude Code). 클로드 코드는 유료 요금제나 API로 써요. 도구 5개는 모두 무료 오픈소스예요</li><li>Prompt Master만은 claude.ai 웹에서도 스킬로 올려 쓸 수 있어요</li><li>Spec Kit은 Python 3.11 이상과 uv, gstack은 Git과 Bun(윈도우는 Node.js도)이 필요해요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>0. 설치는 클로드 코드한테 맡겨도 돼요</h3><p>Archify와 gstack은 공식 문서가 '클로드 코드에 이 한 줄을 보내면 깔아 준다'는 방법을 적어 뒀어요. 아래 단계마다 직접 치는 명령도 같이 적었어요. 다 깔고 나면 클로드 코드를 한 번 껐다 켜야 새 스킬이 보여요.</p><figure class="media"><img src="media/steps.png" loading="lazy" alt=""><figcaption>요청문 · 묻기 · 그리기 · 나누기 · 점검</figcaption></figure></div><div class="step"><div class="no">2</div><h3>1. 요청문: Prompt Master</h3><p>대충 쓴 한 줄을 그 AI가 헷갈리지 않는 요청문으로 고쳐 써 주는 스킬이에요. 모자란 내용은 나한테 되물어 채워요. 설치(claude.ai 웹, 공식 추천): 깃허브 nidhinjs/prompt-master 저장소를 ZIP으로 받아 claude.ai → 사이드바 Plugins → Skills → Add a skill에서 올려요. 설치(클로드 코드): git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master. 쓰는 법: '클로드 코드용 요청문 써 줘, 필요한 건 나한테 물어봐' 뒤에 만들 것을 적어요.</p><figure class="media"><img src="media/prompt.png" loading="lazy" alt=""><figcaption>한 줄 → 쓰는 사람·넣을 칸·끝까지 적힌 요청문</figcaption></figure></div><div class="step"><div class="no">3</div><h3>2. 묻기: Grill Me</h3><p>만들기 전에 클로드가 나한테 질문부터 해요. 질문을 몇 개씩 묶어서 묻고, 질문마다 추천 답이 붙어 있어서 '응'이라고만 해도 추천대로 정해져요. 결정할 게 다 끝나고 내가 됐다고 해야 손을 대요. mattpocock/skills 플러그인 안에 들어 있어요. 설치: claude plugin install mattpocock-skills@claude-plugins-official. 쓰는 법: /grill-me 뒤에 만들 것을 적어요. 한국어로 물어 달라고 덧붙이면 한국어로 물어요.</p><figure class="media"><img src="media/grill.png" loading="lazy" alt=""><figcaption>질문마다 추천 답 — '응'만 해도 돼요</figcaption></figure></div><div class="step"><div class="no">4</div><h3>3. 그리기: Archify</h3><p>만들 것(계획·구조·흐름)을 눌러 볼 수 있는 그림 한 장(HTML 파일)으로 먼저 그려 줘요. 도식 10가지를 고를 수 있어요. 빠진 갈래가 있는지 만들기 전에 눈으로 확인하는 데 써요. 설치: 클로드 코드에 'Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt'를 보내요. 직접 치려면 npx -y skills@latest add https://archify.si --skill archify --agent claude-code --global --copy --yes. 쓰는 법: '이 계획을 Archify로 흐름도 그려 줘'.</p><figure class="media"><img src="media/archify.png" loading="lazy" alt=""><figcaption>만들기 전에 흐름도로 빠진 갈래 확인</figcaption></figure></div><div class="step"><div class="no">5</div><h3>4. 나누기: Spec Kit</h3><p>깃허브가 만든 도구예요. 정한 내용을 기획서로 쓰고, 계획을 세우고, 작은 할 일로 쪼갠 다음 하나씩 만들어요. 단계마다 결과를 보고 넘어가요. 설치(터미널): uv tool install specify-cli → specify init 내프로젝트 --integration claude. 쓰는 법(클로드 대화창에서, 하나씩): /speckit-specify 만들 것 → /speckit-plan 쓸 기술 → /speckit-tasks → /speckit-implement.</p><figure class="media"><img src="media/speckit.png" loading="lazy" alt=""><figcaption>큰 일 → 작은 할 일 → 하나씩 확인</figcaption></figure></div><div class="step"><div class="no">6</div><h3>5. 점검: gstack</h3><p>Y Combinator 대표 Garry Tan이 매일 쓰려고 만든 클로드 코드 스킬 묶음이에요. /qa는 사이트를 진짜 브라우저로 눌러 보며 버그를 재현하고 원인을 고친 뒤 다시 확인해요. /review는 고친 코드에서 서비스를 망가뜨릴 버그를 찾아요. /careful은 위험한 명령 전에 경고해요(클로드 코드에선 기본으로 켜져요). 설치: 클로드 코드에 'Install gstack from https://github.com/garrytan/gstack'을 보내요. 직접: git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack 한 뒤 그 폴더에서 ./setup.</p><figure class="media"><img src="media/gstack.png" loading="lazy" alt=""><figcaption>브라우저로 눌러 보고 고장 난 데를 고침</figcaption></figure></div><div class="step"><div class="no">7</div><h3>처음부터 끝까지 따라 하기: 팀 휴가 신청 페이지</h3><p>1) Prompt Master로 '팀 휴가 신청 페이지 만들어 줘'를 요청문으로 다듬어요. 2) 다듬은 요청문을 /grill-me 뒤에 붙여 보내고, 질문에 답해요(모르면 '응'). 3) 정해진 내용을 Archify로 흐름도로 그려 빠진 갈래(예: 승인이 거절되면?)를 확인해요. 4) /speckit-specify에 정리된 내용을 넣고 plan → tasks → implement로 하나씩 만들어요. 5) 다 만든 페이지 주소로 /qa를 돌려 눌러 보며 고쳐요.</p></div></section>
+<section><h2>단계마다 처음 보낼 문장</h2><div class="item"><h3>요청문 다듬기(Prompt Master)</h3><p>Prompt Master를 깐 클로드에서</p><pre class="copy">클로드 코드에 보낼 요청문을 써 줘. 모자란 건 나한테 먼저 물어봐 줘.
+만들 것: 우리 팀 휴가 신청 페이지</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>질문받기(Grill Me)</h3><p>클로드 코드에서</p><pre class="copy">/grill-me [다듬은 요청문 붙여 넣기]
+한국어로 물어봐 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>흐름도(Archify)</h3><p>Archify를 깐 클로드 코드에서</p><pre class="copy">방금 정한 내용을 Archify로 흐름도 그려 줘. 신청부터 승인, 거절, 달력 반영까지 갈래를 다 보여 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>할 일로 나누기(Spec Kit)</h3><p>specify init 한 폴더의 클로드 코드에서</p><pre class="copy">/speckit-specify [정한 내용 붙여 넣기]</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>브라우저 점검(gstack)</h3><p>페이지를 띄운 뒤 클로드 코드에서</p><pre class="copy">/qa [페이지 주소]</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>깔았는데 슬래시 명령이 안 보여요</strong><br>클로드 코드를 껐다 다시 켜세요. 스킬은 켤 때 읽어요.</li><li><strong>gstack setup이 멈춰요</strong><br>Bun 버전을 보세요. 공식 안내는 Bun 1.4.2 이상(윈도우는 Node.js도)이에요.</li><li><strong>/speckit- 명령을 터미널에 쳤더니 안 돼요</strong><br>specify init만 터미널에서 하고, /speckit- 명령은 클로드 코드 대화창에서 하나씩 보내요.</li><li><strong>Grill Me 질문이 너무 많아요</strong><br>추천 답이 괜찮으면 '응'만 보내면 돼요. 다 정해졌다고 생각되면 '이제 만들어 줘'라고 말해요.</li></ul></section>
+<section><h2>알고 쓰기</h2><ul class="plain"><li>도구 5개는 모두 무료 오픈소스(MIT 4개, Archify는 Apache-2.0)예요. 클로드 사용량은 내 요금제에서 나가요.</li><li>깃허브 별(12월 14일): prompt-master 1.6만, mattpocock/skills 34만(Grill Me가 들어 있는 저장소 전체 숫자), archify 10.9만, spec-kit 15.5만, gstack 14.3만.</li><li>출처: <a href="https://github.com/nidhinjs/prompt-master" target="_blank" rel="noopener">github.com/nidhinjs/prompt-master</a> · <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">github.com/mattpocock/skills</a> · <a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">github.com/tt-a1i/archify</a> · <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">github.com/github/spec-kit</a> · <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">github.com/garrytan/gstack</a></li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
