@@ -1,0 +1,416 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 코드에 붙이는 무료 도구 5개, 쓰는 순서대로 | AI ANTENNA</title><meta property="og:title" content="클로드 코드에 붙이는 무료 도구 5개, 쓰는 순서대로"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* 도구 이름 옆 작은 줄 — 저장소·라이선스 */
+.meta {
+  margin: 4px 0 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-family: var(--mono);
+  word-break: break-all;
+}
+.meta a { color: var(--accent); text-decoration: none; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 ───────────────────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* ── 한눈에 보는 5개 ─────────────────────────────────── */
+
+.tool {
+  display: block;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: var(--panel);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.tool b { display: block; font-size: 16.5px; letter-spacing: -0.01em; }
+.tool span { display: block; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.tool .num {
+  display: inline-block;
+  margin-right: 6px;
+  font-family: var(--font-en);
+  color: var(--accent);
+  font-weight: 700;
+}
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드 코드에 붙이는 무료 도구 5개, 쓰는 순서대로</h1><p class="outcome">12월 14일 기준. 클로드 코드에 붙여 쓰는 무료 오픈소스 도구 다섯 개를 붙이는 순서대로 정리했어요. 요청문을 다듬고(Prompt Master) → 만들기 전에 질문으로 구멍을 메우고(Grill Me) → 그림으로 확인하고(Archify) → 할 일로 쪼개고(Spec Kit) → 브라우저로 점검해요(gstack). 도구는 전부 무료지만, 클로드가 도는 사용량은 쓰시는 요금제에서 나가요.</p></div>
+
+<section><h2>한눈에</h2>
+<a class="tool" href="https://github.com/nidhinjs/prompt-master" target="_blank" rel="noopener"><b><span class="num">1</span>Prompt Master</b><span>요청문을 다듬기 — 클로드한테 물어보기 전에 프롬프트부터 제대로</span></a>
+<a class="tool" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener"><b><span class="num">2</span>Grill Me</b><span>만들기 전에 질문받기 — 아이디어를 결정으로 바꾸는 인터뷰</span></a>
+<a class="tool" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener"><b><span class="num">3</span>Archify</b><span>먼저 그림으로 — 말로 된 계획을 구조도로 확인</span></a>
+<a class="tool" href="https://github.com/github/spec-kit" target="_blank" rel="noopener"><b><span class="num">4</span>Spec Kit</b><span>할 일로 나누기 — 명세 → 계획 → 작업 → 구현</span></a>
+<a class="tool" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener"><b><span class="num">5</span>gstack</b><span>브라우저로 점검 — 실제 브라우저로 열어 버그 잡고 PR까지</span></a>
+</section>
+
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(터미널이나 데스크톱 앱)를 이미 쓰고 있으면 돼요. 요금제는 있는 그대로 씁니다</li><li>다섯 개 모두 무료 오픈소스예요 — 네 개는 MIT, Archify는 Apache-2.0</li><li>설치에 쓰는 것: Git, Node.js(Archify), Bun(gstack), Python 3.11 이상과 uv(Spec Kit). 없으면 설치 안내가 알아서 알려줘요</li></ul></section>
+
+<section><h2>설치 — 저장소 주소 주고 "깔아 줘"</h2><div class="step"><div class="no">1</div><h3>한 줄로 끝내기</h3><p>클로드 코드를 열고, 도구마다 아래처럼 저장소 주소와 함께 말하면 돼요. 클로드가 README를 읽고 필요한 명령을 실행해요. 중간에 "npx 실행을 허락할까요?" 같은 걸 물으면 허락해 주세요. 설치가 끝나면 <code>/</code>를 쳤을 때 그 도구의 명령이 목록에 보여요.</p><pre class="copy">이 저장소 깔아 줘: https://github.com/nidhinjs/prompt-master
+이 저장소 깔아 줘: https://github.com/mattpocock/skills
+이 저장소 깔아 줘: https://github.com/tt-a1i/archify
+이 저장소 깔아 줘: https://github.com/garrytan/gstack
+Spec Kit은 uv로 깔고 내 폴더에 claude용으로 init 해 줘: https://github.com/github/spec-kit</pre><button class="copy-btn" type="button">복사하기</button></div><div class="step"><div class="no">2</div><h3>안 되면 직접 명령으로</h3><p>각 도구의 정확한 명령은 아래 단계마다 적어 뒀어요. 설치 방식은 자주 바뀌니, 막히면 저장소 README의 Installation 부분을 클로드에게 읽히는 게 제일 빨라요.</p><div class="check">확인: <code>/</code>를 쳤을 때 <code>/grill-me</code>, <code>/archify</code>, <code>/qa</code>, <code>/speckit-specify</code>가 보이면 성공</div></div></section>
+
+<section><h2>쓰는 순서</h2>
+<div class="step"><div class="no">1</div><h3>Prompt Master — 요청문부터 다듬기</h3><div class="meta">github.com/nidhinjs/prompt-master · MIT</div><p>"만들어 줘"라고 바로 던지지 말고, 프롬프트를 먼저 만들게 해요. 만들고 싶은 걸 한 줄로 말하면 9가지(할 일·입력·출력·제약·맥락·독자·기억·성공 기준·예시)로 의도를 뽑아내고, 빠진 게 있으면 세 개까지만 되물어요. 클로드 코드에서는 <code>/prompt-master</code>로 부르고, 말로 "이걸 프롬프트로 다듬어 줘"라고 해도 돼요. 클로드 코드 밖(클로드 웹)에서 쓰려면 저장소 ZIP을 Skills에 올리는 쪽이 편해요.</p><pre class="copy">git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master</pre><button class="copy-btn" type="button">복사하기</button></div>
+
+<div class="step"><div class="no">2</div><h3>Grill Me — 만들기 전에 질문받기</h3><div class="meta">github.com/mattpocock/skills (skills/productivity/grill-me) · MIT</div><p>느슨한 아이디어를 인터뷰로 결정까지 끌고 가요. 질문을 <strong>라운드</strong>로 던지는데, 그 라운드는 "지금까지 답한 걸 전제로 물을 수 있는 질문 전부"예요. 그래서 아직 답하지 않은 것에 기대는 질문은 하지 않아요. 파일을 만들지도 않아요 — 남는 건 머릿속에서 선명해진 아이디어뿐이에요. <strong>새 대화</strong>에서, 계획 모드(plan mode)는 끄고 <code>/grill-me</code>로 시작해요. 코드베이스에 맞춰 같은 인터뷰를 하고 싶으면 같은 저장소의 <code>grill-with-docs</code>를 써요.</p><pre class="copy">claude plugin install mattpocock-skills@claude-plugins-official</pre><button class="copy-btn" type="button">복사하기</button></div>
+
+<div class="step"><div class="no">3</div><h3>Archify — 만들기 전에 그림으로</h3><div class="meta">github.com/tt-a1i/archify · Apache-2.0</div><p>아이디어·계획·코드베이스를 상호작용되는 HTML 그림으로 바꿔요. 구조도·시퀀스·플로우차트 등 10가지 그림 종류가 있고, 만든 그림은 눌러서 펼쳐 보거나 테마를 바꾸고 링크로 공유할 수 있어요. 순서도·구조가 말로만 오가면 서로 다르게 이해하기 쉬운데, 이걸로 한 장 잡아 두면 다음 단계가 훨씬 빨라요. <code>/archify</code>로 부르고, PR 올릴 때 그림을 곁들이는 <code>archify-pr</code>도 같이 깔려요.</p><pre class="copy">Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt
+
+# 또는 직접
+npx -y skills@latest add https://archify.si --skill archify --agent claude-code --global --copy --yes</pre><button class="copy-btn" type="button">복사하기</button></div>
+
+<div class="step"><div class="no">4</div><h3>Spec Kit — 할 일로 나누기</h3><div class="meta">github.com/github/spec-kit · MIT · Python 3.11+ · uv</div><p>깃허브가 만든 명세 주도 개발 도구예요. 만들 기능을 글로 적으면 명세 → 계획 → 작업 목록 → 구현 순서로 파일을 만들어요. 그래서 클로드가 한 번에 다 짜 버리는 대신, 중간에 확인할 지점이 생겨요. 설치는 uv로 CLI를 깔고, 작업할 폴더에서 claude용으로 초기화해요. 명령은 <code>/speckit-constitution</code>(프로젝트 원칙, 한 번) → <code>/speckit-specify</code> → <code>/speckit-plan</code> → <code>/speckit-tasks</code> → <code>/speckit-implement</code> 순서예요.</p><pre class="copy">uv tool install specify-cli
+specify init my-project --integration claude
+cd my-project</pre><button class="copy-btn" type="button">복사하기</button></div>
+
+<div class="step"><div class="no">5</div><h3>gstack — 브라우저로 점검</h3><div class="meta">github.com/garrytan/gstack · MIT · Git · Bun</div><p>Y Combinator 대표 개리 탠이 매일 쓰는 도구예요. <code>/qa</code>는 실제 브라우저를 열어 사이트를 눌러 보고, 버그를 재현해서 고치고 테스트까지 붙여요. <code>/review</code>는 내가 바꾼 코드에서 배포를 막을 버그를 찾고, <code>/gstack-ship</code>은 검토·테스트·PR 열기까지 한 번에 해요. 브라우저를 직접 만질 수 있는 건 이 단계가 처음이라, 앞에서 만든 게 진짜 되는지 여기서 확인해요.</p><pre class="copy">Install gstack from https://github.com/garrytan/gstack
+
+# 또는
+/plugin marketplace add garrytan/gstack
+/plugin install gstack@gstack
+/gstack:gstack-setup</pre><button class="copy-btn" type="button">복사하기</button></div>
+</section>
+
+<section><h2>바로 쓰는 요청 문장</h2><div class="item"><h3>① 요청문 다듬기</h3><p>Prompt Master — 만들기 전에</p><pre class="copy">내가 만들고 싶은 건 매일 아침 브리핑 앱이야. 클로드 코드로 만들 건데, 바로 시작하지 말고 먼저 프롬프트를 제대로 만들어 줘. 빠진 정보는 세 개까지만 물어봐 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>② 만들 것 질문받기</h3><p>Grill Me — 새 대화에서</p><pre class="copy">/grill-me 매일 아침 브리핑 앱. 내 캘린더랑 메일을 읽어서 오늘 할 일 세 개를 정리해 주는 것까지. 아직 화면은 안 정했어. 결정이 끝날 때까지 질문해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>③ 그림으로 확인</h3><p>Archify — 구조가 헷갈릴 때</p><pre class="copy">/archify 이렇게 만들 거야: 폰 앱이 서버를 부르고, 서버가 캘린더·메일 API를 읽어서 요약을 만든 뒤 알림을 보내. 지금 결정된 걸 구조도 한 장으로 그려 줘. 내가 잘못 이해한 곳이 보이면 짚어 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>④ 명세 → 할 일</h3><p>Spec Kit — 만들기 직전</p><pre class="copy">/speckit-specify 매일 아침 브리핑 앱: 캘린더와 메일을 읽어 오늘 할 일 세 개를 정리해 알림으로 보낸다. 로그인은 구글 하나만. 알림은 오전 8시.
+/speckit-plan 파이썬 백엔드, 폰은 웹으로. 데이터는 로컬 SQLite.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>⑤ 브라우저로 점검</h3><p>gstack — 만들고 나서</p><pre class="copy">/qa http://localhost:3000 오전 8시 알림이 두 번 오는 것 같아. 실제 브라우저로 재현해서 고치고, 테스트도 붙여 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>"깔아 줘"라고 했는데 없다고 해요</strong><br>클로드 코드를 그 폴더에서 새로 열고 다시 말해요. 설치 뒤에는 <code>/plugin</code>이나 <code>/</code> 목록에서 확인하고, 안 보이면 대화를 새로 시작해요.</li><li><strong><code>/grill-me</code>가 목록에 없어요</strong><br>mattpocock 스킬 플러그인이 깔렸는지 확인해요(<code>claude plugin install mattpocock-skills@claude-plugins-official</code>). 이미 계획서를 써 둔 대화 위에서는 시작하지 말고 새 대화에서 불러요.</li><li><strong><code>/speckit-specify</code>가 없어요</strong><br>Spec Kit은 클로드 코드를 열 폴더에서 <code>specify init ... --integration claude</code>로 초기화해야 명령이 생겨요. 폴더에 <code>.claude/skills/speckit-*</code>가 있는지 보면 돼요.</li><li><strong><code>/qa</code>가 브라우저를 못 열어요</strong><br>gstack은 Git과 Bun을 써요. Bun이 없거나 낮으면 <code>/gstack:gstack-setup</code>을 다시 돌리거나 <code>./setup --yes</code>로 설치해요.</li><li><strong>설치하다 권한을 물어요</strong><br>npx·git 실행 허락을 물으면 허락해 주세요. 회사 PC라 막혀 있으면 각 저장소 README의 수동 설치를 따라요.</li></ul></section>
+
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>도구 다섯 개는 전부 무료예요. 다만 도구를 쓰면 클로드가 더 오래 돌기 때문에, <strong>클로드 사용량은 쓰시는 요금제 한도에서 나가요</strong>. 한 번에 다섯 개를 몰아 돌리면 한도가 빨리 줄어요.</li><li>스킬·플러그인은 클로드에게 새 지침과 명령을 심는 거예요. 남이 만든 코드가 내 계정·내 폴더에서 도는 셈이라, 깔기 전에 README를 한 번은 훑어보세요.</li><li>저장소 주소와 명령은 12월 14일 기준이에요. 설치 방식이 자주 바뀌니 README의 Installation을 먼저 보는 게 정확해요.</li><li>라이선스: Prompt Master MIT · Grill Me(mattpocock/skills) MIT · Archify Apache-2.0 · Spec Kit MIT · gstack MIT.</li><li>출처: <a href="https://github.com/nidhinjs/prompt-master" target="_blank" rel="noopener">github.com/nidhinjs/prompt-master</a> · <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">github.com/mattpocock/skills</a> · <a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">github.com/tt-a1i/archify</a> · <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener">github.com/github/spec-kit</a> · <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">github.com/garrytan/gstack</a></li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
