@@ -1,0 +1,379 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>구글 웹 지침 플러그인, 설치부터 사용 방법까지 | AI ANTENNA</title><meta property="og:title" content="구글 웹 지침 플러그인, 설치부터 사용 방법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>구글 웹 지침 플러그인, 설치부터 사용 방법까지</h1><p class="outcome">12월 14일 기준. Modern Web Guidance는 구글 크롬 팀이 마이크로소프트 엣지, 모질라 파이어폭스, MDN 팀과 같이 관리하는 웹 지침 묶음이에요. 클로드 코드나 코덱스에 플러그인으로 깔아 두면, 홈페이지를 짤 때 필요한 지침을 먼저 찾아 읽고 요즘 브라우저 방식으로 짜요. 구글이 홈페이지 만드는 과제 229개로 채점했을 때 클로드 코드(Opus 5.5)는 플러그인 없이 54%, 깔고 93%였어요(README 채점 표, 12월 6일).</p><figure class="media"><img src="media/compare.jpg" loading="lazy" alt=""><figcaption>구글 공개 채점 결과물 — 왼쪽 플러그인 없이(가격표 오른쪽이 잘려 옆으로 밀어야 함), 오른쪽 깔고(음료마다 카드)</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드나 코덱스를 이미 쓰고 있으면 돼요. 플러그인은 무료예요(Apache-2.0)</li><li>npx로 설치하거나 legacy-scan을 쓰려면 Node.js 22 이상이 있어야 해요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>설치(클로드 코드, 두 줄)</h3><p>터미널에서 두 줄을 차례로 쳐요. 1) claude plugin marketplace add GoogleChrome/modern-web-guidance 2) claude plugin install modern-web-guidance@googlechrome. 지금 폴더(프로젝트)에만 깔고 싶으면 둘째 줄 끝에 --scope project를 붙여요. 클로드 코드 안에서는 /plugin marketplace add GoogleChrome/modern-web-guidance, /plugin install modern-web-guidance@googlechrome을 친 뒤 /reload-plugins로 다시 불러와요. 물어보며 깔아 주는 마법사도 있어요: npx modern-web-guidance@latest install</p><figure class="media"><img src="media/readme.jpg" loading="lazy" alt=""><figcaption>저장소 README — 구글 크롬·MS 엣지·모질라 파이어폭스·MDN 팀이 관리</figcaption></figure></div><div class="step"><div class="no">2</div><h3>평소처럼 요청하기</h3><p>기능 이름을 몰라도 돼요. '폰에서도 잘 보이게', '바깥을 누르면 닫히게'처럼 원하는 모양만 적으면, 클로드가 짜기 전에 지침을 찾아(search) 읽어요(retrieve). 저희가 격리 환경에서 홈페이지를 시켜 보니 Skill(modern-web-guidance) 다음에 search 세 번, retrieve로 지침 다섯 개(navigation-drawer, prevent-page-scroll-under-modal-dialog, dialog, responsive-table, navbar)를 읽고 나서 파일을 썼어요. npx 실행 허락을 물으면 허락해 주세요.</p></div><div class="step"><div class="no">3</div><h3>결과 확인하기</h3><p>만든 파일을 크롬으로 열고 F12 → 기기 모양 아이콘(폰 크기)으로 바꿔 봐요. 메뉴를 열고 바깥 누르기, 팝업 위에서 스크롤하기, 가격표가 폰 폭에 들어오는지 보기, 이 세 가지만 해 봐도 돼요. 이상한 곳이 있으면 '폰 크기에서 가격표가 옆으로 넘쳐, 지침 다시 보고 고쳐 줘'처럼 본 것 그대로 적어요.</p></div><div class="step"><div class="no">4</div><h3>이미 만든 홈페이지 고치기</h3><p>사이트 폴더에서 npx modern-web-guidance@latest legacy-scan . 을 치면 옛날 방식 코드가 있는 파일·줄과, 읽을 지침 이름(retrieve 명령)이 나와요. 그 결과를 클로드에게 붙여 넣고 '이 결과대로 하나씩 고쳐 줘, 고치기 전에 지침부터 읽어 줘'라고 하면 돼요. 정해진 규칙 52개(전체 지침의 약 20%)만 찾기 때문에 0건이어도 옛 방식이 하나도 없다는 뜻은 아니에요.</p></div><div class="step"><div class="no">5</div><h3>챗GPT 코덱스에 깔기</h3><p>1) codex plugin marketplace add GoogleChrome/modern-web-guidance 2) codex plugin add modern-web-guidance@googlechrome. 커서, 제미나이 Antigravity 같은 다른 도구의 설치법은 README의 Alternative Installation Methods에 있어요.</p></div><div class="step"><div class="no">6</div><h3>처음부터 끝까지 따라 하기</h3><p>1) 빈 폴더를 만들고 클로드 코드를 열어요. 2) 위 두 줄로 플러그인을 깔고 /reload-plugins. 3) 아래 '회사 홈페이지' 문장을 붙여 넣어요. 4) 답에 search·retrieve 줄이 보이는지 확인해요. 5) index.html을 크롬 폰 크기로 열어 메뉴·팝업·가격표를 눌러 봐요. 6) 이미 있던 사이트라면 legacy-scan . 결과를 붙여 넣고 고쳐 달라고 해요.</p></div></section>
+<section><h2>바로 쓰는 요청 문장</h2><div class="item"><h3>회사 홈페이지</h3><p>처음 만들 때</p><pre class="copy">우리 회사 홈페이지를 index.html 하나로 만들어 줘. 넓은 화면에서는 메뉴를 가로로 늘어놓고, 폰에서는 버튼으로 여는 옆 메뉴로 바꿔 줘. 옆 메뉴는 바깥을 누르거나 Esc를 누르면 닫히게.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>가격표</h3><p>표가 들어갈 때</p><pre class="copy">제품 가격표를 넣어 줘. 열은 제품, 단가, 최소 주문 수량, 배송일. 폰에서도 옆으로 밀지 않고 한눈에 읽히게 해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>공지 팝업</h3><p>열자마자 알릴 게 있을 때</p><pre class="copy">페이지를 열면 '연말 배송 일정 안내' 팝업이 뜨게 해 줘. 닫기 버튼이 있고, 팝업이 떠 있는 동안 뒤 페이지는 스크롤되지 않게.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>자주 묻는 질문</h3><p>질문 목록을 넣을 때</p><pre class="copy">자주 묻는 질문 칸을 만들어 줘. 질문을 누르면 답이 부드럽게 열리고, 하나를 열면 나머지는 닫히게.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>다크 모드</h3><p>어두운 화면을 넣을 때</p><pre class="copy">메뉴 오른쪽에 다크 모드 버튼을 넣어 줘. 처음에는 기기 설정을 따르고, 버튼으로 바꾸면 다음에 와도 기억하게.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>옛날 방식 고치기</h3><p>legacy-scan을 돌린 뒤</p><pre class="copy">아래 legacy-scan 결과에 나온 곳을 하나씩 고쳐 줘. 고치기 전에 retrieve로 그 지침부터 읽고, 고친 뒤엔 무엇을 바꿨는지 한 줄씩 알려 줘.
+(여기에 결과 붙여 넣기)</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>깔았는데 지침을 안 읽는 것 같아요</strong><br>/reload-plugins를 치거나 새 대화로 다시 열어요. 그래도 안 읽으면 요청 끝에 'modern-web-guidance 지침을 찾아보고 짜 줘'를 붙여요.</li><li><strong>예전에 클로드 공식 마켓(claude-plugins-official)으로 깔았어요</strong><br>그쪽은 v0.0.194에서 업데이트가 멈췄어요. 지우고 위 두 줄(googlechrome 마켓)로 다시 깔아요.</li><li><strong>npx 명령이 안 돼요</strong><br>Node.js 22 이상인지 확인해요(node -v). 회사 PC라 막혀 있으면 클로드 코드 플러그인 두 줄로만 깔아도 돼요.</li><li><strong>legacy-scan 결과가 0건이에요</strong><br>정해진 규칙만 찾는 검사라서 그래요. 클로드에게 '이 사이트를 modern-web-guidance 지침으로 훑어보고 옛날 방식을 찾아 줘'라고 따로 시켜 보세요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>54%·93%는 구글이 자기 지침을 기준으로 만든 채점이에요. 실제 브라우저로 열어 보는 검사와 코드 방식 검사가 섞여 있어서, 점수 차이가 전부 화면에서 보이는 차이는 아니에요.</li><li>가격표 그림은 구글이 공개한 채점 결과물(12월 6일, 클로드 코드 Opus 5.5)을 그대로 열어 본 화면이에요.</li><li>오래된 브라우저(예전 사파리 등)를 위한 대비책도 같이 짜 줘요. 꼭 지원해야 하는 브라우저가 있으면 요청에 적어 주세요.</li><li>출처: <a href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener">github.com/GoogleChrome/modern-web-guidance</a> · <a href="https://developer.chrome.com/docs/modern-web-guidance" target="_blank" rel="noopener">developer.chrome.com/docs/modern-web-guidance</a> · 구글 공개 채점 <a href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noopener">github.com/GoogleChrome/modern-web-guidance-src</a> (gh-pages public-evals)</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
