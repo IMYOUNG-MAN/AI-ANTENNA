@@ -1,0 +1,378 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>챗GPT Skydive 대신 무료 앱, 설치부터 사용 방법까지 | AI ANTENNA</title><meta property="og:title" content="챗GPT Skydive 대신 무료 앱, 설치부터 사용 방법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>챗GPT Skydive 대신 무료 앱, 설치부터 사용 방법까지</h1><p class="outcome">공식 설치 문서 기준(12월 16일). Skydive는 챗GPT가 화면을 보고 대신 클릭·입력해 주는 새 기능인데, 개인 요금제로는 Pro(월 100달러부터, 한국 월 15만 9천 원부터)에서만 되고 챗GPT 맥 앱에서만 돼요. 같은 일을 하는 무료 오픈소스 앱이 둘 있어요. 맥은 freefall, 윈도는 opensky예요. 앱은 무료이고, 붙이는 AI만 고르면 돼요. 내 컴퓨터에 까는 무료 모델이면 사용료가 없고 화면도 밖으로 안 나가요. 둘 다 생긴 지 며칠 안 된 실험판이라 화면과 메뉴 이름이 바뀔 수 있어요.</p><figure class="media"><img src="media/freefall-readme-hero-light.png" loading="lazy" alt=""><figcaption>말하면 그 자리를 찾아가 누름(freefall 공식 그림)</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>윈도: 64비트(x64) 윈도 PC — opensky</li><li>맥: macOS 14 이상, M1 이후 칩(Apple silicon) — freefall. 인텔 맥은 안 돼요</li><li>붙일 AI 하나: 쓰던 챗GPT 계정(Codex 로그인) · Gemini·OpenAI 등의 API 키 · 내 컴퓨터에 까는 무료 모델(Ollama) 중 하나</li><li>음성으로 시키려면 마이크. 글로 적어도 돼요</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>윈도 — opensky 깔기</h3><p>github.com/saadkamal/opensky 의 Download 표에서 Windows installer(.exe)를 받아 실행해요(서명된 설치 파일). 처음 켜면 Continue → Check all permissions 순서로 권한을 확인해요. 윈도가 한국어면 첫 설정과 주요 버튼도 한국어로 나와요. 관리자 권한으로 뜬 창은 누르지 못해요.</p><figure class="media"><img src="media/opensky-command.png" loading="lazy" alt=""><figcaption>opensky 명령 막대 — 아래에 붙인 AI 이름이 보여요</figcaption></figure></div><div class="step"><div class="no">2</div><h3>맥 — freefall 깔기</h3><p>github.com/walidboulanouar/freefall 의 Install에서 Freefall-macOS.dmg를 받아 응용 프로그램 폴더로 끌어다 놓아요. 아직 애플 서명이 없어서 처음 한 번은 '확인할 수 없음'이 떠요. 시스템 설정 → 개인정보 보호 및 보안에서 '그래도 열기'를 누르면 돼요. 터미널을 쓴다면 한 줄 설치도 있어요: curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh</p><figure class="media"><img src="media/freefall-app-popover-light.png" loading="lazy" alt=""><figcaption>freefall 메뉴 막대 창 — 요청 칸과 모드 전환</figcaption></figure></div><div class="step"><div class="no">3</div><h3>붙일 AI 고르기</h3><p>opensky는 설정 → Connection(연결)에서, freefall은 처음 켤 때 'Pick a model' 단계나 Settings → Models에서 골라요. ① 쓰던 챗GPT 계정: Codex로 로그인해 두면 API 키 없이 써요(챗GPT 요금제 사용량에서 빠져요). ② 무료 모델: Ollama를 깔고 명령 프롬프트에 ollama pull qwen3-vl:2b-instruct 를 넣은 뒤 연결에서 Ollama를 골라요. 사용료가 없고 화면이 내 컴퓨터 밖으로 안 나가요. 대신 컴퓨터 사양에 따라 느릴 수 있어요. ③ Gemini·OpenAI 키: 쓴 만큼 요금이 나가요.</p></div><div class="step"><div class="no">4</div><h3>말로 시키기</h3><p>Ctrl+Space(맥은 ⌃Space)를 누른 채 말하고 손을 떼요. 글로 적어도 돼요. '아래로 스크롤해 줘', '계산기 열어 줘'처럼 짧은 말은 AI를 부르지 않고 바로 실행돼요(opensky). 그 밖의 일은 붙인 AI가 화면을 보고 클릭·입력해요.</p><figure class="media"><img src="media/opensky-listening.png" loading="lazy" alt=""><figcaption>듣는 중 표시</figcaption></figure></div><div class="step"><div class="no">5</div><h3>누르지 말고 짚어만 달라고 하기</h3><p>freefall은 Guide 모드로 바꾸면 '이거 어떻게 해?'에 말로 답하고, 누를 곳에 동그라미·화살표를 그려 줘요. 이 모드에선 절대 누르지 않아요. opensky는 'point to the 버튼 이름'처럼 말하면 그 자리에 라벨만 띄워요. 처음 쓰는 프로그램 메뉴 찾을 때 좋아요.</p><figure class="media"><img src="media/freefall-feature-modes.png" loading="lazy" alt=""><figcaption>freefall 모드 — 보여 주기만·뒤에서 누르기·진짜 마우스</figcaption></figure></div><div class="step"><div class="no">6</div><h3>멈추기·안전장치</h3><p>메일·메시지 보내기, 삭제, 결제, 비밀번호 입력 전에는 먼저 물어봐요(freefall). Esc를 두 번 누르면 바로 멈춰요(opensky는 Esc 한 번, 또는 막대의 Stop). 내가 마우스를 움직이면 사람이 이겨요(freefall Drive 모드).</p><figure class="media"><img src="media/freefall-app-confirm-light.png" loading="lazy" alt=""><figcaption>보내기 전 확인 창(freefall 공식 그림)</figcaption></figure></div><div class="step"><div class="no">7</div><h3>처음부터 끝까지 따라 하기 — 엑셀 틀 고정</h3><p>1) 엑셀 매출 표를 열어요. 2) Ctrl+Space를 누른 채 '틀 고정 어디 있어?'라고 물어요. 3) freefall Guide 모드면 보기 탭의 틀 고정에 동그라미가 쳐져요. 4) '눌러 줘'라고 하면 Background·Drive 모드에서 직접 눌러요. 5) '합계 칸에 3,370 적어 줘'처럼 입력도 시켜요. 6) 이상하면 Esc 두 번.</p></div></section>
+<section><h2>이렇게 말해 보세요</h2><div class="item"><h3>메뉴 찾기</h3><p>처음 쓰는 프로그램에서</p><pre class="copy">틀 고정 어디 있어? 누를 곳 표시해 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>파일 열기</h3><p>탐색기·Finder에서</p><pre class="copy">다운로드 폴더에서 어제 받은 회의록 열어 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>칸 채우기</h3><p>엑셀·구글 시트에서</p><pre class="copy">B6 칸에 3,370 입력하고 굵게 해 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>웹에서 찾기</h3><p>브라우저에서</p><pre class="copy">이 쇼핑몰에서 분홍색 카메라 리뷰 열어 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>짚기만</h3><p>직접 누르기 싫을 때</p><pre class="copy">음소거 버튼 가리켜 줘. 누르지는 마</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>맥에서 '확인할 수 없음'이 떠서 안 열려요</strong><br>freefall은 아직 애플 서명이 없어요. 시스템 설정 → 개인정보 보호 및 보안에서 '그래도 열기'를 한 번 누르세요.</li><li><strong>눌러야 할 곳을 엉뚱하게 눌러요</strong><br>작은 무료 모델일수록 잘 빗나가요. 먼저 '가리켜 줘'(짚기만)로 맞게 찾는지 보고, 맞으면 '눌러 줘'로 바꾸세요. 더 큰 모델(qwen3-vl:4b-instruct)이나 챗GPT 계정 연결로 바꾸면 나아져요.</li><li><strong>윈도에서 어떤 창은 아예 못 눌러요</strong><br>관리자 권한으로 뜬 창(설치 프로그램, 일부 설정 창)은 opensky가 못 눌러요. 그 창만 직접 누르세요.</li><li><strong>Ctrl+Space가 안 먹어요</strong><br>한/영 전환이나 다른 앱이 같은 키를 쓰고 있을 수 있어요. opensky 설정 → Preferences에서 단축키를 바꾸세요.</li></ul></section>
+<section><h2>알고 쓰기</h2><ul class="plain"><li>앱은 무료예요. 챗GPT 계정·유료 API를 붙이면 그쪽 사용량·요금이 나가요. 완전 0원은 내 컴퓨터 무료 모델(Ollama)뿐이에요.</li><li>클라우드 AI를 붙이면 켜 둔 동안 화면이 그 회사로 가요. 개인정보 창은 닫고 쓰세요.</li><li>freefall 윈도판은 서명 안 된 미리보기라, 윈도는 opensky를 권해요.</li><li>출처: <a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">github.com/walidboulanouar/freefall</a> (MIT) · <a href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener">github.com/saadkamal/opensky</a> (MIT) · <a href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener">openai.com/index/meet-skydive</a></li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
