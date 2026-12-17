@@ -1,0 +1,382 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드 코드 안에서 GPT가 검수, Codex 플러그인 설치부터 사용 방법까지 | AI ANTENNA</title><meta property="og:title" content="클로드 코드 안에서 GPT가 검수, Codex 플러그인 설치부터 사용 방법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드 코드 안에서 GPT가 검수, Codex 플러그인 설치부터 사용 방법까지</h1><p class="outcome">Codex 플러그인(openai/codex-plugin-cc)은 오픈AI가 직접 만든 클로드 코드 플러그인이에요(Apache-2.0). 클로드 코드 창 안에서 GPT(코덱스)가 방금 바꾼 코드를 검토하고, 자동 검수를 켜 두면 클로드가 '다 했어요' 할 때마다 GPT가 검사해서 걸리면 클로드가 먼저 고치게 해요. 챗GPT 계정(무료 포함)이나 OpenAI API 키로 연결해요. 아래 화면은 12월 18일 우리가 윈도에서 챗GPT 무료 계정으로 직접 돌린 기록이에요.</p><figure class="media"><img src="media/hero.png" loading="lazy" alt=""><figcaption>클로드가 '다 했어요' 하자 GPT 자동 검수가 막은 순간(실제 이유를 우리말로 다시 그림)</figcaption></figure></div>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>자동 검수는 클로드와 GPT가 여러 번 주고받아 사용 한도를 빨리 써요(README 경고). 무료 계정은 한도가 작아요. 지켜볼 때만 켜고, 끝나면 /codex:setup --disable-review-gate로 꺼요.</li><li>사용량은 내 챗GPT(코덱스) 한도에서 빠져요. 클로드 사용량과는 따로예요.</li><li>윈도에서는 코덱스 설정 파일(사용자 폴더 안 .codex 폴더의 config.toml)에 [windows] 아래 sandbox = &quot;unelevated&quot;를 넣어 두세요. 우리 시연 환경에서는 이 설정이 없으면 GPT가 코드를 못 읽고 그냥 통과(ALLOW)시켰어요.</li><li>검토는 git 변경 기준이에요. git 저장소 폴더에서 쓰고, 검토 전에 커밋해 버리면 볼 변경이 없어요(브랜치 비교는 /codex:review --base main).</li><li>자동 검수는 그 턴에 클로드가 실제로 코드를 고쳤을 때만 검사해요. 설명·상태 보고만 한 턴은 그냥 통과예요.</li><li>/codex:review는 읽기만 해요. 고치는 건 클로드(자동 검수에 걸렸을 때)나 /codex:rescue가 해요.</li><li>출처: <a href="https://github.com/openai/codex-plugin-cc" target="_blank" rel="noopener">github.com/openai/codex-plugin-cc</a> (README · prompts/stop-review-gate.md)</li></ul></section>
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(Claude Code)</li><li>챗GPT 계정(무료 포함) 또는 OpenAI API 키</li><li>Node.js 18.18 이상</li><li>git 저장소 폴더</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>설치 — 클로드 코드에 네 줄</h3><p>클로드 코드 입력창에 /plugin marketplace add openai/codex-plugin-cc → /plugin install codex@openai-codex → /reload-plugins → /codex:setup 을 차례로 입력해요. 코덱스 CLI가 없으면 setup이 설치를 권해요. 로그인은 입력창에 !codex login 을 치고 챗GPT 계정으로 해요.</p><figure class="media"><img src="media/setup.png" loading="lazy" alt=""><figcaption>/codex:setup 결과 — 코덱스 준비 완료(실제 화면, 계정 줄은 잘라 냄)</figcaption></figure></div><div class="step"><div class="no">2</div><h3>검토 한 줄 — /codex:review</h3><p>클로드가 코드를 바꾼 뒤 /codex:review 를 입력해요. GPT가 커밋 안 한 변경을 읽고, 문제마다 우선순위([P1] 등)·파일·줄 번호·이유를 짚어 줘요. 오래 걸리면 --background 로 뒤에서 돌리고 /codex:status·/codex:result 로 확인해요.</p><figure class="media"><img src="media/review.png" loading="lazy" alt=""><figcaption>[P1] booking.js 20~23줄 — 시작·끝 시간이 거꾸로면 겹침 검사가 통과된다(실제 화면)</figcaption></figure></div><div class="step"><div class="no">3</div><h3>자동 검수 켜기 — 통과해야 끝</h3><p>/codex:setup --enable-review-gate 를 입력하면 켜져요. 그다음부터 클로드가 일을 끝내려 할 때마다 GPT가 그 턴에 바뀐 코드를 검사해요. 문제가 있으면 'Stop hook error: Codex stop-time review found issues…'가 뜨고 클로드가 끝내지 못한 채 그 자리에서 고쳐요. 다시 검사해 통과(ALLOW)해야 끝나요.</p><figure class="media"><img src="media/block.png" loading="lazy" alt=""><figcaption>클로드: '거꾸로 된 시간은 범위 밖이라 안 막았다' → GPT 자동 검수가 막음(실제 화면)</figcaption></figure><figure class="media"><img src="media/fixed.png" loading="lazy" alt=""><figcaption>클로드가 시간 범위 검사를 넣고 다시 확인 → 통과해서 끝(실제 화면)</figcaption></figure></div><div class="step"><div class="no">4</div><h3>안 풀리는 버그 넘기기 — /codex:rescue</h3><p>/codex:rescue 뒤에 맡길 일을 말로 적어요(예: 테스트가 왜 깨지는지 찾아서 고쳐 줘). GPT(코덱스)가 원인을 찾고 고치기까지 해요. 이전 코덱스 작업을 이어 갈지 물어볼 수 있어요.</p></div><div class="step"><div class="no">5</div><h3>방식 자체를 따져 묻기 — /codex:adversarial-review</h3><p>/codex:adversarial-review 뒤에 짚어 볼 곳을 적어요(예: 예약 겹침 처리 방식이 맞는지 따져 봐). 고른 설계·가정·실패하는 경우를 따져 묻는 검토예요. 이것도 읽기만 해요.</p></div><div class="step"><div class="no">6</div><h3>이럴 때 쓰세요 / 안 맞을 때</h3><p>잘 맞는 일: 클로드가 끝냈다는 코드를 다른 회사 AI한테 한 번 더 확인받고 싶을 때, 배포 전 마지막 점검, 혼자 못 푼 버그를 다른 시각으로 볼 때. 안 맞는 일: 한도가 빠듯할 때 자동 검수를 하루 종일 켜 두기, git으로 관리하지 않는 폴더.</p></div><div class="step"><div class="no">7</div><h3>처음부터 끝까지 따라 하기(우리 시연)</h3><p>1) 회의실 예약 페이지(시연용으로 만든 것) 폴더에서 클로드 코드를 열고 설치 네 줄을 넣어요. 2) /codex:setup --enable-review-gate 로 자동 검수를 켜요. 3) 클로드에게 '같은 회의실·같은 요일에 시간이 겹치면 막고 &quot;이미 예약된 시간이에요&quot;를 띄워 줘'라고 시켜요. 4) 클로드가 끝내려 하자 GPT가 '끝 시간이 시작보다 빨라도 겹침 검사를 그냥 통과한다'며 막았어요. 5) 클로드가 시간 범위 검사를 넣고 다시 확인 → 통과해서 끝났어요(약 2분 반). 6) 다 쓰면 /codex:setup --disable-review-gate 로 꺼요.</p></div></section>
+<section><h2>클로드 코드에 그대로 붙여 쓰는 명령</h2><div class="item"><h3>설치 네 줄</h3><p>처음 한 번</p><pre class="copy">/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+/reload-plugins
+/codex:setup</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>코덱스 로그인</h3><p>setup이 로그인이 필요하다고 할 때</p><pre class="copy">!codex login</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>검토</h3><p>클로드가 코드를 바꾼 뒤</p><pre class="copy">/codex:review</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>자동 검수 켜기 / 끄기</h3><p>지켜볼 때만 켜기</p><pre class="copy">/codex:setup --enable-review-gate
+/codex:setup --disable-review-gate</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>버그 넘기기</h3><p>클로드가 못 푼 버그</p><pre class="copy">/codex:rescue 테스트가 왜 깨지는지 찾아서 고쳐 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>따져 묻기</h3><p>설계가 맞는지 보고 싶을 때</p><pre class="copy">/codex:adversarial-review 예약 겹침 처리 방식이 맞는지 따져 봐</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>자동 검수가 매번 그냥 통과해요(윈도)</strong><br>우리 시연에서는 코덱스 윈도 샌드박스가 꺼져 있으면 GPT의 읽기 명령이 'blocked by policy'로 막혀 코드를 못 읽고 ALLOW를 냈어요. .codex 폴더의 config.toml에 [windows] 줄과 sandbox = &quot;unelevated&quot;를 넣고 다시 해 보세요.</li><li><strong>코덱스가 없다고 나와요(윈도)</strong><br>SHELL이 PowerShell이고 스크립트 실행이 막혀 있으면, 코덱스가 깔려 있어도 없다고 나오는 문제가 보고돼 있어요(이슈 #832). 우리 시연은 Git Bash(SHELL=bash)에서 클로드 코드를 열어 이 문제가 없었어요.</li><li><strong>클로드가 끝날 때마다 오래 멈춰요</strong><br>코덱스 로그인이 안 된 상태면 자동 검수가 기다리다 멈출 수 있어요(이슈 #867). !codex login 으로 로그인했는지 /codex:setup 으로 확인하고, 급하면 --disable-review-gate 로 꺼요.</li><li><strong>검토할 변경이 없다고 나와요</strong><br>이미 커밋했으면 커밋 안 한 변경이 없어요. 브랜치 전체를 보려면 /codex:review --base main 처럼 비교할 브랜치를 적어요.</li></ul></section>
+
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
