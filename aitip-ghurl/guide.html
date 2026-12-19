@@ -1,0 +1,378 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>깃허브 주소 한 단어 바꾸기 3가지, 설치 없이 쓰는 방법 | AI ANTENNA</title><meta property="og:title" content="깃허브 주소 한 단어 바꾸기 3가지, 설치 없이 쓰는 방법"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>깃허브 주소 한 단어 바꾸기 3가지, 설치 없이 쓰는 방법</h1><p class="outcome">12월 19일 직접 열어 본 기준. 깃허브 저장소 주소에서 한 단어만 바꾸면 그 저장소를 다르게 볼 수 있어요. hub를 diagram으로 바꾸면 구조도(gitdiagram), github를 deepwiki로 바꾸면 AI가 써 둔 설명서와 질문 칸(DeepWiki), hub를 ingest로 바꾸면 AI에 붙여 넣을 글 한 덩어리(gitingest). 셋 다 공개 저장소는 로그인 없이 돼요. 설치할 것도 없어요.</p><figure class="media"><img src="media/gd.jpg" loading="lazy" alt=""><figcaption>github.com/microsoft/markitdown → gitdiagram.com/microsoft/markitdown (실제 화면)</figcaption></figure></div>
+<section><h2>쓰기 전에 꼭 확인</h2><ul class="plain"><li>공개 저장소만 로그인 없이 돼요. 비공개 저장소는 사이트마다 깃허브 연결이나 토큰이 필요해요(DeepWiki는 Devin 계정).</li><li>gitdiagram 무료 사용은 모두가 나눠 쓰는 하루 한도 안에서예요. 한도를 넘으면 내 OpenAI 키를 넣는 방법이 있어요.</li><li>구조도와 DeepWiki 설명서 본문은 영어예요. 한국어로 보고 싶으면 DeepWiki 아래 질문 칸에 한국어로 물어보세요.</li><li>deepwiki.com은 Cognition(Devin 만든 회사)이 운영하는 무료 공개판이에요. 오픈소스로 직접 돌리는 판은 따로 있어요(deepwiki-open).</li><li>gitingest는 기본으로 50kB 넘는 파일을 빼고 묶어요. 큰 저장소는 글이 아주 길어서 AI 대화창에 한 번에 안 들어갈 수 있어요(아래 '막힐 때').</li><li>출처: github.com/ahmedkhaleel2004/gitdiagram (MIT) · github.com/coderamp-labs/gitingest (MIT) · cognition.ai/blog/deepwiki</li></ul></section>
+<section><h2>준비물</h2><ul class="needs"><li>보고 싶은 깃허브 공개 저장소 주소 하나(예: github.com/microsoft/markitdown)</li><li>아무 브라우저(폰도 됨). 설치·가입 없음</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>주소 고치는 법 한눈에</h3><p>원래 주소 github.com/microsoft/markitdown 에서 → 구조도: gitdiagram.com/microsoft/markitdown (hub를 diagram으로) → 설명서·질문: deepwiki.com/microsoft/markitdown (github를 deepwiki로) → AI용 글: gitingest.com/microsoft/markitdown (hub를 ingest로). 뒤의 '사용자/저장소' 부분은 그대로 둬요.</p><figure class="media"><img src="media/gh.jpg" loading="lazy" alt=""><figcaption>원래 깃허브 화면 — 파일 목록만 보여요</figcaption></figure></div><div class="step"><div class="no">2</div><h3>① 구조도 보기 — gitdiagram</h3><p>주소의 hub를 diagram으로 바꾸고 엔터. 어떤 파일이 어디와 연결되는지 색칠한 구조도가 한 장으로 나와요. 칸을 누르면 그 파일의 깃허브 화면으로 바로 가요(화면 안내 'Click a part to open its file'). Export로 그림을 받을 수 있어요.</p><figure class="media"><img src="media/gd.jpg" loading="lazy" alt=""><figcaption>markitdown 구조도 — 칸을 누르면 그 파일로 이동</figcaption></figure></div><div class="step"><div class="no">3</div><h3>② 설명서 읽기 — DeepWiki</h3><p>주소의 github를 deepwiki로 바꾸고 엔터. 왼쪽 목차(Overview, Architecture, Installation and Setup…)가 달린 설명서가 나와요. 인기 저장소는 미리 만들어져 있어서 바로 열려요(markitdown은 'Last indexed: 7 December 2026').</p><figure class="media"><img src="media/dw.jpg" loading="lazy" alt=""><figcaption>DeepWiki 설명서 — 왼쪽 목차, 아래 질문 칸</figcaption></figure></div><div class="step"><div class="no">4</div><h3>③ 한국어로 물어보기 — DeepWiki 질문 칸</h3><p>화면 아래 'Ask Devin about …' 칸에 한국어로 묻고 엔터. 직접 '윈도우에서 어떻게 깔아? 세 줄로'라고 물었더니 몇 초 만에 한국어 세 줄로 답했고, 줄마다 근거가 된 README 줄 번호(README.md:64 등)가 붙고 오른쪽에 그 원문이 떴어요. '세 줄로'처럼 길이를 정해 주면 짧게 답해요.</p><figure class="media"><img src="media/ask.jpg" loading="lazy" alt=""><figcaption>실제 질문과 답 — 오른쪽은 근거가 된 README 원문</figcaption></figure></div><div class="step"><div class="no">5</div><h3>④ AI용 글 한 덩어리 — gitingest</h3><p>주소의 hub를 ingest로 바꾸고 엔터. 저장소의 파일 내용이 글 한 덩어리로 묶여 나와요(markitdown: 파일 162개, 약 24만 8천 토큰). 'Copy all'을 누르면 통째로 복사되고, 'Download'로 .txt 파일로 받아도 돼요. 이걸 챗GPT·클로드 대화창에 붙여 넣고 질문하면 저장소 전체를 읽고 답해요.</p><figure class="media"><img src="media/gi.jpg" loading="lazy" alt=""><figcaption>gitingest 결과 — 요약(파일 수·토큰), Copy all, 폴더 구조, 파일 내용</figcaption></figure></div><div class="step"><div class="no">6</div><h3>큰 저장소는 필요한 폴더만</h3><p>gitingest.com 첫 화면에서 저장소 주소를 넣고, 'Include'를 골라 필요한 폴더나 파일 모양(예: *.md, src/)만 적으면 그 부분만 묶여요. 'Exclude'로 tests/ 같은 폴더를 뺄 수도 있어요. 파일 크기 한도도 옆 막대로 바꿀 수 있어요.</p></div><div class="step"><div class="no">7</div><h3>이럴 때 쓰세요 / 안 맞을 때</h3><p>잘 맞는 일: 릴스·뉴스에서 본 깃허브 도구가 뭘 하는지 빨리 알고 싶을 때, 설치 방법만 한국어로 짧게 알고 싶을 때, 코드 구조를 한 장으로 보고 싶을 때, AI에게 저장소 전체를 주고 물어보고 싶을 때. 안 맞는 일: 비공개 회사 저장소(로그인·토큰 필요), 아주 큰 저장소를 한 번에 AI에 넣기(폴더를 나눠서).</p></div><div class="step"><div class="no">8</div><h3>처음부터 끝까지 따라 하기</h3><p>1) 궁금한 깃허브 저장소를 열어요(예: github.com/microsoft/markitdown). 2) 주소창에서 github를 deepwiki로 바꿔 설명서를 열어요. 3) 아래 칸에 '이거 뭐 하는 거야? 세 줄로'를 물어요. 4) '윈도우에서 어떻게 깔아? 세 줄로'로 설치법을 받아요. 5) 구조가 궁금하면 hub를 diagram으로 바꿔 구조도를 봐요. 6) 더 깊이 물어보고 싶으면 hub를 ingest로 바꿔 Copy all → 챗GPT나 클로드에 붙여 넣고 질문해요.</p></div></section>
+<section><h2>DeepWiki 질문 칸에 그대로 쓰는 한국어 질문</h2><div class="item"><h3>뭐 하는 건지</h3><p>처음 본 저장소</p><pre class="copy">이거 뭐 하는 거야? 초보자도 알게 세 줄로</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>설치법</h3><p>깔아 보고 싶을 때</p><pre class="copy">윈도우에서 어떻게 깔아? 세 줄로</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>바로 써 보기</h3><p>설치 뒤 첫 사용</p><pre class="copy">설치한 다음 제일 간단하게 한 번 써 보는 방법을 순서대로 알려 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>안 될 때</h3><p>오류가 났을 때</p><pre class="copy">이 오류가 나는데 왜 그래? 고치는 법 알려 줘: (오류 문장 붙여 넣기)</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>비슷한 것과 차이</h3><p>고를 때</p><pre class="copy">비슷한 다른 도구랑 비교해서 이게 잘하는 것과 못하는 것을 표로 정리해 줘</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>DeepWiki에 내 저장소가 없어요</strong><br>인기 공개 저장소는 미리 만들어져 있지만, 새 저장소나 덜 알려진 저장소는 없을 수 있어요. 그럴 땐 gitingest로 글을 받아 챗GPT·클로드에 붙여 넣고 물어보세요.</li><li><strong>gitdiagram이 한도라며 안 그려져요</strong><br>모두가 나눠 쓰는 하루 무료 한도를 넘은 거예요. 다음 날 다시 하거나 내 OpenAI 키를 넣어 그려요.</li><li><strong>gitingest 글을 붙였더니 너무 길다고 해요</strong><br>첫 화면에서 Include로 필요한 폴더(src/, docs/ 등)만 고르거나 파일 크기 한도를 줄여 다시 묶어요. 'Download'로 받은 .txt 파일을 대화창에 파일로 올려도 돼요.</li><li><strong>비공개 저장소도 되나요?</strong><br>로그인 없이는 안 돼요. gitdiagram·gitingest는 깃허브 토큰, DeepWiki는 Devin 계정이 필요해요.</li></ul></section>
+
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
