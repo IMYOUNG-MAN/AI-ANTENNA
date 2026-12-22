@@ -1,0 +1,378 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>서울 청년 AI 성장권 — 유료 AI 1년 무료 신청 순서 | AI ANTENNA</title><meta property="og:title" content="서울 청년 AI 성장권 — 유료 AI 1년 무료 신청 순서"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">AI 안테나 정리본 · 12월 23일</div><h1>서울 청년 AI 성장권 — 유료 AI 1년 무료 신청 순서</h1><p class="outcome">서울시가 1998~2008년생 서울 청년 50만 명에게 유료 AI 전용 계정을 2027년 2월부터 12개월 동안 무료로 줘요. 누가, 언제, 어디서, 어떻게 신청하는지와 받은 뒤 놓치면 안 되는 조건을 청년몽땅정보통 안내 페이지와 서울시 공식 글에서 확인해 정리했어요(2026년 12월 23일 기준).</p><figure class="media"><img src="media/11.png" loading="lazy" alt=""><figcaption>청년 AI 성장권 한눈에</figcaption></figure></div>
+<section><h2>꼭 알고 신청하기</h2><ul class="plain"><li>대부분은 2027년 1월 18일(월) 오전 10시 본접수에 신청해요. 지금 열려 있는 우선접수(12월 21일~1월 15일)는 사회배려청년만 받아요.</li><li>우선접수 기간 중 2026년 12월 31일 밤 11시~11시 59분에는 접수가 안 돼요.</li><li>신청이 50만 명을 넘으면 사회배려청년을 먼저 뽑고, 나머지는 신청한 순서로 뽑을 계획이에요.</li><li>계정을 받고 15일 동안 활성화하지 않거나, 15일 연속 접속하지 않거나, 이용률이 아주 낮으면 미리 알린 뒤 이용권을 회수해요.</li><li>어떤 AI 서비스를 주는지는 12월 23일까지 공식 안내에 나오지 않았어요.</li></ul></section>
+<section><h2>준비물</h2><ul class="needs"><li>서울에 주민등록이 된 1998~2008년생(2027년 기준 19~29세)</li><li>서울시 통합회원 아이디 — 없으면 미리 가입(일반회원, 만 14세 이상 내국인)</li><li>신청할 폰이나 컴퓨터 하나</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>1. 서울시 통합회원으로 미리 가입하기</h3><p>청년몽땅정보통은 서울시 통합회원 아이디로 로그인해요. 신청 버튼을 누르면 '서울시 통합회원 로그인' 화면부터 나오니, 아이디가 없으면 접수일 전에 미리 가입해 두세요. 회원가입 화면에서 '일반회원(만 14세 이상 내국인)'을 골라요. 가입: https://www.seoul.go.kr/member/join/regist01.do</p><figure class="media"><video src="media/07.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>신청하기 → 서울시 통합회원 로그인 → 회원가입 → 일반회원 (ⓒ서울특별시)</figcaption></figure></div><div class="step"><div class="no">2</div><h3>2. 내가 언제 신청하는지 보기</h3><p>우선접수: 2026년 12월 21일(월) 오전 10시 ~ 2027년 1월 15일(금) 오후 5시. 대상은 기초생활수급자·차상위계층·한부모가족·장애청년·국가보훈대상자이고, 서류 없이 신청 페이지에서 비대면으로 자격을 확인해요. 본접수: 2027년 1월 18일(월) 오전 10시 ~ 1월 29일(금) 오후 5시. 서울에 사는 19~29세 청년이면 누구나(사회배려청년 포함) 신청해요.</p><figure class="media"><video src="media/04.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>2027년 1월 — 우선접수(회색)와 본접수(주황)</figcaption></figure><figure class="media"><video src="media/05.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>안내 페이지의 신청기간 (ⓒ서울특별시)</figcaption></figure></div><div class="step"><div class="no">3</div><h3>3. 청년몽땅정보통에서 신청하기</h3><p>포털에서 '청년몽땅정보통'을 검색해 들어가면 첫 화면 맨 위에 '청년 AI 성장권' 칸과 신청 버튼이 있어요. 안내 페이지(교육문화 → 교육훈련 → 청년 AI 성장권 지원) 맨 아래 '신청하기'로도 들어가요. 로그인한 뒤 거주지·나이 자격을 확인하고 접수해요. 안내 페이지: https://youth.seoul.go.kr/youthConts.do?key=2608240001&amp;sc_pbancSeCd=033</p><figure class="media"><video src="media/06.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>첫 화면 맨 위 칸 → 안내 페이지 → 신청하기 (ⓒ서울특별시)</figcaption></figure></div><div class="step"><div class="no">4</div><h3>4. 자립준비·가족돌봄 청년 등은 전담기관에 알리기</h3><p>자립준비청년·가족돌봄청년·고립은둔청년·가정밖청소년·청년부상제대군인은 본접수 때 청년몽땅정보통에서 신청한 뒤, 해당 전담기관에 이름·생년월일·통합회원 아이디를 꼭 전달해야 자격이 확인돼요. 서울자립지원전담기관 02-2226-1524 · 서울시 청년미래센터(가족돌봄형) 02-497-5110 · 서울청년기지개센터 02-6953-2520 · 서울시립청소년자립지원관 02-6959-5012 · 청년부상제대군인 상담센터 02-6354-2030~1</p></div><div class="step"><div class="no">5</div><h3>5. 2월에 결과 보고, 15일 안에 계정 켜기</h3><p>최종 결과는 2027년 2월 청년몽땅정보통 마이페이지에서 확인해요. 뽑히면 전용 계정으로 2027년 2월부터 2028년 1월까지 12개월 동안 AI 서비스를 무료로 써요. 받은 뒤 15일 안에 계정을 활성화하고, 15일 연속으로 안 들어가는 일이 없게 해요. 회수된 이용권은 추가 모집으로 다른 청년에게 가요.</p><figure class="media"><video src="media/09.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>15일 안에 켜기 · 15일 연속 미접속이면 회수</figcaption></figure></div><div class="step"><div class="no">6</div><h3>6. 계정 말고 받는 것</h3><p>수준별 온라인 교육(AI 기초·데이터 분석·에이전트 제작)과 맞춤형 과제가 있어요. 취업준비생은 과정별 이수·성과물 기준을 채우면 수료 인증과 디지털 배지를 받아요. 예비·초기 창업 청년은 시장·경쟁사 분석, 사업계획서 같은 창업 과제와 집중 교육(부트캠프)에 참여해요. 교육·과제 실적으로 뽑힌 청년은 기업 연계 프로젝트에 참여해요. 사회배려청년에게는 AI 활용 교육·멘토링도 따로 있어요.</p><figure class="media"><img src="media/10.png" loading="lazy" alt=""><figcaption>계정 말고 받는 것 4가지</figcaption></figure></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>청년 AI 성장권 안내 페이지</h3><p>청년몽땅정보통</p><pre class="copy">https://youth.seoul.go.kr/youthConts.do?key=2608240001&amp;sc_pbancSeCd=033</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>청년몽땅정보통 첫 화면</h3><p>맨 위 신청 칸</p><pre class="copy">https://youth.seoul.go.kr</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>서울시 통합회원 가입</h3><p>미리 가입</p><pre class="copy">https://www.seoul.go.kr/member/join/regist01.do</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>서울시 공식 안내 글</h3><p>내 손안에 서울 12/18</p><pre class="copy">https://mediahub.seoul.go.kr/archives/2020396</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>지금 신청 버튼을 눌렀는데 접수가 안 돼요</strong><br>12월 21일~1월 15일은 사회배려청년 우선접수 기간이에요. 그 밖의 청년은 1월 18일(월) 오전 10시 본접수 때 신청해요.</li><li><strong>서울에 살지만 주소가 다른 지역이에요</strong><br>대상은 '주민등록상 서울시 거주' 청년이에요. 주민등록 주소가 서울이어야 해요.</li><li><strong>회원가입 문의는 어디에 하나요?</strong><br>서울시 통합회원 가입·로그인 문의는 02-2126-4519, 4511(평일 09:00~18:00), 대표전화는 02-120이에요.</li></ul></section>
+
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
