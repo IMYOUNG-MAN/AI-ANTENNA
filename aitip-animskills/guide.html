@@ -1,0 +1,380 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>같은 장면, 애니메이션 14가지 — 스킬 설치부터 사용 방법까지 | AI ANTENNA</title><meta property="og:title" content="같은 장면, 애니메이션 14가지 — 스킬 설치부터 사용 방법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>같은 장면, 애니메이션 14가지 — 스킬 설치부터 사용 방법까지</h1><p class="outcome">클로드 코드에 무료 애니메이션 스킬 묶음 두 개를 깔고, 같은 화산 문장 한 줄을 스킬만 바꿔 넣으면 그림체가 다른 영상이 나와요. 영상 AI 없이 클로드가 코드(three.js·SVG·캔버스)로 그리고 내 컴퓨터에서 mp4로 뽑아요. 아래는 12월 26일에 격리된 빈 환경에서 실제로 돌린 결과 14가지예요 — 묶음 하나(claude-animation-skills)로 4가지, 다른 묶음(animation-styles)으로 9가지, 마지막 픽셀 단면 1가지는 스킬 없이 프롬프트 하나로.</p><figure class="media"><video src="media/g-grid.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>같은 화산 문장 → 14가지(실제 결과, 분출 구간 2초 반복)</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(Claude 유료 요금제)</li><li>Node.js 18 이상 · git · ffmpeg(영상으로 묶을 때)</li><li>Python 3(claude-animation-skills가 씀) — 윈도우는 아래 '막힐 때' 참고</li><li>첫 렌더 때 내려받는 브라우저 자리: claude-animation-skills 약 270MB, animation-styles 약 100MB</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 묶음 1 설치 — claude-animation-skills(스킬 16개)</h3><p>아래 '그대로 붙여 쓰는 문장'의 설치 두 줄을 클로드 코드 입력칸에 차례로 쳐요. 터미널에서 claude plugin marketplace add … · claude plugin install … 로 쳐도 같아요(시연은 이쪽, 이 폴더에서만 쓰게 --scope project).</p><figure class="media"><img src="media/g-install.png" loading="lazy" alt=""><figcaption>시연 터미널 — 설치 두 줄(실제 기록)</figcaption></figure></div><div class="step"><div class="no">2</div><h3>② 묶음 2 설치 — animation-styles(스타일 39개)</h3><p>클로드 코드에 'Install this skill for me: https://github.com/deenukhan/animation-styles' 한 줄이면 클로드가 내려받고 npm install까지 해요(만든 사람 안내 원문). 손으로 하려면 git clone https://github.com/deenukhan/animation-styles.git 을 .claude/skills/animation-styles 에 받고 그 폴더에서 npm install(시연은 이 방법, 약 2분 반). 설치 뒤 클로드 코드를 새로 켜요.</p></div><div class="step"><div class="no">3</div><h3>③ 스킬 이름 + 장면 한 줄</h3><p>새 창에서 /minecraft 뒤에 만들고 싶은 장면을 한 줄로 적어요. 클로드가 그 스킬의 틀을 복사해 내 장면(블록 화산)으로 새로 짜고, 확인 그림을 본 뒤 mp4로 뽑아요. 이 PC(그래픽카드 없음)에서 2초 영상 렌더가 2분 반~3분 반 걸렸어요.</p><figure class="media"><img src="media/g-type.png" loading="lazy" alt=""><figcaption>시연 입력 — /minecraft + 장면 한 줄(실제 기록)</figcaption></figure><figure class="media"><video src="media/g-artem.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>같은 문장, 스킬 이름만 바꿈 — /minecraft · /roblox · /low-poly · /vox</figcaption></figure></div><div class="step"><div class="no">4</div><h3>④ animation-styles는 스타일 이름으로</h3><p>'Use animation-styles to make a 5-second video of (장면) in ukiyo-e style.'로 첫 판을 만들고, 그다음부터는 'now make it claymation'처럼 스타일 이름만 바꿔요. 클로드가 이야기 박자표와 모양 파일 하나를 만들어 두고 모든 스타일이 그걸 같이 써서, 장면은 그대로고 그림만 바뀌어요.</p><figure class="media"><video src="media/g-deen.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>같은 이야기 파일, 스타일만 바꾼 9가지(실제 결과)</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 스킬 없이 픽셀 단면</h3><p>마지막 칸은 스킬을 안 쓰고, 아래 '그대로 붙여 쓰는 문장'의 픽셀 프롬프트를 빈 폴더 클로드 코드에 한 번 붙여 넣은 결과예요(약 16분). 땅을 세로로 잘라 마그마 방에서 분화구까지 올라오는 게 보여요.</p><figure class="media"><video src="media/g-pixel.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>프롬프트 하나로 나온 픽셀 단면(실제 결과, 4초 반복)</figcaption></figure></div><div class="step"><div class="no">6</div><h3>이럴 때 쓰세요 / 안 맞을 때</h3><p>잘 맞는 일: 릴스·쇼츠의 짧은 설명 장면, 발표 자료에 넣을 움직이는 그림, 같은 내용을 여러 그림체로 비교해 보고 싶을 때. 안 맞는 일: 사람 얼굴·실제 인물이 나와야 하는 영상, 긴 이야기(한 장면 5초 안팎용), 복잡한 물건(새 물건은 몇 번 고쳐야 한다고 만든 사람도 적어 뒀어요).</p></div></section>
+<section><h2>그대로 붙여 쓰는 문장</h2><div class="item"><h3>묶음 1 설치 두 줄(claude-animation-skills)</h3><p>클로드 코드 입력칸에 한 줄씩</p><pre class="copy">/plugin marketplace add artemnovitckii/claude-animation-skills
+/plugin install animation-skills@claude-animation-skills</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>묶음 2 설치 한 줄(animation-styles)</h3><p>클로드 코드 입력칸에</p><pre class="copy">Install this skill for me: https://github.com/deenukhan/animation-styles</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>장면 한 줄(시연 원문)</h3><p>스킬 이름 뒤에 — /minecraft · /roblox · /low-poly · /vox …</p><pre class="copy">/minecraft 화산이 터지는 장면. 산이 흔들리다 꼭대기가 붉게 부풀고, 용암이 하늘로 솟구쳐 비탈로 흘러내리고, 검은 연기 구름이 피어오른다.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>animation-styles 첫 판(시연 원문)</h3><p>새 창에서</p><pre class="copy">Use animation-styles to make a 5-second video of 화산이 터지는 장면. 산이 흔들리다 꼭대기가 붉게 부풀고, 용암이 하늘로 솟구쳐 비탈로 흘러내리고, 검은 연기 구름이 피어오른다. in ukiyo-e style.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>스타일만 바꾸기</h3><p>같은 창에서 이어서 — claymation · silent film · shadow puppet · stained glass · stick figure · hologram HUD · whiteboard · crayon book …</p><pre class="copy">now make it claymation</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>픽셀 단면 프롬프트(시연 원문, 스킬 없이)</h3><p>빈 폴더의 클로드 코드에 통째로</p><pre class="copy">안을 통째로 Claude Code(빈 폴더)에 붙여 넣는다. 필요한 것: Node.js, ffmpeg.
+틀은 `episodes/wow/soju/prompt.md`, 주제만 화산 단면으로 새로 씀(12/26).</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>claude-animation-skills 스킬 16개</h3><p>/ 뒤에 이 이름</p><pre class="copy">ps2 · sims · roblox · anthropic · vox · low-poly · minecraft · zach-3d-films · zach-d-films · kurzgesagt · dan-koe · stick-figure · minimalistic-graphics · map-route · breakdown · graph</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>animation-styles 스타일 39개</h3><p>'now make it' 뒤에 이 이름</p><pre class="copy">whiteboard · chalkboard · notepad doodle · blueprint · pencil sketch · urban sketch · crayon book · watercolour · one line · cel line boil · flat vector · 80s cel anime · stick figure · cut-out collage · red papercut · paper pop-up · shadow puppet · woodcut · engraving · silkscreen poster · ukiyo-e · art deco · stained glass · Memphis diorama · sticker explainer · math diagram · low-poly island · brick toy · glass product · claymation · lidar survey · silent film · newsreel · pixel art RPG · microscope · hologram HUD · circuit board · liquid motion · generative abstract</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>윈도우에서 python3를 못 찾아요</strong><br>윈도우의 python3는 마이크로소프트 스토어 바로가기라 실행이 안 될 때가 있어요. 클로드에게 'python3 대신 python으로 실행해 줘'라고 하면 돼요(시연도 같은 문제를 겪음).</li><li><strong>첫 렌더가 한참 멈춰 있어요</strong><br>처음 한 번은 화면을 찍을 브라우저를 내려받아요(claude-animation-skills 약 270MB, animation-styles 약 100MB). 시연에선 첫 준비에 2분 남짓 걸렸어요.</li><li><strong>렌더 중에 'Unable to capture screenshot'·'WebGL context lost'가 떠요</strong><br>3D 스킬은 메모리를 많이 써요. 다른 렌더·무거운 프로그램을 끄고 다시 돌리면 돼요(시연도 렌더 세 개를 같이 돌리다 한 번 겪음).</li><li><strong>높이가 정수가 아니라는 오류(animation-styles)</strong><br>크기를 줄여 뽑을 때 --scale=0.6667처럼 끝을 자르면 높이가 900.045처럼 나와 멈춰요. 미리보기는 그냥 npm run render -- &lt;이름&gt; 으로 뽑으면 돼요.</li><li><strong>3D처럼 보이는 스타일이 느려요</strong><br>claymation·brick toy·low-poly island 같은 3D풍 스타일은 원래 더 느리고 조금 흐려요(만든 사람 안내).</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>두 스킬 묶음은 MIT 무료예요. 클로드 코드는 유료 요금제가 필요해요. animation-styles가 쓰는 Remotion은 개인·3명 이하 회사는 무료, 그보다 큰 회사는 회사 라이선스가 필요해요.</li><li>스타일 이름(마인크래프트풍·로블록스풍 등)은 그림 방식을 부르는 말일 뿐, 그 게임·회사와 상관없어요(두 스킬 안내 원문). 남의 로고·캐릭터는 넣지 않게 돼 있어요.</li><li>릴스에는 분출 구간 2초만 뽑아 썼어요. 스킬은 원래 4~5초 영상을 만들어요.</li><li>결과는 돌릴 때마다 달라요. 같은 문장이어도 모양·색이 다르게 나올 수 있고, 마음에 안 들면 '용암을 더 크게'처럼 말로 고치면 돼요.</li><li>/zach-3d-films·/stick-figure(claude-animation-skills)는 대본·목소리·자막까지 하는 긴 작업이라 이번 칸에는 안 넣었어요.</li><li>출처: github.com/artemnovitckii/claude-animation-skills (MIT, ★3,963) · github.com/deenukhan/animation-styles (MIT, ★515) — 12월 26일 확인</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
