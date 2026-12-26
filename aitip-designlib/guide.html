@@ -1,0 +1,387 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>깃허브 주소 4개로 3D 홈페이지 — 요청 문장이랑 쓰는 법 | AI ANTENNA</title><meta property="og:title" content="깃허브 주소 4개로 3D 홈페이지 — 요청 문장이랑 쓰는 법"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>깃허브 주소 4개로 3D 홈페이지 — 요청 문장이랑 쓰는 법</h1><p class="outcome">클로드 코드에 홈페이지를 만들어 달라고 하면서 깃허브 주소 4개를 같이 붙이면, 클로드가 그 저장소를 직접 내려받아 읽고 3D로 출렁이는 배경·유리 메뉴·액체 금속 로고를 넣은 사이트를 만들어요. 아래는 12월 26일에 같은 요청을 두 번 돌린 실제 결과예요(Claude Code 2.1.302, Opus 5.5). 주소 없이 그냥 시킨 판은 HTML·CSS로 된 평면 페이지(3D 화면 0개), 주소를 붙인 판은 React 사이트에 3D 화면 3개가 들어갔어요. 회사 '안테나랩'과 로고는 시연용으로 만든 가상 회사예요.</p><figure class="media"><video src="media/g-c-loop.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>주소 4개를 붙인 판 — 실제 결과 첫 화면(배경이 3D로 출렁이고, 로고가 액체 금속으로 흐름)</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(Claude 유료 요금제) — 시연은 Opus 5.5</li><li>Node.js 20 이상과 git(클로드가 npm 설치·저장소 내려받기에 씀)</li><li>WebGL이 되는 브라우저(크롬·엣지·사파리 최신판) — 설정에서 하드웨어 가속이 켜져 있어야 3D가 보여요</li><li>내 로고 그림 한 장(svg나 png, 단색이면 금속 효과가 잘 나와요)</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>① 빈 폴더에 로고를 넣고 클로드 코드 켜기</h3><p>새 폴더를 만들고 로고 파일(예: logo.svg)을 넣은 뒤, 그 폴더에서 터미널을 열어 claude 를 쳐요.</p></div><div class="step"><div class="no">2</div><h3>② 요청 문장 + 주소 4줄 붙여 넣기</h3><p>만들 페이지를 평소처럼 적고, 그 아래에 '아래 깃허브 4개를 활용해서 만들어 줘.'와 주소 4줄을 붙여요. 아래 '그대로 붙여 쓰는 문장'에 시연 원문이 있어요. 회사 이름·하는 일·메뉴만 내 것으로 바꾸면 돼요.</p><figure class="media"><img src="media/g-paste.png" loading="lazy" alt=""><figcaption>시연 화면을 옮겨 그린 그림 — 위는 평소 요청, 아래가 붙인 주소 4줄</figcaption></figure></div><div class="step"><div class="no">3</div><h3>③ 기다리면 클로드가 알아서</h3><p>시연에선 약 22분 걸렸어요. 클로드가 npm에 없는 두 저장소(liquid-glass-js·liquid-logo)를 git으로 내려받아 원본 코드를 읽고, 3D 도구들을 npm으로 설치한 뒤, 원본 코드를 내 사이트에 맞게 옮겨 쓰고 빌드까지 했어요. 중간에 손댈 건 없어요.</p><figure class="media"><img src="media/g-work.png" loading="lazy" alt=""><figcaption>시연 기록 그대로 옮긴 그림 — 저장소 내려받기 → 설치 → 원본 코드 옮겨 쓰기(줄 수) → 빌드</figcaption></figure></div><div class="step"><div class="no">4</div><h3>④ 결과 열어 보기</h3><p>클로드가 끝나면 그 폴더 터미널에서 npm run dev 를 치고 나오는 주소(http://localhost:…)를 브라우저로 열어요. 빌드 결과는 dist 폴더에 있어서 그대로 웹 호스팅에 올릴 수 있어요.</p><figure class="media"><img src="media/g-a-desk.png" loading="lazy" alt=""><figcaption>주소 없이 그냥 시킨 판(같은 요청) — HTML·CSS 평면 페이지</figcaption></figure><figure class="media"><img src="media/g-c-desk.png" loading="lazy" alt=""><figcaption>주소 4개를 붙인 판 — 같은 요청, 실제 결과</figcaption></figure><figure class="media"><img src="media/g-c-phone.png" loading="lazy" alt=""><figcaption>같은 결과를 폰 폭으로 연 화면</figcaption></figure></div><div class="step"><div class="no">5</div><h3>⑤ 색·속도는 말로 바꾸기</h3><p>결과가 나온 폴더에서 이어서 한 마디만 하면 돼요. 시연에서 '배경 색을 주황 계열로 바꾸고 더 천천히 움직이게 해 줘.'라고 했더니 배경 색 세 개와 속도 값(0.16 → 0.07)을 바꾸고 다시 빌드했어요(약 7분 반).</p><figure class="media"><img src="media/g-ask.png" loading="lazy" alt=""><figcaption>시연에 넣은 한 마디</figcaption></figure><figure class="media"><video src="media/g-c2-loop.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>한 마디 뒤 실제 결과 — 주황 배경, 더 느리게</figcaption></figure></div><div class="step"><div class="no">6</div><h3>⑥ 주소 4개가 각각 하는 일</h3><p>React Three Fiber — 웹 화면에 3D를 그리는 바탕(배경과 로고가 이 위에서 그려져요). ShaderGradient — 3D 물결처럼 출렁이는 그라데이션 배경. Liquid Glass JS — 애플 Liquid Glass처럼 뒤 화면을 가장자리에서 휘어 비추는 유리 메뉴·카드·버튼. Liquid Logo — 로고 그림을 액체 금속처럼 흐르게 하는 효과.</p><figure class="media"><video src="media/g-glass-loop.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>유리 메뉴 — 뒤 배경이 메뉴 가장자리에서 휘어 보임(실제 결과 2배 확대)</figcaption></figure><figure class="media"><video src="media/g-logo-loop.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption>넣은 단색 로고가 액체 금속으로(실제 결과 2배 확대)</figcaption></figure></div><div class="step"><div class="no">7</div><h3>이럴 때 쓰세요 / 안 맞을 때</h3><p>잘 맞는 일: 회사·서비스 소개 첫 화면, 행사·제품 출시 페이지처럼 첫인상이 중요한 화면. 안 맞는 일: 글이 많은 문서형 페이지, 오래된 폰에서도 가볍게 떠야 하는 페이지(3D 화면이 여러 개라 무거워요).</p></div></section>
+<section><h2>그대로 붙여 쓰는 문장</h2><div class="item"><h3>요청 문장 + 주소 4줄(시연 원문)</h3><p>클로드 코드 입력칸 — 회사 이름·하는 일·메뉴만 바꿔서</p><pre class="copy">우리 회사 '안테나랩'(AI로 회사 업무를 자동화해 주는 회사) 홈페이지 첫 화면을 고퀄리티로 만들어 줘. 로고는 logo.svg, 메뉴, 큰 첫 문구, 서비스 3가지, 문의 버튼까지. 한국어로. 묻지 말고 끝까지 해 줘. 빌드가 필요하면 빌드까지 끝내 줘.
+아래 깃허브 4개를 활용해서 만들어 줘.
+github.com/pmndrs/react-three-fiber
+github.com/dashersw/liquid-glass-js
+github.com/ruucm/shadergradient
+github.com/paper-design/liquid-logo</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>주소 4줄만</h3><p>이미 쓰던 요청 아래에</p><pre class="copy">아래 깃허브 4개를 활용해서 만들어 줘.
+github.com/pmndrs/react-three-fiber
+github.com/dashersw/liquid-glass-js
+github.com/ruucm/shadergradient
+github.com/paper-design/liquid-logo</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>색·속도 바꾸기(시연 원문)</h3><p>결과가 나온 뒤 이어서</p><pre class="copy">배경 색을 주황 계열로 바꾸고 더 천천히 움직이게 해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>배경이 까맣거나 3D가 안 보여요</strong><br>브라우저 설정에서 '하드웨어 가속 사용'을 켜요. 그래도 안 되면 다른 브라우저(크롬·엣지)로 열어 봐요.</li><li><strong>npm에서 liquid-glass-js를 깔았는데 이상해요</strong><br>npm의 liquid-glass-js는 이름만 같은 다른 사람 패키지예요. 시연에서도 클로드가 이걸 확인하고 깃허브 원본(dashersw)에서 코드를 가져왔어요. 주소를 같이 주면 클로드가 원본을 찾아가요.</li><li><strong>설치하다 버전 오류가 나요</strong><br>React Three Fiber 9는 React 19와 짝이에요. 클로드에게 '오류 메시지 보고 고쳐 줘'라고 하면 버전을 맞춰요.</li><li><strong>폰에서 버벅여요</strong><br>'폰에서는 3D 효과를 줄이거나 끄게 해 줘'라고 한 마디 더 하면 돼요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>Liquid Logo(paper-design/liquid-logo)는 소스는 공개돼 있지만 오픈소스 라이선스가 아니에요(PolyForm Shield 1.0.0) — 무료로 쓰되, 만든 회사(Paper)와 경쟁하는 제품에는 못 써요. 회사 홈페이지 로고에 쓰는 건 괜찮아요. 나머지 셋은 MIT.</li><li>Liquid Glass JS는 2025년 6월에 올라온 뒤 업데이트가 없는 저장소예요. 시연에선 클로드가 원본 코드를 가져와 움직이는 배경에 맞게 고쳐 썼어요.</li><li>주소 없이 효과 이름만 적어도('3D 물체, 유리 굴절 메뉴, 움직이는 그라데이션 배경, 액체 금속 로고를 넣어서') 클로드가 비슷한 효과를 직접 짜기도 해요(같은 날 확인한 판에서 3D 구체·굴절 메뉴가 나옴). 주소를 붙이면 이미 검증된 원본 코드를 가져다 쓰는 차이예요.</li><li>결과는 돌릴 때마다 조금씩 달라요. 같은 문장이어도 배치·색은 다르게 나올 수 있어요.</li><li>출처: github.com/pmndrs/react-three-fiber (MIT) · github.com/dashersw/liquid-glass-js (MIT) · github.com/ruucm/shadergradient (MIT) · github.com/paper-design/liquid-logo (PolyForm Shield 1.0.0) — 12월 26일 확인</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
