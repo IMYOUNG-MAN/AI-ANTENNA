@@ -1,0 +1,379 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>지난주 깃허브 AI 도구 TOP 5 — 설치부터 사용 방법까지 | AI ANTENNA</title><meta property="og:title" content="지난주 깃허브 AI 도구 TOP 5 — 설치부터 사용 방법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>지난주 깃허브 AI 도구 TOP 5 — 설치부터 사용 방법까지</h1><p class="outcome">12/21(월)~12/27(일) 일주일 동안 깃허브 별(찜)이 많이 늘어난 AI 도구 다섯 개예요. 우리가 기록하는 저장소 3,400여 개에서 센 어림값이라 숫자는 백 자리로 반올림했어요. 설치와 쓰는 법은 각 저장소의 공식 설치 안내 기준이에요.</p><figure class="media"><img src="media/gh-rank.png" loading="lazy" alt=""><figcaption>일주일 동안 늘어난 별(약) · 12/21~12/27</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>1위 Orca: 클로드 코드나 코덱스가 깔려 있고 로그인돼 있어야 해요(쓰던 구독으로 돌아가요)</li><li>2위 Rattle: 리눅스(x86-64) + 컴파일러를 직접 빌드할 개발 환경. 연구용 미리 보기예요</li><li>3위 Freefall: 맥(애플 실리콘, macOS 14 이상)이 정식이고, 윈도·리눅스는 미리 보기판이에요. 쓸 AI 모델의 키나 내 컴퓨터 모델(Ollama)</li><li>4위 cinetic: 클로드 코드나 코덱스 같은 코딩 AI + 영상으로 뽑으려면 파이썬 3.10 이상과 FFmpeg</li><li>5위 UI UX Pro Max: 클로드 코드·커서·코덱스·제미나이 CLI 같은 코딩 AI(기본판 무료)</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>5위 UI UX Pro Max: 업종에 맞는 색·글꼴을 먼저 골라 주는 디자인 스킬 (약 +7,600)</h3><p>코딩 AI가 화면을 짜기 전에, 만들 서비스 종류를 보고 배치·색·글꼴·피할 것까지 디자인 규칙을 먼저 정해 줘요. 업종 규칙 194개, UI 모양 80가지, 색 조합 194개, 글꼴 짝 74개가 들어 있어요.<br>설치: 클로드 코드 입력창에 아래 'UI UX Pro Max 넣기' 두 줄을 차례로. 다른 코딩 AI는 npm install -g ui-ux-pro-max-cli 뒤 uipro init --ai cursor(codex·gemini 등)처럼요.<br>쓰는 법: 만들 화면을 한 문장으로 말하면 돼요(아래 'UI UX Pro Max 요청'). 이미 있는 앱은 '이 스킬로 디자인을 바꿔 줘, 구조는 그대로'처럼요.<br>원본 github.com/nextlevelbuilder/ui-ux-pro-max-skill · MIT</p><figure class="media"><img src="media/gh-uiux.png" loading="lazy" alt=""><figcaption>공식 화면: UI UX Pro Max 소개 페이지</figcaption></figure></div><div class="step"><div class="no">2</div><h3>4위 cinetic: 기획만 주면 출시 영상을 만드는 스킬 (약 +7,900)</h3><p>코딩 AI에 주는 모션 디자인 스킬이에요. 출시 영상·기능 소개·설명 영상의 기획을 주면 대본을 쓰고, 그림을 움직이고, 음악에 맞춰 자르고, 뽑은 영상까지 확인해요. 영상과 함께 고칠 수 있는 코드가 남아요. 3.1판에서 낱말 안에 움직이는 장면 넣기, 글자를 길 따라 휘기, 내 목소리에 낱말 타이밍 맞추기가 생겼어요.<br>설치: 터미널에 아래 'cinetic 넣기' 한 줄. 클로드 코드 플러그인으로 넣으려면 입력창에 /plugin marketplace add Leonxlnx/cinetic 뒤 /plugin install cinetic@cinetic.<br>쓰는 법: 아래 'cinetic 요청'처럼 무엇을 알리는 영상인지, 길이, 분위기를 적어요.<br>원본 github.com/Leonxlnx/cinetic · MIT</p><figure class="media"><img src="media/gh-cinetic.png" loading="lazy" alt=""><figcaption>공식 출시 영상의 한 장면: 'video' 낱말 안에서 나비가 날아 나옴</figcaption></figure></div><div class="step"><div class="no">3</div><h3>3위 Freefall: 말하면 AI가 화면을 대신 눌러 줘요 (약 +9,800)</h3><p>말로 시키면 AI가 내 화면을 보고 클릭·입력을 대신 해 주는 앱이에요. 챗GPT Skydive와 같은 일을 하는 오픈소스 앱이에요. 그 전 주(12/14~12/20)에는 1위였어요.<br>설치: 맥은 터미널에 아래 'Freefall 설치' 한 줄(받은 파일을 검사하고 깔아요)이나 저장소 Releases의 Freefall-macOS.dmg. 윈도(MSI)·리눅스(AppImage)는 미리 보기판이에요.<br>쓰는 법: ① 처음 켜면 모델을 고르고 키를 넣어요(키 없이 해 보려면 Demo, 내 컴퓨터 모델은 Local) ② 화면 녹화·손쉬운 사용·마이크 권한을 줘요 ③ 컨트롤+스페이스를 누른 채 말하거나 메뉴 막대 아이콘에 글로 적어요. 멈추려면 Esc 두 번.<br>원본 github.com/walidboulanouar/freefall · MIT</p><figure class="media"><img src="media/gh-freefall.png" loading="lazy" alt=""><figcaption>공식 그림: 화면과 목소리를 받아 한 줄씩 명령을 실행하는 순서</figcaption></figure></div><div class="step"><div class="no">4</div><h3>2위 Rattle: 앤트로픽이 낸 새 프로그래밍 언어 (약 +9,800)</h3><p>클로드를 만든 앤트로픽이 12/18에 공개한 언어예요. 코드에 붙인 약속(계약)과 증명을 컴파일러가 따져서, 프로그램이 맞게 도는지 실행 파일까지 확인해요. AI가 코드를 거의 다 짜는 때를 겨냥했고, AI에게 주는 스킬 두 개가 같이 들어 있어요. 그 전 주에는 2위였어요.<br>설치: 저장소 rattle/README.md의 'Building from source'대로 컴파일러를 직접 빌드해요(리눅스 x86-64).<br>쓰는 법: rattle/docs/GUIDE.md를 따라가고, AI와 쓰려면 저장소 skills 폴더의 스킬 두 개를 내 코딩 AI의 스킬 폴더에 복사해요.<br>원본 github.com/anthropics/rattle · Apache-2.0</p></div><div class="step"><div class="no">5</div><h3>1위 Orca: 쓰던 구독으로 AI 봇 여럿 돌리기 (약 +18,500)</h3><p>쓰던 클로드 코드·코덱스 구독으로 AI 봇 여럿을 데스크톱과 폰에서 돌려요. 슬랙·리니어·깃허브에서 봇한테 버그를 맡기면 시험까지 끝낸 수정본(PR)으로 돌아와요. 2위의 두 배 가까이 받았고, 그 전 주 3위에서 다시 1위가 됐어요.<br>설치: orca.dev/download에서 내 컴퓨터용(맥·윈도·리눅스)을 받거나 맥은 brew install --cask stablyai/orca/orca. 폰 앱(iOS·안드로이드)도 있어요.<br>쓰는 법: ① 작업할 폴더를 넣고 ② 새 작업에서 AI로 Claude Code나 Codex를 골라 ③ 아래 'Orca 요청'처럼 맡겨요. 봇은 orca.dev/bots 안내대로 슬랙 등에 연결해요.<br>원본 github.com/stablyai/orca · MIT</p><figure class="media"><img src="media/gh-orca.jpg" loading="lazy" alt=""><figcaption>공식 화면: 봇이 버그를 찾아 고치고 수정본을 준비한 모습</figcaption></figure></div></section>
+<section><h2>복사해서 쓰기</h2><div class="item"><h3>UI UX Pro Max 넣기</h3><p>클로드 코드 입력창에 한 줄씩</p><pre class="copy">/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>UI UX Pro Max 요청</h3><p>스킬을 넣은 뒤, 만들 것만 바꿔서</p><pre class="copy">동네 카페 예약 페이지를 만들어 줘. 먼저 ui-ux-pro-max로 이 업종에 맞는 색, 글꼴, 배치를 정하고 그대로 짜 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>cinetic 넣기</h3><p>터미널에서</p><pre class="copy">npx skills add Leonxlnx/cinetic --skill cinetic-studio</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>cinetic 요청</h3><p>코딩 AI 입력창에</p><pre class="copy">Cinetic Studio로 우리 앱 새 기능을 알리는 30초 출시 영상을 만들어 줘. 밝고 경쾌하게, 음악 박자에 맞춰 컷을 나누고 다 만들면 영상과 고칠 코드를 같이 남겨 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>Freefall 설치</h3><p>맥 터미널에서</p><pre class="copy">curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>Orca 요청</h3><p>Orca에서 Claude Code를 켠 뒤, 만들 것만 바꿔서</p><pre class="copy">회사 소개 페이지를 만들 거야. 첫 화면, 제품 소개, 문의 양식으로 일을 나눠서 일꾼 AI한테 하나씩 동시에 맡겨 줘. 다 끝나면 결과를 모아서 무엇이 됐고 무엇이 남았는지 알려 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>뭐부터 써 볼까요?</strong><br>클로드 코드나 코덱스를 쓰고 있다면 1위 Orca부터요. 화면 디자인이 늘 비슷해 보이면 5위 UI UX Pro Max, 영상을 만들 일이 있으면 4위 cinetic, 맥에서 말로 컴퓨터를 시키고 싶으면 3위 Freefall이에요. 2위 Rattle은 개발자용 연구판이에요.</li><li><strong>Freefall이 맥에서 안 열려요</strong><br>DMG로 깔면 처음 한 번은 시스템 설정 &gt; 개인정보 보호 및 보안에서 '그래도 열기'를 눌러요. 터미널 한 줄 설치는 이 단계가 없어요.</li><li><strong>cinetic으로 영상 파일이 안 나와요</strong><br>영상으로 뽑는 도구가 파이썬 3.10 이상과 FFmpeg를 써요. 터미널에 ffmpeg -version을 쳐서 안 나오면 먼저 깔아요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>순위 기준: 12/21 0시~12/27 24시(한국 시각)에 늘어난 별. 우리가 기록하는 저장소에서 셌고, 자정 값은 앞뒤 기록으로 어림했어요. 깃허브 전체 순위는 아니에요.</li><li>Orca의 순위 흐름(우리 셈 기준): 11/30~12/6 1위 → 12/7~12/13 1위 → 12/14~12/20 3위 → 12/21~12/27 1위. 다른 계정은 깃허브 트렌딩 주간 기준으로 세서 순위가 다를 수 있어요.</li><li>2위 Rattle(약 +9,794)과 3위 Freefall(약 +9,778)은 16개 차이라 세는 방법에 따라 순서가 바뀔 수 있어요.</li><li>4위 cinetic(약 +7,900), 5위 UI UX Pro Max(약 +7,600), 6위 T3 Code(약 +7,600, 내 컴퓨터의 코딩 AI를 폰에서 승인하며 조종하는 앱 — github.com/pingdotgg/t3code)는 300개 안쪽 차이라 순서가 바뀔 수 있어요.</li><li>별 조작이 의심되는 저장소, AI가 아닌 도구, 도구가 아닌 라이선스 문서는 뺐어요.</li><li>Orca·T3 Code는 쓰던 클로드 코드·코덱스 구독이 필요해요. Freefall 앱은 무료지만 유료 모델을 고르면 그 모델 사용료가 나가요. UI UX Pro Max는 기본판이 무료이고 브랜드·로고 같은 확장은 유료 프리미엄이에요.</li><li>Rattle은 연구용 미리 보기예요. 관리·기여를 받지 않고, 보안 감사를 안 받았으니 실제 서비스에 쓰지 말라고 저장소에 적혀 있어요.</li><li>원본: <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">github.com/stablyai/orca</a> (MIT)</li><li>원본: <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a> (Apache-2.0)</li><li>원본: <a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">github.com/walidboulanouar/freefall</a> (MIT)</li><li>원본: <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">github.com/Leonxlnx/cinetic</a> (MIT)</li><li>원본: <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">github.com/nextlevelbuilder/ui-ux-pro-max-skill</a> (MIT)</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
