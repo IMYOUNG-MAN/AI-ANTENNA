@@ -1,0 +1,379 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>클로드·지메일, 이 스위치 3개부터 꺼요 | AI ANTENNA</title><meta property="og:title" content="클로드·지메일, 이 스위치 3개부터 꺼요"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>클로드·지메일, 이 스위치 3개부터 꺼요</h1><p class="outcome">클로드는 'AI 모델 개선 지원'이 켜져 있으면 내 대화를 학습에 쓰고 최대 5년 남겨요. 지메일은 스마트 기능을 켜 두면 메일 내용을 써서 기능을 돌려요. 끄는 곳은 딱 3군데예요. 공식 도움말 기준이고, 그림은 이해를 돕게 다시 그린 거예요.</p><figure class="media"><img src="media/p3-hero.jpg" loading="lazy" alt=""><figcaption>다시 그린 그림: 끄는 곳 3군데(클로드 · 지메일 · Workspace)</figcaption></figure></div>
+<section><h2>끄기 전에 알아 두기</h2><ul class="plain"><li>답에 엄지(👍👎)를 누른 대화는 그 자료를 5년 보관한다고 Anthropic 문서에 적혀 있어요. 민감한 대화엔 엄지를 누르지 마세요.</li><li>클로드 설정을 끄면 새 대화부터 학습에 안 쓰여요. 이미 시작된 학습이나 이미 학습된 모델에 들어간 건 빠지지 않아요.</li><li>지메일 스마트 기능을 끄면 기본/소셜/프로모션 자동 분류, 스마트 작성, 스마트 답장, 여행·배송 요약 카드도 같이 꺼져요.</li><li>지메일은 컴퓨터(웹) 화면 기준이에요. 계정이 여러 개면 계정마다 따로 꺼야 해요.</li><li>셋 다 언제든 다시 켤 수 있어요.</li></ul></section>
+<section><h2>준비물</h2><ul class="needs"><li>클로드 계정(웹·앱 같은 자리)</li><li>컴퓨터 브라우저로 연 지메일</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>1. 클로드 — 'AI 모델 개선 지원' 끄기</h3><p>내 이름을 눌러 → 설정 → 개인정보 보호 → 'AI 모델 개선 지원' 스위치를 꺼요. 그러면 새 대화부터 학습에 안 쓰여요. 앱도 이름 → 설정 → 개인정보 보호로 같은 자리예요.</p><figure class="media"><img src="media/p3-claude.jpg" loading="lazy" alt=""><figcaption>다시 그린 그림: 개인정보 보호 › 'AI 모델 개선 지원' 끄기</figcaption></figure></div><div class="step"><div class="no">2</div><h3>2. 지메일 — 톱니바퀴 › 모든 설정 보기</h3><p>컴퓨터로 지메일을 열고 오른쪽 위 톱니바퀴를 눌러 '모든 설정 보기'로 가요.</p><figure class="media"><img src="media/p3-gear.jpg" loading="lazy" alt=""><figcaption>다시 그린 그림: 톱니바퀴 › 모든 설정 보기</figcaption></figure></div><div class="step"><div class="no">3</div><h3>3. 기본설정 탭 › 스마트 기능 체크 풀기</h3><p>기본설정 탭에서 '스마트 기능' 칸의 'Gmail, Chat, Meet에서 스마트 기능 사용 설정' 체크를 풀고, 맨 아래 '변경사항 저장'을 눌러요.</p><figure class="media"><img src="media/p3-check.jpg" loading="lazy" alt=""><figcaption>다시 그린 그림: 'Gmail, Chat, Meet에서 스마트 기능 사용 설정' 체크 풀기</figcaption></figure></div><div class="step"><div class="no">4</div><h3>4. 그 아래 Google Workspace 스마트 기능도 끄기</h3><p>같은 탭 조금 아래 'Google Workspace 스마트 기능' → 'Workspace 스마트 기능 설정 관리'를 눌러 'Google Workspace의 스마트 기능', '다른 Google 제품의 스마트 기능' 스위치를 끄고 저장해요. 그러면 Gemini가 메일을 가져다 쓰는 길도 막혀요.</p><figure class="media"><img src="media/p3-workspace.jpg" loading="lazy" alt=""><figcaption>다시 그린 그림: Workspace 스마트 기능 스위치 끄기 → 변경사항 저장</figcaption></figure></div></section>
+<section><h2>찾을 메뉴 이름 그대로</h2><div class="item"><h3>클로드</h3><p>설정 › 개인정보 보호</p><pre class="copy">AI 모델 개선 지원</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>지메일 ①</h3><p>모든 설정 보기 › 기본설정 › 스마트 기능</p><pre class="copy">Gmail, Chat, Meet에서 스마트 기능 사용 설정</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>지메일 ②</h3><p>같은 탭 › Google Workspace 스마트 기능</p><pre class="copy">Workspace 스마트 기능 설정 관리</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>클로드 개인정보 보호에 이 스위치가 안 보여요</strong><br>팀·엔터프라이즈(회사) 계정은 이 설정 대상이 아니라 회사 계약을 따라요. 개인 계정으로 로그인했는지 보세요.</li><li><strong>폰 지메일 앱에선 메뉴가 달라요</strong><br>이 순서는 컴퓨터(웹) 지메일 기준이에요. 컴퓨터 브라우저로 지메일을 열어서 하세요.</li><li><strong>끈 뒤에도 Gemini에서 메일이 보여요</strong><br>Gemini에 화면을 직접 공유하면(화면 작업) 일부 기능은 계속 쓸 수 있다고 Google 도움말에 적혀 있어요. 공유하지 않으면 메일을 가져다 쓰지 않아요.</li></ul></section>
+
+<section><h2>근거(공식 문서)</h2><ul class="plain"><li>Claude 데이터 보관 기간(학습 허용 시 최대 5년 · 피드백 5년): <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank" rel="noopener">privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data</a></li><li>Claude 모델 개선 설정 바꾸는 법(설정 › 개인정보 보호 › AI 모델 개선 지원): <a href="https://privacy.claude.com/ko/articles/12109829" target="_blank" rel="noopener">privacy.claude.com/ko/articles/12109829</a></li><li>Gmail 스마트 기능·Google Workspace 스마트 기능 설정(Google 고객센터): <a href="https://support.google.com/mail/answer/15604322?hl=ko" target="_blank" rel="noopener">support.google.com/mail/answer/15604322?hl=ko</a></li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
