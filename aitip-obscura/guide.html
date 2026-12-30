@@ -1,0 +1,378 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>내 크롬은 그대로 두고 클로드가 뒤에서 사이트를 여는 법 — 옵스큐라(Obscura) 설치부터 사용 방법까지 | AI ANTENNA</title><meta property="og:title" content="내 크롬은 그대로 두고 클로드가 뒤에서 사이트를 여는 법 — 옵스큐라(Obscura) 설치부터 사용 방법까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본 · 공식 README + 직접 돌려 본 결과</div><h1>내 크롬은 그대로 두고 클로드가 뒤에서 사이트를 여는 법 — 옵스큐라(Obscura) 설치부터 사용 방법까지</h1><p class="outcome">옵스큐라는 AI가 쓰라고 만든 창 없는 브라우저예요(깃허브 ★4.6만+, 12/31 기준, Apache-2.0 무료). 클로드 코드에 MCP로 한 줄 연결하면, 클로드가 사이트를 열고 읽고 누르는 일을 내 화면에 창을 띄우지 않고 뒤에서 해요. 크롬을 따로 깔 필요도 없어요. 아래는 공식 README와, 격리 환경에서 직접 돌려 본 결과를 기준으로 정리했어요.</p><figure class="media"><img src="media/zero.png" loading="lazy" alt=""><figcaption>위는 내가 쓰던 문서 그대로, 아래는 클로드가 뒤에서 연 상품 페이지(연습용 서점 사이트 books.toscrape.com)</figcaption></figure></div>
+
+<section><h2>준비물</h2><ul class="needs"><li>클로드 코드(Claude Code) 또는 클로드 데스크톱 앱</li><li>옵스큐라 실행 파일 — 깃허브 Releases에서 받기(윈도우·맥·리눅스). 크롬·Node 설치 필요 없음</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>옵스큐라 받기</h3><p>github.com/h4ckf0r0day/obscura → Releases에서 내 컴퓨터에 맞는 파일을 받아요. 윈도우는 obscura-x86_64-windows.zip을 풀면 실행 파일 2개와 DLL 2개가 나오는데, 네 파일을 같은 폴더에 그대로 두세요. 맥·리눅스는 tar 파일을 풀면 돼요.</p></div><div class="step"><div class="no">2</div><h3>클로드 코드에 한 줄로 연결</h3><p>터미널에서 claude mcp add obscura -- obscura mcp 를 쳐요(obscura가 있는 폴더 경로를 PATH에 넣었거나, obscura 자리에 실행 파일 전체 경로를 적어요). 클로드 코드에서 /mcp 를 쳤을 때 obscura가 ✔ Connected로 보이면 끝이에요.</p><figure class="media"><img src="media/connect.png" loading="lazy" alt=""><figcaption>격리 환경에서 실제로 친 연결 명령과 결과(✔ Connected)</figcaption></figure></div><div class="step"><div class="no">3</div><h3>클로드 데스크톱이면 설정 파일에</h3><p>claude_desktop_config.json에 {&quot;mcpServers&quot;:{&quot;obscura&quot;:{&quot;command&quot;:&quot;obscura&quot;,&quot;args&quot;:[&quot;mcp&quot;]}}} 를 넣고 앱을 다시 켜요. command에는 실행 파일 전체 경로를 적어도 돼요.</p></div><div class="step"><div class="no">4</div><h3>사이트 일을 말로 맡기기</h3><p>&quot;books.toscrape.com 열고 앞 5권 제목이랑 가격 읽어서, 첫 책 눌러 재고 확인하고, 표로 result.md에 저장해 줘&quot;처럼 열 곳·읽을 것·저장할 곳을 한 번에 적어요. 직접 돌려 보니 클로드가 열기(navigate) → 읽기(evaluate) → 누르기(click) → 저장(Write)을 사람 손 없이 43초 만에 끝냈어요. 그동안 내 크롬과 화면은 그대로였어요.</p><figure class="media"><img src="media/table.png" loading="lazy" alt=""><figcaption>실제로 저장된 가격 표 5줄과 클로드가 부른 도구 줄(격리 실행 기록)</figcaption></figure></div><div class="step"><div class="no">5</div><h3>결과 확인하고 다시 시키기</h3><p>저장된 파일을 열어 숫자를 확인해요. 빠진 칸이 있으면 &quot;상세 페이지에서 재고도 같이 넣어 줘&quot;처럼 빠진 것만 짚어 다시 시키면 돼요.</p></div></section>
+<section><h2>시켜 볼 문장 3개</h2><div class="item"><h3>가격 표</h3><p>여러 상품 가격 모으기</p><pre class="copy">(사이트 주소) 열고 상품 이름이랑 가격을 표로 정리해서 prices.md에 저장해 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>글 모으기</h3><p>여러 쪽 글을 한 파일로</p><pre class="copy">(목록 페이지 주소)에서 글 제목을 누르고 들어가 본문 첫 문단만 모아서 summary.md로 저장해 줘</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>폼 확인</h3><p>입력 칸·버튼이 되는지</p><pre class="copy">(페이지 주소) 열고 입력 칸에 테스트 값 넣고 버튼 눌렀을 때 어떤 메시지가 뜨는지 알려 줘</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>어떤 사이트는 안 열리거나 확인 페이지만 떠요</strong><br>봇 차단이 센 사이트(대형 쇼핑몰 등)나 캡차·클라우드플레어 확인은 못 넘어요. 그런 곳은 평소 쓰던 크롬 도구로 하세요.</li><li><strong>로그인이 자꾸 풀려요</strong><br>옵스큐라를 다시 켜면 쿠키가 사라져요. 로그인이 필요한 일은 한 번에 이어서 시키는 게 좋아요.</li><li><strong>작업 관리자에 obscura가 남아 있어요</strong><br>serve --workers로 여러 개를 띄웠다 끄면 일꾼 프로세스가 남을 때가 있어요. 작업 관리자에서 obscura를 끝내면 돼요.</li><li><strong>클로드 코드가 obscura를 못 찾아요</strong><br>연결 명령의 obscura 자리에 실행 파일 전체 경로(예: C:\tools\obscura\obscura.exe)를 적고 다시 연결해 보세요.</li></ul></section>
+<section><h2>꼭 알고 쓰기</h2><ul class="plain"><li>램은 훨씬 적게 써요: 상품 페이지 100쪽을 동시 5장씩 열었을 때 크롬 2,313MB, 옵스큐라 159MB(우리 노트북 실측, 크롬의 6.9%).</li><li>속도는 다른 얘기예요: 여러 장을 한꺼번에 돌리면 우리 노트북에선 크롬이 더 빨랐어요. 가벼움을 보고 쓰세요.</li><li>창이 없어서 내 크롬·내 화면은 건드리지 않아요. 결과는 파일이나 대화로 받아요.</li></ul></section>
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
