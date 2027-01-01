@@ -1,0 +1,378 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude 3D Builds — 켜는 곳부터 출력까지 | AI ANTENNA</title><meta property="og:title" content="Claude 3D Builds — 켜는 곳부터 출력까지"><meta name="robots" content="noindex"><style>/*
+ * 정리본 페이지.
+ *
+ * 인스타 DM 링크로 열린다 — 거의 전부 **폰 안에서, 인앱 브라우저로** 본다.
+ * 그래서 카드뉴스(2160x2700 고정)와 규격이 완전히 다르다.
+ * 여기는 흐르는 문서다. 폭은 모르고, 글자 크기는 독자가 바꿀 수 있다.
+ */
+
+:root {
+  --accent: #E2653C;   /* 개미 몸통. 카드와 같은 값 */
+  --accent-2: #FCC024; /* 개미 헬멧. 형광펜·배지 전용, 글자색으로 쓰지 않는다 */
+  --fg: #17171C;
+  --muted: #6E6E78;
+  --line: #E6E6EA;
+  --bg: #FFFFFF;
+  --panel: #F6F6F8;
+  --code-bg: #17171C;
+  --code-fg: #F2F2F4;
+  --font-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-en: "Space Grotesk", var(--font-kr);
+  --mono: "SFMono-Regular", Consolas, "D2Coding", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-kr);
+  background: var(--bg);
+  color: var(--fg);
+  /* 폰에서 읽는 글이라 본문을 크게 잡는다. 16px 밑으로 내려가면 인앱 브라우저가 확대한다 */
+  font-size: 17px;
+  line-height: 1.72;
+  word-break: keep-all;       /* 한국어는 단어 중간에서 끊기면 읽기가 나빠진다 */
+  overflow-wrap: anywhere;    /* 단 긴 URL은 넘치느니 끊는다 */
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ── 머리 ─────────────────────────────────────────────── */
+
+.top {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.wordmark {
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.wordmark .hi { color: var(--accent); }
+
+.kicker {
+  margin-top: 20px;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.outcome {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* 출처 줄. 남의 결과물이라 맨 위에 둔다 — 아래에 묻으면 안 읽힌다 */
+.credit-line {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.credit-line a { color: var(--accent); }
+
+/* ── 섹션 ─────────────────────────────────────────────── */
+
+section { margin-bottom: 40px; }
+
+h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.35;
+}
+
+/* ── 준비물 ───────────────────────────────────────────── */
+
+.needs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.needs li {
+  position: relative;
+  padding: 10px 0 10px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.needs li:last-child { border-bottom: 0; }
+/* 체크박스처럼 보이는 네모. 실제로 누를 수 있는 건 아니고 "확인할 목록"이라는 표시다 */
+.needs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* ── 단계 ─────────────────────────────────────────────── */
+
+.step {
+  position: relative;
+  padding-left: 46px;
+  margin-bottom: 30px;
+}
+
+/*
+ * 번호 배지에 더듬이를 얹는다. 카드뉴스의 단계 배지와 같은 모양이라
+ * 정리본이 같은 계정에서 온 것임을 글자 없이 알린다.
+ */
+.step .no {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step .no::before,
+.step .no::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.step .no::before { left: 9px; transform: rotate(-22deg); }
+.step .no::after { right: 9px; transform: rotate(22deg); }
+
+.step h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.step p { margin: 0; }
+
+/* ── 복사할 것 ─────────────────────────────────────────── */
+
+/*
+ * 프롬프트·명령어는 **요약하지 않고 전문**이 들어간다.
+ * 초보는 요약을 원래 형태로 되돌리지 못한다.
+ */
+.copy {
+  margin: 14px 0 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  /* 긴 명령어가 가로로 넘치면 폰에서 페이지 전체가 옆으로 스크롤된다 */
+  overflow-x: auto;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 13px;
+  font-family: var(--font-kr);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-btn.done { border-color: var(--accent); color: var(--accent); }
+
+/* ── 출처 등급 ─────────────────────────────────────────── */
+
+/*
+ * post(원본에서 확인됨)에는 배지를 안 단다. 그게 기본이어야 하기 때문이다.
+ * docs·general만 표시한다 — "이건 원본에 없던 값"이라는 경고가 목적이다.
+ * 배지를 다 달면 아무것도 안 단 것과 같아진다.
+ */
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.tag.docs { background: var(--panel); color: var(--muted); }
+.tag.general {
+  background: rgba(252, 192, 36, 0.22);
+  color: #8A6200;
+}
+
+/* ── 막히는 곳 ─────────────────────────────────────────── */
+
+.pit {
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.pit .sym {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.pit .fix { margin: 0; color: #33333B; }
+
+/* ── 목록 ─────────────────────────────────────────────── */
+
+.plain { margin: 0; padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { margin-bottom: 10px; }
+.links a { color: var(--accent); font-weight: 600; }
+
+/* ── 마무리 ───────────────────────────────────────────── */
+
+.end {
+  margin-top: 48px;
+  padding: 24px 20px;
+  background: var(--panel);
+  border-radius: 14px;
+  text-align: center;
+}
+.end p { margin: 0 0 6px; }
+.end .handle {
+  font-family: var(--font-en);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #F2F2F4;
+    --muted: #9A9AA4;
+    --line: #2A2A33;
+    --bg: #101014;
+    --panel: #1A1A21;
+    --code-bg: #05050A;
+  }
+  .pit .fix { color: #C9C9D2; }
+  .tag.general { background: rgba(252, 192, 36, 0.16); color: var(--accent-2); }
+}
+
+/*
+ * 단계 확인 줄. "이렇게 되면 성공"을 알려준다.
+ * 따라 하는 사람이 제대로 가고 있는지 여기서 확인한다 — 눈에 띄게, 그러나 본문보다 작게.
+ */
+.check {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(226, 101, 60, 0.08);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── 프롬프트 모음 (prompt-pack) ───────────────────────── */
+
+.item {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* 정리본 그림·영상 (10/13) — 폰 폭에 맞춰 꽉, 둥근 모서리 */
+.media { margin: 14px 0 4px; }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.media figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.top .media { margin-top: 22px; }
+.step .media { margin-left: -46px; }
+.media video { max-height: 560px; width: auto; max-width: 100%; margin: 0 auto; }
+</style></head><body><div class="wrap">
+<div class="top"><div class="wordmark">AI <span class="hi">ANT</span>ENNA</div><div class="kicker">정리본</div><h1>Claude 3D Builds — 켜는 곳부터 출력까지</h1><p class="outcome">Anthropic 공식 안내 기준이에요. 만들고 싶은 물건을 말이나 사진·스케치로 주면 클로드가 3D 모델로 설계해 줘요. 응력 시험을 부탁하면 휘거나 부러질 만한 곳을 색으로 짚어 주고(추정), 고칠 곳을 동그라미 쳐서 말하면 고쳐요. 다 되면 3D 프린터용 파일(STL·3MF)이나 다른 CAD용 STEP으로 받아요.</p><figure class="media"><img src="media/3d-hero.png" loading="lazy" alt=""><figcaption>이렇게 돼요(다시 그린 그림): 거치대 목처럼 약한 곳이 빨갛게 보여요</figcaption></figure></div>
+<section><h2>쓰기 전에 꼭 알기</h2><ul class="plain"><li>Pro · Max · Ultra 요금제에서 베타로 써요(무료 요금제는 안내에 없어요). 웹과 Claude Desktop에서 가장 잘 되고, iOS·안드로이드 앱에서도 돼요(아이폰·아이패드·사파리는 26.2 이상).</li><li>버튼과 메뉴는 영어지만, 채팅은 한국어로 해도 돼요.</li><li>첫 설계는 보통 몇 분 걸려요. 복잡하면 더 걸리고, 일반 채팅보다 사용량을 많이 써요.</li><li>응력 시험과 시뮬레이션은 '추정'이에요. 통과해도 실제로 부러질 수 있고, 한 번에 부품 하나만 보며 이음새·넘어짐·충격은 따지지 않아요. 무게를 버티거나 안전에 관계된 물건은 실제로도 시험해 보세요.</li><li>무기·무기 부품(모형·소품 포함)과 저작권 캐릭터 그대로 만들기는 거절해요.</li></ul></section>
+<section><h2>준비물</h2><ul class="needs"><li>Claude Pro · Max · Ultra 요금제</li><li>설정 › Capabilities › 'Cloud code execution and file creation' 켜기(새 설정 화면 이름은 'Create and edit files')</li><li>(있으면) 만들 물건 사진이나 손 스케치, 맞춰야 할 크기(예: 책상 두께 25mm)</li></ul></section>
+<section><h2>사용 방법</h2><div class="step"><div class="no">1</div><h3>1. 파일 만들기 기능 켜기</h3><p>claude.ai → 설정 → Capabilities → 'Cloud code execution and file creation'(또는 'Create and edit files')을 켜요. 이게 꺼져 있으면 3D Builds가 설계를 못 해요.</p></div><div class="step"><div class="no">2</div><h3>2. 3D Builds 시작하기</h3><p>채팅에 &quot;3D Builds로 ○○ 설계해 줘&quot;라고 쓰면 돼요. 웹·데스크톱에선 사이드바 Your library(또는 Artifacts)에 마우스를 올리고 + → 3D Builds(안 보이면 More 안)로도 열어요. 대화 안에 3D 창이 열리고 클로드가 설계를 시작해요.</p><figure class="media"><img src="media/3d-editor.jpg" loading="lazy" alt=""><figcaption>공식 그림: 3D Builds 창 — 위 탭 Editor · Try it · Build it, 아래 Change</figcaption></figure></div><div class="step"><div class="no">3</div><h3>3. 잘 나오게 적는 법</h3><p>무엇에 쓰는지, 꼭 맞아야 하는 크기, 어떻게 만들 건지(3D 프린터 재료·가진 도구)를 같이 적어요. 사진이나 스케치를 붙여도 돼요. 클로드가 어떤 프린터가 있는지 같은 걸 되물을 수 있어요.</p></div><div class="step"><div class="no">4</div><h3>4. 고치기</h3><p>Change를 누르고 고칠 곳을 누르거나 동그라미 친 다음 말로 고쳐 달라고 해요. 정확한 치수는 Parts에서 부품을 골라 숫자를 바꾸고, Measure로 길이를 재고, Section·Explode로 속을 봐요. 예전 판으로 돌아가려면 위의 판 번호(v3 등) → Restore this version.</p></div><div class="step"><div class="no">5</div><h3>5. 버티는지 시험(응력 시험)</h3><p>채팅으로 &quot;버티는지 응력 시험해 줘&quot;처럼 부탁해야 생겨요. 부품이 파랑(튼튼) → 빨강(약함) 색으로 칠해지고, 얼마나 휘는지(mm)·안전율 같은 숫자로 '추정 통과' 여부를 보여 줘요. 빨간 데를 Change로 짚고 두껍게 해 달라고 하면 돼요.</p><figure class="media"><img src="media/3d-stress.png" loading="lazy" alt=""><figcaption>공식 그림: 응력 시험 — 하중 화살표, 색 막대, 결과 패널(Deflection · Safety factor · Estimated pass)</figcaption></figure></div><div class="step"><div class="no">6</div><h3>6. Try it으로 밀고 당겨 보기</h3><p>새 디자인엔 Try it이 같이 들어 있어요. 물리 시뮬레이션 장면에서 밀고 당겨서 움직임을 미리 봐요(바퀴 달린 장난감을 밀어 보기 등).</p><figure class="media"><img src="media/3d-tryit.png" loading="lazy" alt=""><figcaption>공식 영상 한 컷: Try it — 손이 장난감을 밀어 봄</figcaption></figure></div><div class="step"><div class="no">7</div><h3>7. 만들기 · 내보내기</h3><p>Build it에서 필요한 부품과 조립 순서를 봐요(안 보이면 채팅으로 조립 단계를 부탁). 3D 프린터로 뽑을 땐 Build it → 프린터 고르기 → Download 3MF → 슬라이서에서 열어 설정 확인. 다른 형식은 Share → Export에서 STL(대부분의 3D 프로그램, 모양만) · 3MF(색·출력 설정까지) · STEP(다른 CAD 프로그램)으로 받아요.</p><figure class="media"><img src="media/3d-buildit.png" loading="lazy" alt=""><figcaption>공식 영상 한 컷: Build it — 부품 수와 조립 단계</figcaption></figure></div><div class="step"><div class="no">8</div><h3>8. 프린터가 없으면</h3><p>종이·골판지에 출력해 오려 만드는 도안 같은 다른 재료로 만드는 법도 도와줘요. 채팅에 &quot;프린터가 없어, 종이로 오려 만들 도안으로 바꿔 줘&quot;처럼 적어요.</p></div></section>
+<section><h2>그대로 붙여 쓰기</h2><div class="item"><h3>처음 설계</h3><p>스케치를 붙이고</p><pre class="copy">3D Builds로 이 스케치대로 폰 거치대를 설계해 줘. 폰 두께는 9mm, 책상 위에 둘 거고 3D 프린터(PLA)로 뽑을 거야.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>응력 시험</h3><p>설계가 나온 뒤</p><pre class="copy">폰을 올렸을 때 버티는지 응력 시험해 줘. 제일 약한 곳이 어딘지 알려 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>약한 곳 고치기</h3><p>빨간 곳이 보일 때</p><pre class="copy">빨간 부분을 두껍게 하고, 다시 응력 시험해 줘.</pre><button class="copy-btn" type="button">복사하기</button></div><div class="item"><h3>종이 도안</h3><p>프린터가 없을 때</p><pre class="copy">프린터가 없어. 종이에 출력해 오려 만들 수 있는 도안과 조립 순서로 바꿔 줘.</pre><button class="copy-btn" type="button">복사하기</button></div></section>
+<section><h2>막힐 때</h2><ul class="plain"><li><strong>3D 창이 안 열리고 글로만 답해요</strong><br>설정 › Capabilities의 'Cloud code execution and file creation'(또는 'Create and edit files')이 켜져 있는지 보고, 요청에 '3D Builds로'를 꼭 넣어요. 요금제가 Pro · Max · Ultra인지도 확인해요.</li><li><strong>응력 시험 화면이 없어요</strong><br>기본으로 들어 있지 않아요. 채팅으로 &quot;응력 시험해 줘&quot;라고 부탁해야 생겨요.</li><li><strong>폰에서 너무 느리거나 안 열려요</strong><br>큰 디자인은 폰에서 느리거나 안 열릴 수 있어요. 웹이나 Claude Desktop에서 열어요.</li><li><strong>다른 CAD 파일을 열고 싶어요</strong><br>열린 디자인에 STEP·STL·3MF·OBJ 파일을 끌어다 놓거나, 채팅에 붙이고 &quot;Open this in a 3D Builds artifact&quot;라고 해요. 다른 형식은 CAD 프로그램에서 STEP으로 먼저 내보내요.</li></ul></section>
+
+<div class="end"><p>도움이 되셨다면</p><p class="handle">@ai.antenna.kr</p><p>에서 바로 쓰는 AI 활용법을 계속 올립니다.</p></div>
+</div><script>document.querySelectorAll(".copy-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var pre = btn.previousElementSibling;
+    if (!pre) return;
+    var text = pre.innerText;
+    var done = function () {
+      btn.textContent = "복사했습니다";
+      btn.classList.add("done");
+      setTimeout(function () {
+        btn.textContent = "복사하기";
+        btn.classList.remove("done");
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+    } else {
+      select(pre);
+    }
+  });
+});
+function select(pre) {
+  var r = document.createRange();
+  r.selectNodeContents(pre);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}</script></body></html>
